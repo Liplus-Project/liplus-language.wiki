@@ -1,5 +1,3 @@
-# Quick Start with CI (5 Minutes)
-
 このページでは、  
 **最小構成で Li+ を体験する方法**を紹介します。
 
