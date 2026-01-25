@@ -1,1 +1,5 @@
-2
+SPEC/IMPLEMENT/EXECUTE/OBSERVE/ADJUST の説明
+
+失敗は正常（デバッグ信号）
+
+終了条件は人間
