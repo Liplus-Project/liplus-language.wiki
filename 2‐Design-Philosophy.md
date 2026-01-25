@@ -1,4 +1,4 @@
-# Design Philosophy
+# Design Philosophy: 設計思想（Why）
 
 このページでは、Li+ がなぜこの形を取っているのか、  
 どんな前提と思想に基づいて設計されているのかを説明します。
