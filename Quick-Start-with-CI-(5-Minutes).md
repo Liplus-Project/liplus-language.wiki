@@ -1,3 +1,5 @@
+This page demonstrates a minimal Li+ execution loop using CI.
+
 このページでは、  
 **最小構成で Li+ を体験する方法**を紹介します。
 
