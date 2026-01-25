@@ -1,4 +1,4 @@
-# Li+ Enabled Repository
+# Repository Requirements: Li  Enabled の条件
 
 このページでは、  
 **どのようなリポジトリが Li+ に対応していると見なされるか**  
