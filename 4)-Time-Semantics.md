@@ -1,4 +1,4 @@
-# Time Semantics
+# Time Semantics: 未来の扱い
 
 このページでは、Li+ が **時間と未来をどのように扱うか**を定義します。
 
