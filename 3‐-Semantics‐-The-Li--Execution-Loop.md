@@ -1,4 +1,4 @@
-# Semantics: The Li+ Execution Loop
+# Semantics: ループの意味論（How it works）
 
 このページでは、Li+ がどのように機能するか、  
 **意味論（Semantics）として定義されている実行ループ**を説明します。
