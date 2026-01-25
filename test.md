@@ -1,1 +1,1 @@
-[Li+_v0_2_x_._v0_3_.md](https://github.com/user-attachments/files/24846872/Li%2B_v0_2_x_._v0_3_.md)
+https://github.com/smileygames/liplus-language/blob/main/Li%2B.md
