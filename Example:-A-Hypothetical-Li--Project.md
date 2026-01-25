@@ -1,3 +1,5 @@
+# Example: A Hypothetical Li  Project（仮想プロジェクト導入例）
+
 このページでは、  
 **架空のプロジェクトを使って Li+ がどのように回るか**を示します。
 
