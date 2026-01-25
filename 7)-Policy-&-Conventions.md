@@ -1,4 +1,4 @@
-# Policy & Conventions
+# Policy & Conventions: 運用規約
 
 このページでは、Li+ を運用する際の  
 **方針（Policy）と推奨規約（Conventions）**をまとめます。
