@@ -141,46 +141,32 @@ jobs:
       - name: Run program
         run: |
           echo "hello"
+```
 この CI は：
-
 品質を保証しません
-
 正しさを判断しません
-
 実行してログを残すだけです
-
 それで十分です。
 
 What Just Happened
-あなたは今：
-
-仮説を書き（Issue）
-
+あなたは今：仮説を書き（Issue）
 AI に実装させ
-
 実行し
-
 証拠を観測し
-
 人間として止まりました
 
 これが Li+ の最小ループです。
 
 Next Steps
-実際のプロジェクトに適用する
-
-テストを追加する
-
-実行環境を変える
-
-Far Future を Issue に書いてみる（設計しない）
+- 実際のプロジェクトに適用する
+- テストを追加する
+- 実行環境を変える
+- Far Future を Issue に書いてみる（設計しない）
 
 詳しい思想は次を参照してください。
 
-Design Philosophy
-
-Semantics
-
-Time Semantics
+- Design Philosophy
+- Semantics
+- Time Semantics
 
 ---
