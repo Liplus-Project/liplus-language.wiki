@@ -111,7 +111,8 @@ Execution Environment は、
 
 ## Repository — History and Memory
 
-Repository は、Li+ の **記憶装置**です。
+Repository は、Li+ における **AIの補助システム**であり、
+同時に **永続的な記憶装置**です。
 
 役割：
 
@@ -120,11 +121,14 @@ Repository は、Li+ の **記憶装置**です。
 - 実行結果（logs / artifacts）の保存
 - 仮説と実行の対応関係の保持
 
+Repository は、AI が過去の判断と実行結果を参照し、
+仮説を修正するための **外部記憶** を提供します。
+
 Repository が意味するのは：
 
-> **会話ではなく履歴が残ること**
+> **会話ではなく、AIが参照可能な履歴が残ること**
 
-Li+ は、記憶を人間や AI に任せません。
+Li+ は、記憶を人間や AI の内部状態に任せません。
 
 ---
 
