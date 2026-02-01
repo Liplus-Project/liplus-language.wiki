@@ -13,8 +13,6 @@ as they may break copy/paste flows across tools.
 
 ---
 
-# Workflow_Example — A Hypothetical Li+ Project
-
 このページは、  
 **Li+ が現実とどのように向き合い、どう回り続けるか**を  
 一つの仮想プロジェクトを通して示します。
