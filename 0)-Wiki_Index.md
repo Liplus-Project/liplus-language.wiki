@@ -8,6 +8,8 @@
 
 この分類は方針ではなく **構造上の制約** です。
 
+Page番号：0–7 は Li+ operational reference / A–D は human context
+
 ---
 
 ## Executable（実行可）
