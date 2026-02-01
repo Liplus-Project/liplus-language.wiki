@@ -33,6 +33,7 @@
 ## Step 1: Initial Hypothesis (Issue)
 
 最初の Issue は、次のように書かれます。
+
 Title: 英語(ascii)
 ```
 Hypothesis: detect unreachable host via ping
