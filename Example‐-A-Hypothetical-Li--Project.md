@@ -33,11 +33,13 @@
 ## Step 1: Initial Hypothesis (Issue)
 
 最初の Issue は、次のように書かれます。
+Title: 
 ```
-Title: Hypothesis: detect unreachable host via ping
+Hypothesis: detect unreachable host via ping
+```
 
 Description:
-
+```
 Hypothesis: the program can detect if a host is unreachable by sending ping
 
 Constraint: simple implementation, no retries
