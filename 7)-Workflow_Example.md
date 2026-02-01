@@ -4,13 +4,6 @@ This document is for reference only.
 It illustrates a possible Li+ workflow
 and MUST NOT be treated as an execution rule.
 
-NOTE:
-This page is intentionally written without internal code blocks.
-When copying or editing this document,
-DO NOT embed code fences inside the content,
-as they may break copy/paste flows across tools.
-(This is part of the workflow itself.)
-
 ---
 
 このページは、  
@@ -253,3 +246,11 @@ Li+ が次の問いにどう答えるかを示しています。
 
 Li+ はその問いを、  
 **実行結果だけを材料にして**人間に返します。
+
+
+NOTE:
+This page is intentionally written without internal code blocks.
+When copying or editing this document,
+DO NOT embed code fences inside the content,
+as they may break copy/paste flows across tools.
+(This is part of the workflow itself.)
