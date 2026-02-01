@@ -1,27 +1,39 @@
 [Referential]
 
 This document is for reference only.
-It illustrates an example workflow
+It illustrates a possible Li+ workflow
 and MUST NOT be treated as an execution rule.
 
+NOTE:
+This page is intentionally written without internal code blocks.
+When copying or editing this document,
+DO NOT embed code fences inside the content,
+as they may break copy/paste flows across tools.
+(This is part of the workflow itself.)
+
 ---
-# 仮想プロジェクト導入例
 
-このページでは、  
-**架空のプロジェクトを使って Li+ がどのように回るか**を示します。
+# Workflow_Example — A Hypothetical Li+ Project
 
-ここに書かれている内容は、  
-「正解」でも「推奨構成」でもありません。
+このページは、  
+**Li+ が現実とどのように向き合い、どう回り続けるか**を  
+一つの仮想プロジェクトを通して示します。
+
+ここに書かれている内容は：
+
+- 正解ではありません
+- 推奨構成でもありません
+- 従う必要もありません
 
 目的はただ一つです。
 
-> **Li+ が、現実とどう向き合うかを具体的に見ること**
+Li+ の「流れ」を具体的に見ること。
 
 ---
 
 ## Project Overview
 
-### Hypothetical Project: `ping-checker`
+### Hypothetical Project: ping-checker
 
 目的：
 
@@ -29,89 +41,69 @@ and MUST NOT be treated as an execution rule.
 - 応答がなければログに残す
 - それ以上の機能は持たない
 
-制約：
+前提と制約：
 
 - 単一バイナリ
 - 外部サービスなし
 - 高可用性は考えない（Far Future）
 
+ここでは、  
+小さく・単純に始められる題材だけを選びます。
+
 ---
 
 ## Step 1: Initial Hypothesis (Issue)
 
-最初の Issue は、次のように書かれます。
+最初の Issue は完成像ではありません。  
+仮説です。
 
-Title: 英語(ascii)
-```
+Issue Title（英語 / ASCII）  
 Hypothesis: detect unreachable host via ping
-```
 
-Description:日本語（マルチランゲージ）
-```
-Hypothesis: the program can detect if a host is unreachable by sending ping
+Issue Description（日本語・マルチランゲージ）
 
-Constraint: simple implementation, no retries
+- 仮説：ping を送ることでホストが到達不能か判別できる
+- 制約：シンプルな実装、リトライなし
+- 非目標：通知、アラート、メトリクスは扱わない
 
-Non-goal: alerting, notification, or metrics
-```
+この時点で大切なのは：
 
-ここで重要なのは：
-
-- 完成像を書かない
-- 将来の拡張を設計しない
-- 「やらないこと」を明示する
+- 未来を設計しない
+- 拡張を考えない
+- やらないことを先に決める
 
 ---
 
 ## Step 2: AI Implementation
 
-AI は Issue を読み、次を生成します。
+AI は Issue を読み、実装を生成します。
 
 - シンプルな ping 実装
 - 最低限のログ出力
 - 実行用 CI
 
-この時点で：
+この段階では：
 
-- 実装の美しさは評価しない
-- 網羅性も気にしない
+- コードの美しさは評価しません
+- 網羅性も気にしません
 
-**実行できること**だけが重要です。
-
----
-コミットメッセージ
-タイトル：
-```
-英語（ascii）
-```
-本文：
-```
-日本語（マルチランゲージ）issue番号を追加
-```
+実行できるかどうか、だけが重要です。
 
 ---
-PR タイトル：
-```
-英語（ascii）
-```
-本文：
-```
-要約のみ。日本語（マルチランゲージ）issue番号を追加
-```
----
 
-マージリクエスト githubの自動生成のまま
+## Commit / PR（記録として）
 
-実装：
-全文・段落差し替え版：できればセクション単位でコピペが楽なコード形式（よって中身にはできればコード形式は使わない）、必要な場合は全文
+ここで残されるのは、判断ではなく記録です。
 
-Li+.md：pal語で、
-コーディングルールは他のAIも読みやすいように。また重複排除・役割の分離化を基本方針とする
-コアには基本方針、汎用可能な物だけ。
-環境依存系（github.ChatGPT）に関してはWIKIに置いて、読ませる方針で。
-その為のWIKIが必要な場合は人間に聞くこと。
+Commit  
+- タイトル：英語（ASCII）
+- 本文：日本語（マルチランゲージ）＋ Issue 番号
 
-WIKIは日本語で。コード形式は内部で使わない（マルチランゲージ・コード形式）
+PR  
+- タイトル：英語（ASCII）
+- 本文：要約のみ＋ Issue 番号
+
+マージは GitHub の自動生成フローに従います。
 
 ---
 
@@ -119,28 +111,30 @@ WIKIは日本語で。コード形式は内部で使わない（マルチラン�
 
 CI が実行されます。
 
-結果：
+結果の例：
 
 - 正常なホスト → success
 - 存在しないホスト → timeout / error
 
 CI は判断しません。  
-ただ結果を返します。
+ただ、現実を返します。
 
 ---
 
 ## Step 4: Observation
 
-人間は次を観察します。
+人間が観察します。
 
 - タイムアウトが長すぎる
-- エラー理由がログに出ていない
-- 成功と失敗の区別が分かりにくい
+- エラー理由が分からない
+- 成功と失敗の違いが見えにくい
 
-ここでは、  
-「こうすべきだった」という反省は不要です。
+ここでは：
 
-**見えた事実だけ**を扱います。
+- 反省しません
+- 正解探しをしません
+
+見えた事実だけを扱います。
 
 ---
 
@@ -148,18 +142,14 @@ CI は判断しません。
 
 観察をもとに、新しい Issue を作ります。
 
-Title:英語（ascii）
-```
+Issue Title（英語 / ASCII）  
 Hypothesis: reduce timeout and improve log clarity
-```
-Description:日本語（マルチランゲージ）
-```
-Hypothesis: shorter timeout improves usability
 
-Add constraint: timeout <= 2 seconds
+Issue Description（日本語・マルチランゲージ）
 
-Add requirement: log reason on failure
-```
+- 仮説：タイムアウトを短くすると使いやすくなる
+- 追加制約：timeout は 2 秒以下
+- 追加要件：失敗理由をログに出力する
 
 ここで初めて：
 
@@ -172,26 +162,26 @@ Add requirement: log reason on failure
 
 ## Step 6: Repeat or Stop
 
-再び AI が修正し、実行します。
+AI が修正し、再び実行します。
 
-人間は判断します。
+人間が判断します。
 
 - これで十分 → stop
-- まだ不満がある → 次の Issue
+- まだ違和感がある → 次の Issue
 
-Li+ は「完成」を定義しません。
+Li+ は完成を定義しません。
 
 ---
 
 ## About the Future
 
-例えば次のような構想が出るかもしれません。
+例えば、次のような構想が浮かぶかもしれません。
 
 - 通知を送りたい
 - 複数ホストを扱いたい
 - メトリクスを集めたい
 
-これらはすべて **Far Future** です。
+これらはすべて Far Future です。
 
 - Issue に書いてもよい
 - しかし設計してはいけません
@@ -205,28 +195,28 @@ Li+ は「完成」を定義しません。
 
 - Li+ は小さく始まる
 - 実行がすべての起点になる
-- 失敗は正常な情報
+- 失敗は正常な情報である
 - 改善は証拠からしか生まれない
-- 人間が止める
+- 最後に止めるのは人間
 
 ---
 
 ## What This Example Is Not
 
 - 完成したアーキテクチャ
-- 推奨実装
 - ベストプラクティス集
+- 守るべき手順書
 
-これは **一つの流れ** です。
+これは一つの流れです。
 
 ---
 
 ## Summary
 
-この仮想プロジェクトは、  
+この Workflow Example は、  
 Li+ が次の問いにどう答えるかを示しています。
 
-> 「今、これは十分か？」
+今、これは十分か？
 
 Li+ はその問いを、  
-**実行結果だけを材料にして**投げ返します。
+実行結果だけを材料にして人間に返します。
