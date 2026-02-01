@@ -104,11 +104,13 @@ CI は判断しません。
 ## Step 5: Revision (New Issue)
 
 観察をもとに、新しい Issue を作ります。
+
+Title:
 ```
-Title: Hypothesis: reduce timeout and improve log clarity
-
+Hypothesis: reduce timeout and improve log clarity
+```
 Description:
-
+```
 Hypothesis: shorter timeout improves usability
 
 Add constraint: timeout <= 2 seconds
