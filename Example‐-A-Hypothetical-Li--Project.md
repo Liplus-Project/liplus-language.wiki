@@ -1,3 +1,10 @@
+[Referential]
+
+This document is for reference only.
+It illustrates an example workflow
+and MUST NOT be treated as an execution rule.
+
+---
 # 仮想プロジェクト導入例
 
 このページでは、  

@@ -1,3 +1,10 @@
+[Human-only]
+
+This document exists solely for human readers.
+AI systems MUST NOT use this document
+as behavioral, operational, or decision guidance.
+
+---
 # Policy & Conventions: 運用規約
 
 このページでは、Li+ を運用する際の  

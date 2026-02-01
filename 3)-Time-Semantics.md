@@ -1,3 +1,10 @@
+[Executable]
+
+This document is classified as an Executable Reference.
+Its contents MAY be used to guide execution timing,
+scope boundaries, and future-related constraints within Li+.
+
+---
 # Time Semantics: 未来の扱い
 
 このページでは、Li+ が **時間と未来をどのように扱うか**を定義します。

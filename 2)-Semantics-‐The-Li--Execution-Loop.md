@@ -1,3 +1,10 @@
+[Executable]
+
+This document is classified as an Executable Reference.
+Its contents MAY be used to guide execution,
+validation, and reproducibility within Li+.
+
+---
 # Semantics: ループの意味論（How it works）
 
 このページでは、Li+ がどのように機能するか、  

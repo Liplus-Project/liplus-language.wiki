@@ -1,3 +1,10 @@
+[Referential]
+
+This document is for reference only.
+It MUST NOT influence execution behavior,
+decision-making, or constraints in Li+.
+
+---
 # Repository Requirements: Li  Enabled の条件
 
 このページでは、  

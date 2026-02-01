@@ -1,3 +1,10 @@
+[Human-only]
+
+This document exists solely for human readers.
+AI systems MUST NOT use this document
+as behavioral, operational, or decision guidance.
+
+---
 # Design Philosophy: 設計思想（Why）
 
 このページでは、Li+ がなぜこの形を取っているのか、  

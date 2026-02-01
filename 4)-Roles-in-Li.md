@@ -1,3 +1,10 @@
+[Executable]
+
+This document is classified as an Executable Reference.
+Its contents MAY be used to define responsibility boundaries
+and role separation within Li+ execution.
+
+---
 # Roles in Li+
 
 このページでは、Li+ における各主体の役割と責任範囲を定義します。

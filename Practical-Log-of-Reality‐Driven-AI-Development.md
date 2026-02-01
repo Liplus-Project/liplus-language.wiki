@@ -1,3 +1,10 @@
+[Executable]
+
+This document is classified as an Executable Reference.
+Its contents MAY be used to guide execution,
+observation handling, and adjustment behavior in Li+.
+
+---
 # 現実駆動AI開発 実践ログ（Li+）
 
 このドキュメントは、  

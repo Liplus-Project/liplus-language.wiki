@@ -1,3 +1,10 @@
+[Referential]
+
+This document is for reference only.
+It MUST NOT influence execution behavior,
+decision-making, or constraints in Li+.
+
+---
 This page demonstrates a minimal Li+ execution loop using CI.
 
 このページでは、  

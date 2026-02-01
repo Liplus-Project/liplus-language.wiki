@@ -1,3 +1,10 @@
+[Executable]
+
+This document is classified as an Executable Reference.
+Its contents MAY be used for reproducibility validation
+and inheritance verification within Li+.
+
+---
 # Li+ 継承後AI 再現性テスト（最小8ケース）
 
 このテストは、

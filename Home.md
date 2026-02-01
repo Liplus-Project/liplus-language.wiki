@@ -1,3 +1,10 @@
+[Human-only]
+
+This page exists as a navigation and overview entry
+for human readers only.
+It MUST NOT be used as execution or decision guidance.
+
+---
 # Li+ (liplus) Language
 
 Li+ は、**AI と現実のズレを前提にした開発のための言語／プロトコル**です。  
