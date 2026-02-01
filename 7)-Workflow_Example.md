@@ -247,7 +247,7 @@ Li+ が次の問いにどう答えるかを示しています。
 Li+ はその問いを、  
 **実行結果だけを材料にして**人間に返します。
 
-
+---
 NOTE:
 This page is intentionally written without internal code blocks.
 When copying or editing this document,
