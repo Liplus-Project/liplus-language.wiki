@@ -33,12 +33,12 @@
 ## Step 1: Initial Hypothesis (Issue)
 
 最初の Issue は、次のように書かれます。
-Title: 
+Title: 英語(ascii)
 ```
 Hypothesis: detect unreachable host via ping
 ```
 
-Description:
+Description:日本語（マルチランゲージ）
 ```
 Hypothesis: the program can detect if a host is unreachable by sending ping
 
@@ -105,11 +105,11 @@ CI は判断しません。
 
 観察をもとに、新しい Issue を作ります。
 
-Title:
+Title:英語（ascii）
 ```
 Hypothesis: reduce timeout and improve log clarity
 ```
-Description:
+Description:日本語（マルチランゲージ）
 ```
 Hypothesis: shorter timeout improves usability
 
