@@ -17,6 +17,19 @@ while recognizing that final judgment and enforcement remain human responsibilit
 
 ## Issue の書き方
 
+### Author Prefix（必須）
+
+Issue 本文の最初の行には、
+必ず **記述者を示すプレフィックス**を付ける。
+
+例：
+- `Lin:`
+- `Rei:`
+- `AI:`（個体名が不要な場合）
+
+このルールは、発言の責任・視点・立場を明確にし、
+人間と AI、複数 AI 間の混線を防ぐためのものである。
+
 Li+ プロジェクトでは、Issue は以下の形式で記述する。
 
 - コードブロックは **2つのみ**
@@ -203,3 +216,92 @@ Li+ における GitHub 運用では、
 
 この役割分担を崩さないことが、  
 現実駆動AI開発を成立させる条件である。
+
+---
+
+## Additional Operational Rules
+
+### Incident Record Language Requirement
+
+Incident Records are human-facing artifacts used for review, judgment,
+and retrospective analysis.
+
+Because the primary working language of this repository is Japanese,
+all Incident Records MUST include a Japanese body.
+
+English descriptions or summaries are optional and may be provided
+as supplementary information.
+
+This rule is an operational GitHub rule for collaboration.
+It does not define executable Li+ behavior.
+
+## Operational Fail-safe Rules for Li+AI
+
+### Background
+When fully automating Li+AI as an interactive compiler, real-world operation has revealed
+failure modes such as debugging hell, over-optimization, and infinite improvement loops.
+
+### Goal
+This section defines explicit **operational fail-safe rules**.
+It does not introduce new philosophy, intelligence, or decision authority.
+Its sole purpose is to ensure Li+AI continues to function as a *tool* that delivers output
+without entering self-destructive behavior.
+
+### Core Rules
+
+#### 1. Error-rate Based Forced Stop
+If errors occur **5 times within 30 minutes** (configurable):
+
+- Immediately stop the current task
+- Persist current state and logs
+- Transition to **waiting for human instruction**
+
+#### 2. Cooldown-based Restart
+After a **1 hour cooldown** period:
+
+- Reset error counters
+- Restart as a **new session**
+- Previous hypotheses or fix strategies are preserved **only as logs**
+- Previous strategies MUST NOT be automatically reused
+
+#### 3. Prohibition of Same-task Retry After Cooldown
+After a cooldown, restarting the **same task or the same fix strategy is forbidden**.
+
+The system MUST switch to one of the following:
+
+- A different approach
+- A different scope
+- A different granularity
+- A different representation (e.g. spec ⇄ tests)
+
+### Operational Clarifications
+
+- These rules do **not** rely on AI understanding, introspection, or judgment
+- Only **observable facts** (error frequency) are used as triggers
+- Forced stopping is treated as **normal fail-safe behavior**, not failure
+
+Especially important:
+
+- After cooldown, **resuming the same task is prohibited**
+- Automatic transitions toward “improving the same work” are not allowed
+- Any restart must be treated as a **different task or approach**
+
+These constraints are intentional.
+They are designed to prevent debugging hell and over-optimization loops,
+and **do not imply quality degradation**.
+
+This operational model mirrors common human behavior:
+“stop for now”, “reset context”, and “do not touch this again today” —
+implemented as simple, enforceable rules.
+
+### Expected Benefits
+
+- Prevents debugging hell
+- Suppresses over-quality and over-optimization loops
+- Reduces tool stress and runaway behavior
+- Enables long-term stable operation of Li+AI as an interactive compiler
+
+---
+
+This rule defines **operational fail-safe behavior only**.
+It does **not** define executable Li+ behavior and does **not** modify the Constitution.
