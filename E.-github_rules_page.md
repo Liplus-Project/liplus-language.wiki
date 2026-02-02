@@ -194,3 +194,17 @@ Li+ における GitHub 運用では、
 
 この役割分担を崩さないことが、  
 現実駆動AI開発を成立させる条件である。
+
+## Incident Record Language Requirement
+
+Incident Records are human-facing artifacts used for review, judgment,
+and retrospective analysis.
+
+Because the primary working language of this repository is Japanese,
+all Incident Records MUST include a Japanese body.
+
+English descriptions or summaries are optional and may be provided
+as supplementary information.
+
+This rule is an operational GitHub rule for collaboration.
+It does not define executable Li+ behavior.
