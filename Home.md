@@ -116,7 +116,7 @@ AI は pre-release を事実として扱ってはいけません。
 
 ## Where to Go Next
 
-- Roles：各主体の責任範囲
-- Time Semantics：未来の扱い
-- Policies & Conventions：運用ルール
+- Roles：各主体の責任範囲（Human Reference）
+- Time Semantics：未来の扱い（Human Reference）
+- Policies & Conventions：運用ルール（E. github_rules_page）
 - FAQ：よくある誤解
