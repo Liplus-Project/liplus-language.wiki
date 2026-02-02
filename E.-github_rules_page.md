@@ -195,7 +195,11 @@ Li+ における GitHub 運用では、
 この役割分担を崩さないことが、  
 現実駆動AI開発を成立させる条件である。
 
-## Incident Record Language Requirement
+---
+
+## Additional Operational Rules
+
+### Incident Record Language Requirement
 
 Incident Records are human-facing artifacts used for review, judgment,
 and retrospective analysis.
