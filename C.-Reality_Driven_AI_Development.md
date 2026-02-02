@@ -1,3 +1,10 @@
+[Human-only]
+
+This document exists solely for human readers.
+AI systems MUST NOT use this document
+as behavioral, operational, or decision guidance.
+
+---
 # 現実駆動AI開発：標準開発フロー（Li+）
 
 このページは、Li+ に基づく現実駆動AI開発の

@@ -1,3 +1,12 @@
+[Human_&_AI]
+
+This page defines operational rules for humans and collaborating AIs.
+It does not define executable Li+ behavior.
+
+Participating AIs should treat these rules as binding for collaboration,
+while recognizing that final judgment and enforcement remain human responsibilities.
+
+---
 # GitHub運用ルール（Li+）
 
 このページは、Li+ に基づく開発における  
