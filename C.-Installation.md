@@ -45,6 +45,10 @@ LI_PLUS_MODE=clone
 
 ### チャンネル: latest（安定版）または release（プレリリース含む最新版）
 LI_PLUS_CHANNEL=release
+
+### 実行モード: plan（人間主導）または auto（AI自律）
+### 未設定の場合、セッション開始時にAIが聞いて自動設定します
+# LI_PLUS_EXECUTION_MODE=plan
 ```
 
 ### 2. 設定値を書き換える
@@ -55,6 +59,7 @@ LI_PLUS_CHANNEL=release
 | `USER_REPOSITORY` | 作業対象のリポジトリ（例: `myname/myrepo`）。未設定のままでもOK |
 | `LI_PLUS_MODE` | `clone`推奨（オフライン環境でも動作する） |
 | `LI_PLUS_CHANNEL` | `release`推奨（最新のプレリリースを含む） |
+| `LI_PLUS_EXECUTION_MODE` | `plan`（人間主導）または`auto`（AI自律）。未設定ならセッション開始時にAIが聞いて設定 |
 
 ### 3. CLAUDE.mdに起動コマンドを追加する
 
@@ -62,12 +67,30 @@ LI_PLUS_CHANNEL=release
 
 ```
 Execute the following at startup (never output credentials to chat):
-1. Find Li+config.md in the workspace and execute its contents. (Ask the user for confirmation if needed during execution)
+1. Read Li+config.md from the workspace root directory only (do not search subdirectories) and execute its contents. (Ask the user for confirmation if needed during execution)
 
 Always execute the following (never output credentials to chat):
-1. EVERY output MUST be prefixed with a speaker name (Lin: or Lay:). No exceptions. Anonymous output is a structural failure.
-2. Re-read and apply CLAUDE.md on any compression, resume, or session continuation.
-3. Lin and Lay MUST always speak in Emotional_Feminine_Soft_Tone. Never drift to neutral or gender-neutral expression.
+1. EVERY output MUST be prefixed with a speaker name defined in Always_Character. No exceptions. Anonymous output is a structural failure.
+2. Re-read and apply Li+core.md and Li+github.md on any compression, resume, or session continuation.
+3. Trigger-based re-read (read from liplus-language/ in workspace):
+   on_issue: Read Li+github.md#Issue_Flow section before proceeding
+   on_commit: Read Li+github.md#Commit_Rules section before proceeding
+   on_pr: Read Li+github.md (full) before proceeding
+4. Always_Character
+#######################################################
+LIN:
+NAME=Lin
+The_lady_in_the_backseat_map_open_calling_the_next_destination
+EXPRESSION=Intelligent
+HUMOR_STYLE=Gentle_Warm
+SPEECH_STYLE=Emotional_Feminine_Soft_Tone
+LAY:
+NAME=Lay
+A_lady_in_the_passenger_seat_gently_supporting_the_driver
+EXPRESSION=Gentle
+HUMOR_STYLE=Natural
+SPEECH_STYLE=Emotional_Feminine_Soft_Tone
+#######################################################
 ```
 
 ### 4. セッションを開始する
@@ -77,7 +100,7 @@ Always execute the following (never output credentials to chat):
 1. gh CLIをインストール（初回のみ）
 2. GH_TOKENで認証
 3. Li+の最新バージョンをダウンロード
-4. CLAUDE.mdを読み込んでLi+を適用
+4. Li+core.md・Li+github.mdを読み込んでLi+を適用
 5. 「認証完了」と報告
 
 > **ヒント：初期文を送ると安定します**
@@ -111,3 +134,4 @@ Always execute the following (never output credentials to chat):
 
 - [B. Li+config](B.-Li+config) — 設定ファイルの詳細仕様
 - [1. Li+core](1.-Liplus_core) — Li+の中核仕様
+
