@@ -28,28 +28,9 @@ Li+のセットアップは、ワークスペースに設定ファイルを配�
 
 ## セットアップ手順
 
-### 1. Li+configファイルを作成する
+### 1. Li+config.mdをダウンロードして配置する
 
-ワークスペースフォルダに `Li+config.md` を作成し、以下の内容を記入します。
-
-```
-# Li+ Config
-
-## ユーザー設定（ここを編集してください）
-
-GH_TOKEN=github_pat_ここにトークンを貼り付ける
-USER_REPOSITORY=owner/repository-name
-
-### 取得モード: api（軽量）または clone（ローカルで動作）
-LI_PLUS_MODE=clone
-
-### チャンネル: latest（安定版）または release（プレリリース含む最新版）
-LI_PLUS_CHANNEL=release
-
-### 実行モード: plan（人間主導）または auto（AI自律）
-### 未設定の場合、セッション開始時にAIが聞いて自動設定します
-# LI_PLUS_EXECUTION_MODE=plan
-```
+[最新リリース](https://github.com/Liplus-Project/liplus-language/releases/latest) のAssetsから `Li+config.md` をダウンロードし、ワークスペースフォルダに配置します。
 
 ### 2. 設定値を書き換える
 
