@@ -2,7 +2,7 @@
 
 **Li+config.md** は、Li+をセッションで動作させるための設定ファイルです。
 
-ワークスペース直下に配置し、ユーザーが直接編集します。セッション開始時にAIがこのファイルを読み込み、認証・バージョン取得・ペルソナ適用を自動的に実行します。
+ワークスペース直下に配置し、ユーザーが直接編集します。セッション開始時にAIがこのファイルを読み込み、環境検出・認証・バージョン取得・設定ファイル生成を自動的に実行します。
 
 ---
 
@@ -21,12 +21,12 @@ GitHub Personal Access Token。Li+リポジトリへのアクセスと、作業�
 
 ### LI_PLUS_MODE
 
-Li+リポジトリのLi+core.mdとLi+github.mdを取得する方法を指定します。
+Li+リポジトリからLi+ファイルを取得する方法を指定します。
 
 | 値 | 動作 |
 |----|------|
-| `api` | GitHub APIで直接Li+core.md・Li+github.mdを取得（軽量） |
-| `clone` | リポジトリをローカルにclone/checkoutして取得（ローカルで動作） |
+| `api` | GitHub APIで直接Li+ファイルを取得（軽量。trigger-based re-readなどの継続機能は保証しない） |
+| `clone` | リポジトリをローカルにclone/checkoutして取得（継続利用推奨） |
 
 ### LI_PLUS_CHANNEL
 
@@ -54,9 +54,15 @@ AIの自律度を切り替えます。未設定の場合、セッション開始
 
 セッション開始時にAIが自動実行するステップです。このセクションはユーザーが編集する必要はありません。
 
-### ステップ1: ファイル削除許可の取得
+### ステップ1: 環境検出
 
-`mcp__cowork__allow_cowork_file_delete` でワークスペース内ファイルの削除許可を取得します。以降の全ステップより先に実行します。
+ランタイム環境を自動判定します。
+
+| 環境変数 | 判定結果 |
+|---------|---------|
+| `CODEX_HOME` or `CODEX_THREAD_ID` が存在 | runtime=codex |
+| `CLAUDECODE` が存在 | runtime=claude |
+| どちらもなし | ユーザーに1回確認 |
 
 ### ステップ2: gh CLIインストール
 
@@ -70,23 +76,41 @@ AIの自律度を切り替えます。未設定の場合、セッション開始
 
 `GH_TOKEN` を読み込んでgh CLIで認証します。認証情報はチャットに出力しません。
 
-### ステップ4: Li+バージョン取得とLi+core.md/Li+github.md適用
+### ステップ4: Li+ファイル取得と適用
 
-`LI_PLUS_CHANNEL` で対象バージョンを決定し、`LI_PLUS_MODE` に従ってLi+core.mdとLi+github.mdを取得・適用します。
+`LI_PLUS_CHANNEL` で対象バージョンを決定し、`LI_PLUS_MODE` に従ってLi+ファイルを取得・適用します。
+
+取得対象: Li+core.md、Li+github.md、Li+agent.md
 
 **cloneモードの場合：**
 
 1. 対象リポジトリは Liplus-Project/liplus-language の対象バージョン
 2. ワークスペース内に `liplus-language` ディレクトリが存在する場合 → `fetch --tags` → 対象タグへ checkout
 3. 存在しない場合 → ワークスペースへ直接 clone
-4. Li+core.md を読み込む
-5. Li+github.md を読み込む
+4. Li+core.md、Li+github.md、Li+agent.md を読み込む
 
-### ステップ5: USER_REPOSITORY の作業クローン準備
+### ステップ5: 設定ファイルの自動生成（Bootstrap）
+
+Li+agent.md テンプレートから、ランタイムに応じた設定ファイルを生成します。
+
+| ランタイム | 生成先 |
+|-----------|--------|
+| codex | `{workspace_root}/AGENTS.md`（Li+config.md と同じディレクトリ） |
+| claude | `{workspace_root}/.claude/CLAUDE.md`（Li+config.md と同じディレクトリ直下） |
+
+判定ロジック：
+
+- ファイルが存在しない → Li+agent.md の内容で新規作成
+- ファイルが存在し `Li+ BEGIN` sentinel を含む → スキップ（Li+適用済み）
+- ファイルが存在するが sentinel なし → ユーザーに確認（Li+セクションを追記 or スキップ）
+
+Bootstrap は次回セッションから有効になります。現セッションは Li+config.md の実行で継続します。
+
+### ステップ6: USER_REPOSITORY の作業クローン準備
 
 `USER_REPOSITORY` が `owner/repository-name`（デフォルト値）の場合はスキップします。
 
-### ステップ6: 完了報告
+### ステップ7: 完了報告
 
 起動完了を報告します。
 
