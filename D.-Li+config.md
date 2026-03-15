@@ -43,10 +43,27 @@ AIの自律度を切り替えます。未設定の場合、セッション開始
 
 | 値 | 動作 |
 |----|------|
-| `plan` | 人間主導。着手タイミングとPRレビューは人間が判断する（issue作成・クローズはAI）|
+| `trigger` | 人間主導。人間がトリガーを引いたらAIがPRレビューまで一直線に実行する（issue作成・クローズはAI）|
 | `auto` | AI自律。issue選択・着手・PRレビューをAIが行う |
 
 リリースはどちらのモードでも人間の確認が必要です。
+
+### LI_PLUS_WEBHOOK_STATE_DIR
+
+`mcp__github-webhook-mcp` が利用できない時に、前景スレッドが lightweight webhook 通知を読むための**任意設定**です。
+
+| 値 | 動作 |
+|----|------|
+| 未設定 | ローカル fallback を強制しない。bundled helper は既定候補を見つけた時だけ使う |
+| 絶対パス | そのディレクトリを webhook state dir として使う |
+| ワークスペース相対パス | `workspace_root` から解決して webhook state dir として使う |
+
+想定ディレクトリは `github-webhook-mcp` の状態保存先で、`events.json`、`trigger-events/`、`codex-runs/` を含みます。
+
+注意:
+
+- local fallback helper は `LI_PLUS_MODE=clone` で `liplus-language/` clone が手元にある場合にだけ使えます
+- shared instruction へ機械固有の絶対パスを直接書いてはいけません。必要なパスはこの設定値へ寄せます
 
 ---
 
@@ -121,3 +138,4 @@ Bootstrap は次回セッションから有効になります。現セッショ�
 - `GH_TOKEN` はチャットに出力されません
 - セッションを跨いでgh CLIのPATHは保持されないため、常にフルパス（`~/.local/bin/gh`）で実行されます
 - `LI_PLUS_MODE=clone` の場合、初回セッションはcloneのため時間がかかります。2回目以降はfetch & checkoutのみです
+- `LI_PLUS_WEBHOOK_STATE_DIR` を使う場合、`LI_PLUS_MODE=clone` を推奨します。`api` モードでは bundled helper の利用を前提にできません

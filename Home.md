@@ -11,6 +11,7 @@ Li+は新しい構文を定義しません。**AIがどう判断し、どう実�
 ## 要求仕様書（0–9）
 
 Li+プログラムが満たすべき要件を定義する。
+必要になるまでは `0.-Requirements.md` に集約し、分割が有益な時だけ `1` 以降を追加する。
 
 | ページ | 内容 |
 |--------|------|
@@ -25,10 +26,9 @@ Li+プログラムの仕様書および参照資料。
 | ページ | 内容 |
 |--------|------|
 | [A. Liplus-language Concept](A.-Liplus-language_Concept) | Li+の設計思想と概念 |
-| [B. Liplus_core](B.-Liplus_core) | 中核仕様（ペルソナ・挙動・タスクモード） |
-| [C. Loop_Safety](C.-Loop_Safety) | 繰り返し失敗ループへの対処 |
-| [D. Operational_GitHub](D.-Operational_GitHub) | GitHub運用ルール |
-| [E. Li+config](E.-Li+config) | 設定ファイルの仕様とセッション起動フロー |
-| [F. Installation](F.-Installation) | Li+のセットアップ手順 |
-| [G. hooks-spec](G.-hooks-spec) | フック仕様 |
-| [H. Operations](H.-Operations) | 任意拡張の運用ルール（マイルストーン・ラベル・Discussions） |
+| [B. Liplus_core](B.-Liplus_core) | 中核仕様（ペルソナ・挙動・タスクモード・Loop Safety） |
+| [C. Operational_GitHub](C.-Operational_GitHub) | GitHub運用ルール |
+| [D. Li+config](D.-Li+config) | 設定ファイルの仕様とセッション起動フロー |
+| [E. Installation](E.-Installation) | Li+のセットアップ手順 |
+| [F. hooks-spec](F.-hooks-spec) | フック仕様 |
+| [G. Operations](G.-Operations) | 任意拡張の運用ルール（マイルストーン・ラベル・Discussions） |

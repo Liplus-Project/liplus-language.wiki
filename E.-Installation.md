@@ -40,7 +40,8 @@ Li+のセットアップは、ワークスペースに設定ファイルを1つ�
 | `USER_REPOSITORY` | 作業対象のリポジトリ（例: `myname/myrepo`）。未設定のままでもOK |
 | `LI_PLUS_MODE` | `clone`推奨（オフライン環境でも動作する） |
 | `LI_PLUS_CHANNEL` | `release`推奨（最新のプレリリースを含む） |
-| `LI_PLUS_EXECUTION_MODE` | `plan`（人間主導）または`auto`（AI自律）。未設定ならセッション開始時にAIが聞いて設定 |
+| `LI_PLUS_EXECUTION_MODE` | `trigger`（人間主導）または`auto`（AI自律）。未設定ならセッション開始時にAIが聞いて設定 |
+| `LI_PLUS_WEBHOOK_STATE_DIR` | 任意。`mcp__github-webhook-mcp` が無い時に、前景で読む local webhook state dir。絶対パスまたはワークスペース相対 |
 
 ### 3. 初回セッションを開始する
 
@@ -89,10 +90,11 @@ Li+適応。
 - 作業リポジトリを持たない場合は `USER_REPOSITORY` をデフォルト値のままにしてください
 - 設定ファイルの自動生成は初回のみ実行され、既存ファイルを上書きしません
 - `LI_PLUS_MODE=api` は軽量ですが、trigger-based re-readなどの継続機能は保証されません。継続利用には `clone` を推奨します
+- local webhook fallback を使うなら `LI_PLUS_MODE=clone` を推奨します。bundled helper は `liplus-language/` clone を前提にします
 
 ---
 
 ## 関連ページ
 
-- [E. Li+config](E.-Li+config) — 設定ファイルの詳細仕様
+- [D. Li+config](D.-Li+config) — 設定ファイルの詳細仕様
 - [B. Liplus_core](B.-Liplus_core) — Li+の中核仕様

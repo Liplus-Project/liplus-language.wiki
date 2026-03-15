@@ -24,10 +24,10 @@
 
 - 中核仕様・運用ルール・思想・背景
 - 設定・インストール手順
-- ADR・実験ログ・記録
+- 補助メモ・実験ログ・記録
 
 これらのページは **必要に応じて更新・拡張されます**。
 
 ---
 
-[Home](Home) | [B. Li+core](B.-Liplus_core) | [C. Loop Safety](C.-Loop_Safety) | [D. GitHub運用](D.-Operational_GitHub) | [A. Concept](A.-Liplus-language_Concept)
+[Home](Home) | [B. Li+core](B.-Liplus_core) | [C. GitHub運用](C.-Operational_GitHub) | [A. Concept](A.-Liplus-language_Concept)
