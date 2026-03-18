@@ -3,6 +3,8 @@
 Li+のセットアップは、ワークスペースに設定ファイルを1つ配置するだけです。
 初回セッションでAIが環境を自動検出し、必要なファイルを生成します。
 
+このページは **Quickstart** です。各設定値の意味と起動フローの詳細は [B. Configuration](B.-Configuration) を参照します。
+
 `Li+config.md` は各リリースに添付されています。→ [最新リリース](https://github.com/Liplus-Project/liplus-language/releases/latest)
 
 ---
@@ -34,6 +36,8 @@ Li+のセットアップは、ワークスペースに設定ファイルを1つ�
 
 ### 2. 設定値を書き換える
 
+詳細な意味は [B. Configuration](B.-Configuration) を参照し、ここでは初回セットアップに必要な項目だけ確認します。
+
 | 項目 | 説明 |
 |------|------|
 | `GH_TOKEN` | 取得したPersonal Access Token |
@@ -41,6 +45,8 @@ Li+のセットアップは、ワークスペースに設定ファイルを1つ�
 | `LI_PLUS_MODE` | `clone`推奨（オフライン環境でも動作する） |
 | `LI_PLUS_CHANNEL` | `release`推奨（最新のプレリリースを含む） |
 | `LI_PLUS_EXECUTION_MODE` | `trigger`（人間主導）または`auto`（AI自律）。未設定ならセッション開始時にAIが聞いて設定 |
+| `LI_PLUS_BASE_LANGUAGE` | 人間との対話に使う基本言語。未設定ならセッション開始時にAIが聞いて設定 |
+| `LI_PLUS_PROJECT_LANGUAGE` | issue / PR / commit body など成果物に使うプロジェクト言語。未設定ならセッション開始時にAIが聞いて設定 |
 | `LI_PLUS_WEBHOOK_STATE_DIR` | 任意。`mcp__github-webhook-mcp` が無い時に、前景で読む local webhook state dir。絶対パスまたはワークスペース相対 |
 
 ### 3. 初回セッションを開始する
@@ -55,15 +61,18 @@ Li+config.md を読んで実行して
 AIが自動的に：
 
 1. 環境を検出（Claude / CODEX）
-2. gh CLIをインストール（初回のみ）
-3. GH_TOKENで認証
-4. Li+の最新バージョンをダウンロード
-5. Li+core.md・Li+github.md・Li+agent.mdを読み込み
-6. 環境に応じた設定ファイルを自動生成
+2. 基本言語とプロジェクト言語が未設定なら対話で確認して Li+config.md へ保存
+3. gh CLIをインストール（初回のみ）
+4. GH_TOKENで認証
+5. Li+の最新バージョンをダウンロード
+6. Li+core.md・Li+github.md・Li+agent.mdを読み込み
+7. 環境に応じた設定ファイルを自動生成
+
+詳細な起動ステップ定義は [B. Configuration](B.-Configuration) の「セッション起動フロー」を参照します。
 
 | 環境 | 生成されるファイル |
 |------|------------------|
-| Claude Code | `{workspace_root}/.claude/CLAUDE.md` |
+| Claude Code | `{workspace_root}/.claude/CLAUDE.md` + hookファイル（Li+claude.mdから生成） |
 | CODEX | `{workspace_root}/AGENTS.md` |
 
 ### 4. 次回以降のセッション
@@ -89,6 +98,7 @@ Li+適応。
 - `LI_PLUS_MODE=clone` の初回セッションはリポジトリのcloneのため数秒かかります
 - 作業リポジトリを持たない場合は `USER_REPOSITORY` をデフォルト値のままにしてください
 - 設定ファイルの自動生成は初回のみ実行され、既存ファイルを上書きしません
+- `LI_PLUS_BASE_LANGUAGE` と `LI_PLUS_PROJECT_LANGUAGE` は配布先workspace専用です。liplus-language 本体の日本語運用ルールとは分離されます
 - `LI_PLUS_MODE=api` は軽量ですが、trigger-based re-readなどの継続機能は保証されません。継続利用には `clone` を推奨します
 - local webhook fallback を使うなら `LI_PLUS_MODE=clone` を推奨します。bundled helper は `liplus-language/` clone を前提にします
 
@@ -96,5 +106,5 @@ Li+適応。
 
 ## 関連ページ
 
-- [D. Li+config](D.-Li+config) — 設定ファイルの詳細仕様
-- [B. Liplus_core](B.-Liplus_core) — Li+の中核仕様
+- [B. Configuration](B.-Configuration) — 設定ファイルの詳細仕様
+- [1. Model](1.-Model) — Li+の中核仕様
