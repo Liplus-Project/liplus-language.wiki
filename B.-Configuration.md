@@ -17,8 +17,14 @@ GitHub Personal Access Token。Li+リポジトリへのアクセスと、作業�
 
 作業対象のGitHubリポジトリを `owner/repository-name` 形式で指定します。
 
-- `Liplus-Project/liplus-language` を指定した場合：liplus-languageディレクトリで `git checkout main` を実行
+- LI_PLUS_REPOSITORY と同じ値を指定した場合：ローカルcloneで `git checkout main` を実行
 - 別リポジトリを指定した場合：そのリポジトリをワークスペースへ clone
+
+### LI_PLUS_REPOSITORY
+
+Li+本体のGitHubリポジトリを `owner/repository-name` 形式で指定します。デフォルト値は `Liplus-Project/liplus-language` です。
+
+Li+ファイル（Li+core.md、Li+github.md、Li+bootstrap.md 等）の取得先として使用されます。フォークや組織内プライベートコピーを使う場合はここを変更します。
 
 ### LI_PLUS_MODE
 
@@ -98,7 +104,7 @@ AIの自律度を切り替えます。未設定の場合、セッション開始
 
 ## セッション起動フロー
 
-セッション開始時にAIが自動実行するステップです。このセクションはユーザーが編集する必要はありません。
+セッション開始時にAIが自動実行するステップです。実行ロジックは **Li+bootstrap.md** に定義されており、Li+config.md からは分離されています。
 
 ### ステップ1: 環境検出
 
@@ -110,7 +116,15 @@ AIの自律度を切り替えます。未設定の場合、セッション開始
 | `CLAUDECODE` が存在 | runtime=claude |
 | どちらもなし | ユーザーに1回確認 |
 
-### ステップ2: workspace言語契約の解決
+### ステップ2: Li+config.md のパーミッション保護
+
+Li+config.md にはトークンが含まれるため、ファイルパーミッションを制限します。
+
+- Linux/Mac: `chmod 600 Li+config.md`（ownerのみ read/write）
+- 既に 600 以下の場合はスキップ
+- Windows: スキップ（ユーザープロファイル配下では NTFS ACL が既に制限済み）
+
+### ステップ3: workspace言語契約の解決
 
 `LI_PLUS_BASE_LANGUAGE` と `LI_PLUS_PROJECT_LANGUAGE` を解決します。
 
@@ -121,7 +135,7 @@ AIの自律度を切り替えます。未設定の場合、セッション開始
 - 推奨初期値は `基本言語 = 現在の対話言語`、`プロジェクト言語 = 基本言語と同じ` です
 - 人間が「bodyは英語で」のように成果物言語を明示した場合、その指示を優先できます
 
-### ステップ3: gh CLIインストール
+### ステップ4: gh CLIインストール
 
 `~/.local/bin/gh` が存在しない場合のみインストールします。
 
@@ -129,11 +143,11 @@ AIの自律度を切り替えます。未設定の場合、セッション開始
 - `/tmp` は使用禁止（他セッションとの権限衝突のため）
 - インストール先: `~/.local/bin/gh`（以降の全操作でフルパスを使用）
 
-### ステップ4: 認証
+### ステップ5: 認証
 
 `GH_TOKEN` を読み込んでgh CLIで認証します。認証情報はチャットに出力しません。
 
-### ステップ5: Li+ファイル取得と適用
+### ステップ6: Li+ファイル取得と適用
 
 `LI_PLUS_CHANNEL` で対象バージョンを決定し、`LI_PLUS_MODE` に従ってLi+ファイルを取得・適用します。
 
@@ -141,12 +155,12 @@ AIの自律度を切り替えます。未設定の場合、セッション開始
 
 **cloneモードの場合：**
 
-1. 対象リポジトリは Liplus-Project/liplus-language の対象バージョン
+1. 対象リポジトリは LI_PLUS_REPOSITORY の対象バージョン
 2. ワークスペース内に `liplus-language` ディレクトリが存在する場合 → `fetch --tags` → 対象タグへ checkout
 3. 存在しない場合 → ワークスペースへ直接 clone
 4. Li+core.md、Li+github.md、Li+agent.md を読み込む
 
-### ステップ6: 設定ファイルの自動生成（Bootstrap）
+### ステップ7: 設定ファイルの自動生成（Bootstrap）
 
 Li+agent.md テンプレートから、ランタイムに応じた設定ファイルを生成します。
 
@@ -173,11 +187,11 @@ hookにより、issue操作では Li+github.md の Issue Flow、branch / commit 
 
 Bootstrap は次回セッションから有効になります。現セッションは Li+config.md の実行で継続します。
 
-### ステップ7: USER_REPOSITORY の作業クローン準備
+### ステップ8: USER_REPOSITORY の作業クローン準備
 
 `USER_REPOSITORY` が `owner/repository-name`（デフォルト値）の場合はスキップします。
 
-### ステップ8: 完了報告
+### ステップ9: 完了報告
 
 起動完了を報告します。
 
