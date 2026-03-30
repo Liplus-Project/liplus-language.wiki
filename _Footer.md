@@ -41,4 +41,4 @@
 
 ---
 
-[Home](Home) | [1. Model](1.-Model) | [2. Task](2.-Task) | [3. Operations](3.-Operations) | [A. Concept](A.-Concept)
+[Home](Home) | [1. Model](1.-Model) | [2. Task](2.-Task) | [3. Operations](3.-Operations) | [4. Adapter](4.-Adapter) | [5. Notifications](5.-Notifications) | [A. Concept](A.-Concept) | [B. Configuration](B.-Configuration) | [C. Installation](C.-Installation)
