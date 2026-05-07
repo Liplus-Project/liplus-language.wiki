@@ -32,3 +32,4 @@
 - [l. Li+ license Apache-2.0 rationale](l.-li-plus-license-apache-2-rationale)
 - [m. Character_Instance evolution history](m.-character-instance-evolution-history)
 - [n. prompt as emotion vector controller](n.-prompt-as-emotion-vector-controller)
+- [o. agentic-search five-phase refactor](o.-agentic-search-five-phase-refactor)
