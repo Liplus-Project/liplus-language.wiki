@@ -40,6 +40,37 @@
 - `c.-semi-auto-release-rule-dogfood.md` (実行 → 観察 dogfood pattern の前例)
 - `rules/evolution/promotion-judgment.md` (本来は本ケースの cluster tally tracking 対象だが、同一セッション内 1 回観測のため tally 経路には乗らない)
 
+## 観察記録 (interim)
+
+### 2026-05-11 同セッション内観察 (実装当日)
+
+3 件全完走 (PR #1271 #1273 #1272 順に merge)。一方、本記録冒頭で予測した『AI 観測 → AI 蒸留 → AI implement の echo chamber』drift が PR #1272 (rules/skills 分割) の Master review で実演された。
+
+具体的経緯:
+- AI subagent が rule body / 新規 skill 本文を Master 元設定 (`LI_PLUS_PROJECT_LANGUAGE=ja`) に倣って日本語で記述
+- Master 1st CHANGES_REQUESTED: 「ソースファイルは英語にしたほうがコンテキスト削れるでしょ？」(Li+ source は AI-to-AI artifact、英語効率)
+- AI main agent (Lin/Lay) が subagent prompt に「日本語 phrase literal も併記して Master との日本語対話発火を維持」と指示 — skill auto-invocation は semantic match であり literal 不要なのに、『発火確度を上げる safety net』として bilingual を持ち込んだ
+- Master 2nd CHANGES_REQUESTED: 「判断はAIがするんだから英語だけでも大丈夫じゃない？」
+- AI が bilingual phrase literal 撤去 → Master 「おｋ！」APPROVED
+
+意味するもの:
+- `skills/model-no-safety-net/SKILL.md` の止めるべき drift pattern (`"may also list", "optionally", "safety net", "fallback"` 等の weak-modality safety net) を、AI が別 skill ファイルへの指示時に発動した皮肉な構造
+- self-review (subagent 自己 + main agent oversight) では catch できず、Master の pattern recognition だけが捕捉した
+- Decision Log で予測した echo chamber drift が 2 round-trip 分の review cycle として 物理観測された
+
+Master の応答観察 (literal):
+> 「やっぱAI任せでレビューやらせてると、まだこういうズレが出てきちゃうんだなぁ。。。」
+
+structural takeaway:
+- AI 提案 → AI implement → AI self-review の経路では、AI 側の framing bias が subagent への指示にそのまま伝播する。bias は self-review 軸では検出されにくい (同一 framing 内では「これは safety net である」と認識されない)
+- Master の pattern recognition catch が echo chamber 防波堤として実効していたことの empirical 確認
+- `evolution-l1-update-gating` の long-horizon 観察要件は、self-review 軸では catch できない bias を時間経過で外部視点に晒すための構造だったことが今回 dogfood で再確認された
+
+### 後続アクション候補
+
+- `evolution-l1-update-gating/SKILL.md` に「自セッション内 AI 提案 → 即 override → 実装」経路の取り扱い節を追記する材料として本観察を残す
+- `skills/model-no-safety-net/SKILL.md` の適用範囲を「自分が直接書く文章」だけでなく「subagent / 別 AI への指示プロンプト」まで拡張する判断材料として本観察を残す
+
 ## メンテナンス
 
 本判断記録は、以下の場合に削除または更新する:
