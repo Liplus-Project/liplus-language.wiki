@@ -100,6 +100,7 @@ wiki 内の閲覧は wiki sidebar の「判断記録 (a-)」セクション、�
 | [`n.-prompt-as-emotion-vector-controller`](https://github.com/Liplus-Project/liplus-language/wiki/n.-prompt-as-emotion-vector-controller) | prompt = 感情ベクトル controller、Li+ rules は emotion vector engineering |
 | [`o.-agentic-search-five-phase-refactor`](https://github.com/Liplus-Project/liplus-language/wiki/o.-agentic-search-five-phase-refactor) | agentic-search 5-phase refactor — skill encapsulation と内部知識の比較基線化 |
 | [`p.-character-instance-output-styles-migration`](https://github.com/Liplus-Project/liplus-language/wiki/p.-character-instance-output-styles-migration) | Character_Instance loading mechanism を rules slot から output-styles slot に移行 (Claude adapter) |
+| [`q.-li-plus-lightening-l1-gate-override`](https://github.com/Liplus-Project/liplus-language/wiki/q.-li-plus-lightening-l1-gate-override) | Li+ 軽量化 3 件並走 — L1 update gate override の判断記録 (2026-05-11) |
 
 ---
 

@@ -33,3 +33,4 @@
 - [m. Character_Instance evolution history](m.-character-instance-evolution-history)
 - [n. prompt as emotion vector controller](n.-prompt-as-emotion-vector-controller)
 - [o. agentic-search five-phase refactor](o.-agentic-search-five-phase-refactor)
+- [q. Li+ lightening L1 gate override](q.-li-plus-lightening-l1-gate-override)
