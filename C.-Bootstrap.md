@@ -56,7 +56,7 @@ Li+config.md にはトークンが含まれるため、ファイルパーミッ�
 
 `LI_PLUS_BASE_LANGUAGE` と `LI_PLUS_PROJECT_LANGUAGE` を解決する。
 
-- これらは **配布先 workspace 専用** の設定であり、LI_PLUS_REPOSITORY 内部のガバナンスとは分離する
+- これらは **配布先 workspace 専用** の設定であり、LI_PLUS_REPO 内部のガバナンスとは分離する
 - `LI_PLUS_BASE_LANGUAGE` は人間との対話の既定言語。issue/discussion/PR コメントのような会話返信もこちらが既定
 - `LI_PLUS_PROJECT_LANGUAGE` は issue / PR / commit body や保存する要求仕様書など durable artifact の既定言語
 - どちらか未設定の場合、AI がセッション開始時に1回対話で確認し、Li+config.md へ書き戻す
@@ -87,14 +87,14 @@ Li+config.md にはトークンが含まれるため、ファイルパーミッ�
 **3.2. `LI_PLUS_MODE` による Li+ ソース取得**
 
 **api モード:**
-- `rules/` 配下の全 `*.md` を対象バージョンで GitHub API から LI_PLUS_REPOSITORY より取得
+- `rules/` 配下の全 `*.md` を対象バージョンで GitHub API から LI_PLUS_REPO より取得
 - `skills/` 配下の全 `<name>/SKILL.md` を対象バージョンで GitHub API から取得
 - 検出した runtime に応じて `adapter/claude/` または `adapter/codex/` を取得
 
 **clone モード:**
 
-1. 対象リポジトリは LI_PLUS_REPOSITORY の対象バージョン
-2. ワークスペース内に LI_PLUS_REPOSITORY 由来のディレクトリが存在するか確認
+1. 対象リポジトリは LI_PLUS_REPO の対象バージョン
+2. ワークスペース内に LI_PLUS_REPO 由来のディレクトリが存在するか確認
    - 存在しない → 対象タグを直接 clone し、手順 3 へ
    - 存在する → `fetch --tags` を実行し:
      a. 現在 checkout 中のタグと、`LI_PLUS_CHANNEL` から解決した対象タグを両方確認して報告
@@ -133,13 +133,13 @@ Li+config.md にはトークンが含まれるため、ファイルパーミッ�
 **4c.2. `.claude/rules/` ファイル生成（再帰ディレクトリミラー）**
 
 - `{workspace_root}/.claude/rules/` が存在しなければ作成
-- LI_PLUS_REPOSITORY の `rules/**/*.md` を再帰走査し（`model/` `evolution/` `task/` `operations/` subdir を含む）、`rules/model/character_Instance.md` を除いた各ファイルについて:
-  - LI_PLUS_REPOSITORY/rules/ からの相対パスを保持してターゲットへ配置する（例: `rules/model/absolute.md` → `.claude/rules/model/absolute.md`）
+- LI_PLUS_REPO の `rules/**/*.md` を再帰走査し（`model/` `evolution/` `task/` `operations/` subdir を含む）、`rules/model/character_Instance.md` を除いた各ファイルについて:
+  - LI_PLUS_REPO/rules/ からの相対パスを保持してターゲットへ配置する（例: `rules/model/absolute.md` → `.claude/rules/model/absolute.md`）
   - ターゲットが存在しない、またはソースタグが現在のターゲットタグと異なる場合、ソース内容をコピー。ソースは既に `globs:` + `alwaysApply: true` + `layer:` frontmatter を含む
   - 必要なら subdir を作成
   - ソースタグが一致する場合はスキップ
 - `character_Instance.md` の生成（output-styles slot）:
-  - source body = LI_PLUS_REPOSITORY/`rules/model/character_Instance.md`（rules-format frontmatter を除去した body 部、codex adapter と共有）
+  - source body = LI_PLUS_REPO/`rules/model/character_Instance.md`（rules-format frontmatter を除去した body 部、codex adapter と共有）
   - target = `{workspace_root}/.claude/output-styles/character_Instance.md`
   - 付与する output-styles frontmatter: `name: character_Instance` + `description: Lin/Lay character pair binding for human-facing dialogue` + `keep-coding-instructions: true`（このフラグを付与しないと、custom output-style 有効化時に Claude Code 既定のコーディング作法 / TodoWrite / ツール使用ガイダンスが system prompt から除外される。出典: https://code.claude.com/docs/en/output-styles.md）
   - 旧 rules slot からの一回限り migration:
@@ -150,17 +150,17 @@ Li+config.md にはトークンが含まれるため、ファイルパーミッ�
     - target が存在する場合はスキップ（Create-only）
   - 必要なら `{workspace_root}/.claude/output-styles/` subdir を作成
   - タグベースの上書きは行わない。ユーザーカスタマイズはアップデートをまたいで保護される
-- 古い rules の削除: `{workspace_root}/.claude/rules/` 配下で LI_PLUS_REPOSITORY/rules/ の対応パスに存在しないファイル（ただし `{workspace_root}/.claude/rules/` 起点の相対パスが `model/character_Instance.md` でないもの）は削除。空になった subdir も削除（`model/character_Instance.md` 例外は migration が走らなかった「両方存在」ケースに対する safety net として残置）
+- 古い rules の削除: `{workspace_root}/.claude/rules/` 配下で LI_PLUS_REPO/rules/ の対応パスに存在しないファイル（ただし `{workspace_root}/.claude/rules/` 起点の相対パスが `model/character_Instance.md` でないもの）は削除。空になった subdir も削除（`model/character_Instance.md` 例外は migration が走らなかった「両方存在」ケースに対する safety net として残置）
 
 **4c.3. `.claude/skills/` ファイル生成（flat ディレクトリミラー）**
 
 - `{workspace_root}/.claude/skills/` が存在しなければ作成
-- LI_PLUS_REPOSITORY の `skills/<name>/SKILL.md` を **flat** に走査する（subdir は持たない）:
+- LI_PLUS_REPO の `skills/<name>/SKILL.md` を **flat** に走査する（subdir は持たない）:
   - target = `.claude/skills/<name>/SKILL.md`
   - 必要なら subdir を作成
   - ソースをそのままコピー（ソースは既に Claude Code skill frontmatter を含む）
   - ソースタグが一致する場合はスキップ
-- 古い skills の削除: `.claude/skills/` 配下で LI_PLUS_REPOSITORY/skills/ に存在しない `<name>/` ディレクトリは再帰削除
+- 古い skills の削除: `.claude/skills/` 配下で LI_PLUS_REPO/skills/ に存在しない `<name>/` ディレクトリは再帰削除
 
 注意: Claude Code の skill 探索は `.claude/skills/` 配下の subdir を辿らない。skill 名は flat 階層で一意である必要があり、レイヤー属性は skill 名の接頭辞規約で表現する（例: `evolution-judgment-learning`）。
 
@@ -178,8 +178,25 @@ Li+config.md にはトークンが含まれるため、ファイルパーミッ�
   - 既存の `{workspace_root}/.claude/hooks/*.sh` 内のソースタグを確認（例: `# Source: adapter/claude/hooks/on-session-start.sh (build-2026-03-30.14)`）
   - 現在のターゲットタグと一致 → スキップ（最新）
   - 不一致またはタグなし → `adapter/claude/hooks/*.sh` を再コピーし、`{LI_PLUS_TAG}` を現在のターゲットタグへ置換（settings.json は再生成しない）
-- `on-session-start.sh` が Cold-start Synthesis 素材の emitter。stdout はセッション開始コンテキストへ注入される（Claude Code SessionStart 契約）。素材は `rules/evolution/cold-start-synthesis.md` のリテラル、直近の `docs/a.-` 先頭、最新リリースタグ、open in-progress issue、self-evaluation 先頭。synthesis は hook ではなく Character_Instance を介して AI が行う
+- `on-session-start.sh` が Cold-start Synthesis 素材の emitter。stdout はセッション開始コンテキストへ注入される（Claude Code SessionStart 契約）。素材は `rules/evolution/cold-start-synthesis.md` のリテラル、直近の `docs/a.-` 先頭、最新リリースタグ、open in-progress issue、self-evaluation 先頭、promotion candidates。synthesis は hook ではなく Character_Instance を介して AI が行う
 - `.sh` ファイルには実行権限を付与
+
+**4c.5. cold-start state ディレクトリの準備（diff-only 出力の永続化）**
+
+- `on-session-start.sh` は session 冒頭 context 消費を抑えるため、各素材 section の sha256 fingerprint を `{workspace_root}/.claude/state/last-cold-start-emit.json` に永続化し、次回の `startup` matcher 発火時に変化した section だけを emit する（毎セッション全文出力は diff-only 設計の意義を打ち消す）。
+- `{workspace_root}/.claude/state/` が存在しなければ作成する
+- `{workspace_root}/.claude/state/.gitignore` が存在しなければ以下のリテラルで作成する（ユーザー変更済みの場合は上書きしない）：
+
+  ```
+  # Li+ hook runtime state — local-only, not version-controlled.
+  *
+  !.gitignore
+  ```
+
+  ローカルスコープの gitignore により、state がバージョン管理されているホストワークスペースに混入しないようにする。トップレベルの `.gitignore` には触れない。state 本体（`last-cold-start-emit.json`）は hook が初回実行時に生成する。
+- このステップは冪等：既存ディレクトリと既存 `.gitignore` はそのまま残す
+
+`on-session-start.sh` の matcher 別挙動（startup の diff-only、resume/clear/compact の rule literal 再 anchor、fail-safe full emit）の詳細は [6. Adapter — on-session-start.sh](6.-Adapter#on-session-startsh) を参照する。
 
 注意: bootstrap は次回セッションから有効。現セッションは Li+config.md の実行で継続する。
 
@@ -194,7 +211,7 @@ Codex には rules/skills 機構がないため、レイヤーは明示 read で
 
 **4x.2. Li+ レイヤーの直接読み込み**
 
-- LI_PLUS_REPOSITORY の `rules/*.md` をすべて読み込む（always-on）
+- LI_PLUS_REPO の `rules/*.md` をすべて読み込む（always-on）
 - `skills/<name>/SKILL.md` は `adapter/codex/AGENTS.md` のトリガー表に従いオンデマンドで読み込む
 
 ---
@@ -203,11 +220,15 @@ Codex には rules/skills 機構がないため、レイヤーは明示 read で
 
 参照: `Li+bootstrap.md` Phase 5。依存: Phase 2（gh CLI 認証済み）。
 
-**5.1. USER_REPOSITORY 作業クローンの準備**
+**5.1. USER_REPOn 作業クローンの準備**
 
-- `USER_REPOSITORY` がデフォルト値 `owner/repository-name` の場合はスキップ
-- `USER_REPOSITORY` が LI_PLUS_REPOSITORY と一致する場合: ローカル clone で `git checkout main` を実行
+`Li+config.md` 内の `USER_REPO1`、`USER_REPO2`、… を順に enumerate して以下を実行する:
+
+- 値がデフォルト値（テンプレート初期値の URL プレースホルダ等）の場合はスキップ
+- 値が `LI_PLUS_REPO` と一致する場合: ローカル clone で `git checkout main` を実行
 - それ以外: ワークスペースに対象リポジトリのディレクトリが存在しなければリポジトリ名で clone。既に存在する場合はスキップ（再 clone しない）
+
+URL から owner / repository name は parse して抽出する（gh CLI integration 用）。HTTPS / git+ssh / local path / `file://` はいずれも受容する（詳細は B. Configuration の `USER_REPOn` 節を参照）。
 
 ---
 

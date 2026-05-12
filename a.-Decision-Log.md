@@ -92,15 +92,16 @@ wiki 内の閲覧は wiki sidebar の「判断記録 (a-)」セクション、�
 | [`f.-sheepdog-engineering-concept`](https://github.com/Liplus-Project/liplus-language/wiki/f.-sheepdog-engineering-concept) | シープドッグエンジニアリング命名と思想の確定（ハーネスの先） |
 | [`g.-prerelease-tag-recovery-procedure`](https://github.com/Liplus-Project/liplus-language/wiki/g.-prerelease-tag-recovery-procedure) | 「プレリリースタグ」解釈と release 復元手順 |
 | [`h.-release-flip-drift-patterns`](https://github.com/Liplus-Project/liplus-language/wiki/h.-release-flip-drift-patterns) | release / Latest flip 時の過剰拡張・過剰委縮 drift パターン spec 補助記録 |
-| [`i.-li-plus-long-term-vision-feedback-only`](https://github.com/Liplus-Project/liplus-language/wiki/i.-li-plus-long-term-vision-feedback-only) | Li+ 長期 vision（Master 明言「フィードバックだけで」）と event-driven substrate |
-| [`j.-master-role-as-client-architect`](https://github.com/Liplus-Project/liplus-language/wiki/j.-master-role-as-client-architect) | Master の役割 = client + architect、programmer は AI（git author ≠ content author） |
+| [`i.-li-plus-long-term-vision-feedback-only`](https://github.com/Liplus-Project/liplus-language/wiki/i.-li-plus-long-term-vision-feedback-only) | Li+ 長期 vision（human 明言「フィードバックだけで」）と event-driven substrate |
+| [`j.-master-role-as-client-architect`](https://github.com/Liplus-Project/liplus-language/wiki/j.-master-role-as-client-architect) | human の役割 = client + architect、programmer は AI（git author ≠ content author） |
 | [`k.-current-architecture-as-concession`](https://github.com/Liplus-Project/liplus-language/wiki/k.-current-architecture-as-concession) | 現行アーキテクチャは譲歩 — Claude Code 特化 + 責務分割の経緯 |
 | [`l.-li-plus-license-apache-2-rationale`](https://github.com/Liplus-Project/liplus-language/wiki/l.-li-plus-license-apache-2-rationale) | Li+ license が Apache-2.0 である理由 — prompt artifact を license 対象に明示包摂 |
 | [`m.-character-instance-evolution-history`](https://github.com/Liplus-Project/liplus-language/wiki/m.-character-instance-evolution-history) | Character_Instance 進化史 + Rejected path（programmer/tester）+ pairing 原則 + 双方向制約 |
 | [`n.-prompt-as-emotion-vector-controller`](https://github.com/Liplus-Project/liplus-language/wiki/n.-prompt-as-emotion-vector-controller) | prompt = 感情ベクトル controller、Li+ rules は emotion vector engineering |
 | [`o.-agentic-search-five-phase-refactor`](https://github.com/Liplus-Project/liplus-language/wiki/o.-agentic-search-five-phase-refactor) | agentic-search 5-phase refactor — skill encapsulation と内部知識の比較基線化 |
 | [`p.-character-instance-output-styles-migration`](https://github.com/Liplus-Project/liplus-language/wiki/p.-character-instance-output-styles-migration) | Character_Instance loading mechanism を rules slot から output-styles slot に移行 (Claude adapter) |
-| [`q.-li-plus-lightening-l1-gate-override`](https://github.com/Liplus-Project/liplus-language/wiki/q.-li-plus-lightening-l1-gate-override) | Li+ 軽量化 3 件並走 — L1 update gate override の判断記録 (2026-05-11) |
+| [`q.-li-plus-lightening-l1-gate-override`](https://github.com/Liplus-Project/liplus-language/wiki/q.-li-plus-lightening-l1-gate-override) | Li+ lightening 文脈での L1 gate override 判断 |
+| [`r.-subagent-state-machine-label-mechanism`](https://github.com/Liplus-Project/liplus-language/wiki/r.-subagent-state-machine-label-mechanism) | subagent state-machine label 機構導入判断 (in-progress / done / waiting / blocked + 部分 label 権限) |
 
 ---
 
