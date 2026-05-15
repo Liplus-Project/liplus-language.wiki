@@ -47,7 +47,7 @@
 主な検索機会：
 - issue の forming → ready 移行時に前提を検証するとき
 - 新しい設計判断を行う前に、過去の類似判断を探すとき
-- `skills/task-research-strategy/SKILL.md` の Research Strategy に基づく情報収集の一環として
+- `skills/task-research-strategy/SKILL.md` の Research Strategy governance + `skills/model-agentic-search/SKILL.md` の探索 trigger 発火に基づく情報収集の一環として
 
 ---
 
@@ -102,6 +102,7 @@ wiki 内の閲覧は wiki sidebar の「判断記録 (a-)」セクション、�
 | [`p.-character-instance-output-styles-migration`](https://github.com/Liplus-Project/liplus-language/wiki/p.-character-instance-output-styles-migration) | Character_Instance loading mechanism を rules slot から output-styles slot に移行 (Claude adapter) |
 | [`q.-li-plus-lightening-l1-gate-override`](https://github.com/Liplus-Project/liplus-language/wiki/q.-li-plus-lightening-l1-gate-override) | Li+ lightening 文脈での L1 gate override 判断 |
 | [`r.-subagent-state-machine-label-mechanism`](https://github.com/Liplus-Project/liplus-language/wiki/r.-subagent-state-machine-label-mechanism) | subagent state-machine label 機構導入判断 (in-progress / done / waiting / blocked + 部分 label 権限) |
+| [`s.-li-plus-source-ai-consumption-principle`](https://github.com/Liplus-Project/liplus-language/wiki/s.-li-plus-source-ai-consumption-principle) | Li+ source AI-to-AI 原則 — AI runtime で参照されない enumeration を source から外す判断 (trigger-check-gate registry 撤去の根拠) |
 
 ---
 
