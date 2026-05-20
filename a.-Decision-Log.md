@@ -104,6 +104,8 @@ wiki 内の閲覧は wiki sidebar の「判断記録 (a-)」セクション、�
 | [`r.-subagent-state-machine-label-mechanism`](https://github.com/Liplus-Project/liplus-language/wiki/r.-subagent-state-machine-label-mechanism) | subagent state-machine label 機構導入判断 (in-progress / done / waiting / blocked + 部分 label 権限) |
 | [`s.-li-plus-source-ai-consumption-principle`](https://github.com/Liplus-Project/liplus-language/wiki/s.-li-plus-source-ai-consumption-principle) | Li+ source AI-to-AI 原則 — AI runtime で参照されない enumeration を source から外す判断 (trigger-check-gate registry 撤去の根拠) |
 | [`t.-lsp-integration-out-of-scope`](https://github.com/Liplus-Project/liplus-language/wiki/t.-lsp-integration-out-of-scope) | LSP 統合は Li+ スコープ外 — 言語ごと常駐サーバ重量と汎用 harness 原則の衝突 |
+| [`u.-character-instance-opt-in-and-surface-scope`](https://github.com/Liplus-Project/liplus-language/wiki/u.-character-instance-opt-in-and-surface-scope) | Character_Instance を opt-in configuration + surface scope に refactor — universal binding 解消、subagent hollow prefix bug 構造的解消 |
+| [`v.-parallel-subagent-eval-three-axis-decomposition`](https://github.com/Liplus-Project/liplus-language/wiki/v.-parallel-subagent-eval-three-axis-decomposition) | parallel-subagent-eval を三軸（subagent_count × axes_per_subagent × premise_variations）に分解、デフォルトを N=3 × 全軸 × 単一前提に明定 |
 
 ---
 
