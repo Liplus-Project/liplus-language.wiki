@@ -53,7 +53,7 @@ Phase 2-5 で同じ pattern を踏む可能性が高い。ops 側で次のいず
 - sub-issue 専用 branch を切る運用に倒す
 - parent issue は merge 後に reopen する前提を ops 仕様に明示する
 
-本判断記録の射程外（[`rules/operations/operations.md`](https://github.com/Liplus-Project/liplus-language/blob/main/rules/operations/operations.md) 側で扱う）として、観測としてのみ記録する。
+本判断構造の射程外（[`rules/operations/operations.md`](https://github.com/Liplus-Project/liplus-language/blob/main/rules/operations/operations.md) 側で扱う）として、観測としてのみ記録する。
 
 ## 関連
 

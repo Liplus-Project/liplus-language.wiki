@@ -22,7 +22,7 @@
 - [I. Sort Criterion and Substrate](I.-Sort-Criterion-and-Substrate)
 - [J. Restructure Inventory](J.-Restructure-Inventory)
 
-**判断記録**
+**判断構造**
 
 - [Decision Structure](Decision-Structure)
 - [spec vs implementation order](spec-vs-implementation-order)
