@@ -27,7 +27,7 @@ Master との対話で「判断履歴の WIKI 正直どう思う？」という�
 - 既存の wiki entry 本文は遡及書き換えしない。今回の意味 shift は forward guidance であり、今後の新規 entry に向けてのみ適用される。
 - skill 命名は `evolution-decision-structure-write` (artifact-name 整合)。`evolution-judgment-graph-*` 系の第三語彙は意図的に却下した (vocabulary の発散を防ぐため、artifact 名と一致させる)。
 - 読み手側 skill `evolution-judgment-learning` は名前を維持する。reader 側で「judgment learning」は意味的に正しく、命名 churn を増やす必要がない。
-- リリース分類は **minor** (`skills/operations-on-release/SKILL.md` 線 24-30: 「minor = large refactor or large structural change that is user/system observable」に該当)。major は phase transition / project milestone 用であり、本変更は entry shape recommendation の shift であって phase transition ではない。
+- リリース分類は **patch** (Master 判断による override、初期 minor 提案から訂正)。`rules/operations/execution-mode.md` Per-PR exception (content-based axis) に該当: 本変更は Li+ 内部 AI authoring surface (rules / skills / adapter / hooks / docs / wiki) のみで、外部 user / system に観測可能な挙動変更を伴わない。entry shape recommendation の shift は AI 内部 authoring guidance であり、外部 contract ではない (governance structure change + internal literal alignment)。major は phase transition / project milestone 用であり、本変更は phase transition ではない。
 
 ## 結論
 
