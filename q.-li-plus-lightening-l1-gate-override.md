@@ -37,7 +37,6 @@
 
 - `skills/evolution-l1-update-gating/SKILL.md` (override 対象 gate)
 - `rules/model/master-interaction.md` (Application-moment judgment-vs-execution axis)
-- `c.-semi-auto-release-rule-dogfood.md` (実行 → 観察 dogfood pattern の前例)
 - `rules/evolution/promotion-judgment.md` (本来は本ケースの cluster tally tracking 対象だが、同一セッション内 1 回観測のため tally 経路には乗らない)
 
 ## 観察記録 (interim)

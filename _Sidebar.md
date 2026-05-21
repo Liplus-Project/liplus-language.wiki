@@ -26,7 +26,6 @@
 
 - [a. Decision Log](a.-Decision-Log)
 - [b. spec vs implementation order](b.-spec-vs-implementation-order)
-- [c. semi auto release rule dogfood](c.-semi-auto-release-rule-dogfood)
 - [d. layer reorg rationale](d.-layer-reorg-rationale)
 - [e. github app user-to-server token expiration](e.-github-app-user-to-server-token-expiration)
 - [f. sheepdog engineering concept](f.-sheepdog-engineering-concept)

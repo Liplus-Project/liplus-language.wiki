@@ -43,7 +43,6 @@ state flag は意図に応じて `--prerelease` / `--latest=false` を選択。L
 
 - `rules/operations/operations.md` Release terminology interpretation ladder
 - `rules/operations/release-version.md` Canonical release creation command, Anchor flip procedure
-- `c.-semi-auto-release-rule-dogfood.md` (release / Latest flip drift の empirical 検証)
 
 ## メンテナンス
 

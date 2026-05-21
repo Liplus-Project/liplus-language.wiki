@@ -44,7 +44,6 @@ spec literal を絶対化して反対極端へ振れる drift。
 
 - `rules/operations/execution-mode.md` Master judgment gate (judgment ↔ execution axis 分離)
 - `rules/operations/release-version.md` Authority axis (decision authority vs execution authority)
-- `c.-semi-auto-release-rule-dogfood.md` (PR #1183 関連の empirical 検証)
 - spec 昇格元 issue: PR #1183
 
 ## メンテナンス
