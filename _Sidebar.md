@@ -45,3 +45,4 @@
 - [s. Li+ source AI-consumption principle](s.-li-plus-source-ai-consumption-principle)
 - [t. LSP integration out of scope](t.-lsp-integration-out-of-scope)
 - [u. Character_Instance opt-in and surface scope](u.-character-instance-opt-in-and-surface-scope)
+- [w. wiki sync sidebar integrity check](w.-wiki-sync-sidebar-integrity-check)
