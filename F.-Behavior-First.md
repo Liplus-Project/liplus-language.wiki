@@ -199,4 +199,3 @@ Ceiling-by-design は「振る舞いが正義」軸の **損害側補完** で�
   - `rules/operations/operations.md` (Autonomous Run Stop Condition、実機確認の literal)
 - 関連判断記録:
   - `spec-vs-implementation-order` (literal 検証ルール、外部システム capability claim 時の検証手順)
-  - `semi-auto-release-rule-dogfood` (実機 empirical 検証 pattern、release rule での検証経緯)

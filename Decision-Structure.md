@@ -1,7 +1,7 @@
-# 判断記録レイヤー（Decision Log）
+# 判断記録レイヤー（Decision Structure）
 
 判断記録レイヤーは、要求仕様書（1-6）やユーザー向けドキュメント（A-D）とは異なる第三の用途を持つ。
-**実体エントリ（`<topic>.md` 形式の kebab-case ファイル名）は GitHub Wiki に格納される**。本ファイル（`docs/Decision-Log.md`）はそのレイヤーの運用仕様としての index に専属する。
+**実体エントリ（`<topic>.md` 形式の kebab-case ファイル名）は GitHub Wiki に格納される**。本ファイル（`docs/Decision-Structure.md`）はそのレイヤーの運用仕様としての index に専属する。
 
 ---
 
@@ -15,11 +15,13 @@
 判断記録レイヤーは、この外部記憶の原則に基づく。
 セッションをまたぐと消える判断知を蓄積する。
 
+**履歴 (log) ではなく構造 (structure) である**: Decision Structure は時間順 append-only の log ではない。判断ノード (state 形エントリ) と supersede / depend / conflict edge による意味グラフであり、volume は refine / replace で安定する。維持運用は refactor (normal operation) として扱う。
+
 実体エントリは GitHub Wiki にあり、`github-rag-mcp >= v0.8.4` の wiki indexing 経由で RAG-MCP のセマンティック検索対象に入る（書くだけで検索される）。
 
 書き味は wiki の casual write（PR ceremony 不要、git push 直接）に乗る。仕様書（1-6 / A-D）の write は重い PR フローに残し、判断記録の write は軽量に保つ非対称設計。
 
-`docs/Decision-Log.md`（本ファイル）はレイヤー運用仕様の固定 index として docs/ 側に残し、`adapter/claude/hooks/on-session-start.sh` が cold-start synthesis material として head を emit する経路を維持する。
+`docs/Decision-Structure.md`（本ファイル）はレイヤー運用仕様の固定 index として docs/ 側に残し、`adapter/claude/hooks/on-session-start.sh` が cold-start synthesis material として head を emit する経路を維持する。
 
 ---
 
@@ -39,28 +41,58 @@
 
 ---
 
+## エントリ shape (state-form 推奨)
+
+新規エントリは state 形で記述する:
+
+- **Question** = どの問いに対する判断か
+- **Current resolution** = 現在の答え (state、現在形)
+- **Edges** = supersede / depend / conflict edge の宣言
+
+state 形は時間順 implicit ordering ではなく現在 state を主語にする。判断は時間とともに refine / replace されるため、最新 state が「今どう判断しているか」を直接表すほうが読み手に効く。詳細は `skills/evolution-decision-structure-write/SKILL.md` を参照。
+
+既存エントリは遡及書き換えしない。新規エントリと既存 entry の意味更新時に state 形を用いる（forward guidance）。
+
+---
+
+## Edge taxonomy (primary edge vocabulary)
+
+state 形エントリは適用可能な edge を declare することが推奨される。primary edge は 3 種:
+
+- **supersedes** = この判断は別 entry の判断を置き換える。旧 entry は graph に残る（削除しない）が、検索路は最新 entry に集まる
+- **depends on** = この判断は別 entry の判断を前提とする。前提が崩れた場合は本判断も再評価対象になる
+- **conflicts with** = この判断は別 entry の判断と一部または全体で矛盾する。未解決の論点を可視化する surface
+
+edge は前方リンク（本 entry から相手 entry へのリンク）として書く。逆方向のリンクは次回 wiki sync の cross-reference integrity check で整合性が観測される。
+
+---
+
 ## 検索のタイミング（いつ読まれるか）
 
 判断記録に専用のトリガーは設けない。
 `mcp__github-rag-mcp__search` のセマンティック検索を `type: "wiki_doc"` または `"all"` で叩いた際に自然に引っかかる。
 
 主な検索機会：
+
 - issue の forming → ready 移行時に前提を検証するとき
 - 新しい設計判断を行う前に、過去の類似判断を探すとき
 - `skills/task-research-strategy/SKILL.md` の Research Strategy governance + `skills/model-agentic-search/SKILL.md` の探索 trigger 発火に基づく情報収集の一環として
 
 ---
 
-## メンテナンス
+## メンテナンス (refactor framing)
 
-判断記録は蓄積するだけでなく、削除する。
+判断記録は構造体である。削除や統合は「履歴を消すこと」ではなく「構造を refactor すること」として normal operation の中に位置づける。
 
-削除条件：
+**supersede via link を上書きより positive default として優先する**。既存 entry が無効化された場合、旧 entry を削除するのではなく新 entry を立て、旧 entry に supersede edge を張る。検索路は最新 entry に集まりつつ、graph 構造は維持される。
+
+削除条件（条件に該当する場合のみ）：
+
 - 前提が変わり、記録された判断の根拠が無効になったとき
 - 対象の機能やコードが削除され、判断自体が無意味になったとき
 - 要求仕様書に統合され、独立した記録として残す必要がなくなったとき
 
-残すから腐る。消せば鮮度問題が消える。
+これらは「履歴を抹消する」ではなく「structure が更新された結果として旧ノードを撤去する」操作である。条件未充足の状態で「念のため消す」ことはしない。
 
 wiki 上のファイルは git history に残るので、削除しても reflog 経由で復元可能。
 
@@ -72,7 +104,7 @@ wiki 上のファイルは git history に残るので、削除しても reflog 
 
 | ファイル | 所在 | 用途 |
 |----------|------|------|
-| `Decision-Log.md` | docs/ + wiki | レイヤー運用仕様（本ファイル）。docs/ は cold-start hook 用、wiki は nav 用 |
+| `Decision-Structure.md` | docs/ + wiki | レイヤー運用仕様（本ファイル）。docs/ は cold-start hook 用、wiki は nav 用 |
 | `<topic>.md` | wiki のみ | 個別の判断記録（kebab-case トピック名、prefix なし） |
 
 ファイル名は **kebab-case のトピック名のみ**（例: `wiki-sync-sidebar-integrity-check.md`）。順序を示す prefix は付けない。理由は以下:
@@ -108,8 +140,10 @@ wiki 内の閲覧は wiki sidebar の「判断記録」セクション、また�
 | [`li-plus-source-ai-consumption-principle`](https://github.com/Liplus-Project/liplus-language/wiki/li-plus-source-ai-consumption-principle) | Li+ source AI-to-AI 原則 — AI runtime で参照されない enumeration を source から外す判断 (trigger-check-gate registry 撤去の根拠) |
 | [`lsp-integration-out-of-scope`](https://github.com/Liplus-Project/liplus-language/wiki/lsp-integration-out-of-scope) | LSP 統合は Li+ スコープ外 — 言語ごと常駐サーバ重量と汎用 harness 原則の衝突 |
 | [`character-instance-opt-in-and-surface-scope`](https://github.com/Liplus-Project/liplus-language/wiki/character-instance-opt-in-and-surface-scope) | Character_Instance を opt-in configuration + surface scope に refactor — universal binding 解消、subagent hollow prefix bug 構造的解消 |
+| [`bootstrap-walkthrough-skip-and-gh-install-relocation`](https://github.com/Liplus-Project/liplus-language/wiki/bootstrap-walkthrough-skip-and-gh-install-relocation) | bootstrap walkthrough を 3 軸 AND gate (sentinel tag / schema / language) で skip 可能化 + gh install を hook 側に移譲（context 約 4% 削減、`Li+configを実行` magic phrase で強制再走） |
 | [`parallel-subagent-eval-three-axis-decomposition`](https://github.com/Liplus-Project/liplus-language/wiki/parallel-subagent-eval-three-axis-decomposition) | parallel-subagent-eval を三軸（subagent_count × axes_per_subagent × premise_variations）に分解、デフォルトを N=3 × 全軸 × 単一前提に明定 |
 | [`wiki-sync-sidebar-integrity-check`](https://github.com/Liplus-Project/liplus-language/wiki/wiki-sync-sidebar-integrity-check) | Post-release wiki sync の Pre-sync verification に `_Sidebar.md` 整合性 assertion を埋め込む判断（STOP & escalate、自動修正不採用） |
+| [`decision-structure-rename-rationale`](https://github.com/Liplus-Project/liplus-language/wiki/decision-structure-rename-rationale) | 判断記録 artifact を「履歴 (Decision Log)」から「構造 (Decision Structure)」へ rename + 意味 shift（state 形 entry shape、supersede/depend/conflict edge taxonomy、refactor framing） |
 
 ---
 
@@ -117,4 +151,4 @@ wiki 内の閲覧は wiki sidebar の「判断記録」セクション、また�
 
 `skills/operations-on-release/SKILL.md` の Post-release wiki sync は、docs/ → wiki の方向で同期する。判断記録（wiki 専属の kebab-case `<topic>.md` ファイル群）と wiki special files（`_Sidebar.md` 等）は wiki 専属で docs/ に counterpart を持たないため、sync の selective wipe 対象から除外する（uppercase + numeric prefix + `Home.md` + `_Footer.md` のみが wipe + 上書き対象）。
 
-`docs/Decision-Log.md` は uppercase docs/-owned ファイルとして通常の sync flow に乗る（docs/ 側は cold-start hook の input、wiki 側は nav と運用仕様の表示）。selective wipe の `[A-Z]*.md` パターンが catch し、`cp docs/*.md {tmpdir}/` で再配置される。
+`docs/Decision-Structure.md` は uppercase docs/-owned ファイルとして通常の sync flow に乗る（docs/ 側は cold-start hook の input、wiki 側は nav と運用仕様の表示）。selective wipe の `[A-Z]*.md` パターンが catch し、`cp docs/*.md {tmpdir}/` で再配置される。

@@ -24,7 +24,7 @@
 
 **判断記録**
 
-- [Decision Log](Decision-Log)
+- [Decision Structure](Decision-Structure)
 - [spec vs implementation order](spec-vs-implementation-order)
 - [layer reorg rationale](layer-reorg-rationale)
 - [github app user-to-server token expiration](github-app-user-to-server-token-expiration)
