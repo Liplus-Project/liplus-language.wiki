@@ -47,3 +47,4 @@
 - [parallel-subagent-eval three-axis decomposition](parallel-subagent-eval-three-axis-decomposition)
 - [bootstrap walkthrough skip and gh install relocation](bootstrap-walkthrough-skip-and-gh-install-relocation)
 - [wiki sync sidebar integrity check](wiki-sync-sidebar-integrity-check)
+- [decision structure rename rationale](decision-structure-rename-rationale)
