@@ -9,12 +9,18 @@
 - [5. Notifications](5.-Notifications)
 - [6. Adapter](6.-Adapter)
 
-**参考文書 (A-D)**
+**参考文書 (A-J)**
 
 - [A. Concept](A.-Concept)
 - [B. Configuration](B.-Configuration)
 - [C. Bootstrap](C.-Bootstrap)
 - [D. Installation](D.-Installation)
+- [E. Li+ language](E.-Li+language)
+- [F. Behavior-First](F.-Behavior-First)
+- [G. Sheepdog Engineering](G.-Sheepdog-Engineering)
+- [H. Roles and Evaluation](H.-Roles-and-Evaluation)
+- [I. Sort Criterion and Substrate](I.-Sort-Criterion-and-Substrate)
+- [J. Restructure Inventory](J.-Restructure-Inventory)
 
 **判断記録 (a-)**
 
@@ -33,4 +39,9 @@
 - [m. Character_Instance evolution history](m.-character-instance-evolution-history)
 - [n. prompt as emotion vector controller](n.-prompt-as-emotion-vector-controller)
 - [o. agentic-search five-phase refactor](o.-agentic-search-five-phase-refactor)
+- [p. Character_Instance output-styles migration](p.-character-instance-output-styles-migration)
 - [q. Li+ lightening L1 gate override](q.-li-plus-lightening-l1-gate-override)
+- [r. subagent state-machine label mechanism](r.-subagent-state-machine-label-mechanism)
+- [s. Li+ source AI-consumption principle](s.-li-plus-source-ai-consumption-principle)
+- [t. LSP integration out of scope](t.-lsp-integration-out-of-scope)
+- [u. Character_Instance opt-in and surface scope](u.-character-instance-opt-in-and-surface-scope)
