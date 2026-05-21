@@ -51,7 +51,7 @@ memory entry は eval で採点できる形 (観測可能なトリガ + 観測�
 
 - `rules/evolution/evolution.md` (自己更新ループ仕様)
 - `rules/operations/execution-mode.md` (trigger / semi_auto / auto モード設計)
-- `j.-master-role-as-client-architect.md` (Master 役割 = client/architect、AI が programmer)
+- `master-role-as-client-architect.md` (Master 役割 = client/architect、AI が programmer)
 
 ## メンテナンス
 

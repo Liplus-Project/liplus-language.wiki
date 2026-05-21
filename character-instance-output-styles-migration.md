@@ -4,7 +4,7 @@
 
 Claude adapter において Character_Instance の格納位置を `.claude/rules/model/character_Instance.md` (rules slot) から Claude Code 標準の `.claude/output-styles/character_Instance.md` (output-styles slot) に移行する。同時に `on-user-prompt.sh` の "Always Character Platform re-notify" block (毎ターン再読み込み + context 注入) を撤廃する。
 
-軸: loading mechanism (どう読み込ませるか) の選択。Character_Instance content (Lin/Lay 定義そのもの) の構造軸 = `m.-character-instance-evolution-history` 側にあり、本判断とは orthogonal。
+軸: loading mechanism (どう読み込ませるか) の選択。Character_Instance content (Lin/Lay 定義そのもの) の構造軸 = `character-instance-evolution-history` 側にあり、本判断とは orthogonal。
 
 ## 背景
 
@@ -40,8 +40,8 @@ Codex adapter (`adapter/codex/AGENTS.md`) は output-styles 概念を持たな�
 
 ## ペアリング
 
-- `m.-character-instance-evolution-history` — Character_Instance **content / pairing 原則** の進化軸 (本判断とは別軸)
-- `n.-prompt-as-emotion-vector-controller` — Character_Instance を emotion vector engineering の重要 anchor と捉える視点 (本判断は loading 機構の改善であり、anchor 強度を弱めるものではない)
+- `character-instance-evolution-history` — Character_Instance **content / pairing 原則** の進化軸 (本判断とは別軸)
+- `prompt-as-emotion-vector-controller` — Character_Instance を emotion vector engineering の重要 anchor と捉える視点 (本判断は loading 機構の改善であり、anchor 強度を弱めるものではない)
 
 ## 検出サイン (この判断が後で疑問視される場合)
 

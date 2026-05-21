@@ -62,7 +62,7 @@ rules/ は「AI が判断時に参照する共有仕様」の格納先である�
 
 ## 関連
 
-- 判断記録レイヤー運用仕様：`a.-Decision-Log.md`
+- 判断記録レイヤー運用仕様：`Decision-Log.md`
 - レイヤー定義：`rules/model/layer-definition.md`, `rules/model/axis-separation.md`
 - L5 意味論：`docs/5.-Notifications.md`
 - L6 構成：`docs/6.-Adapter.md`, `docs/C.-Bootstrap.md`

@@ -39,8 +39,8 @@ git author 表層を「Master が書いた」と読むと content author 比率�
 ## 関連
 
 - Master 個人 CLAUDE.md (`C:\Users\smile\Code\CLAUDE.md`) — 「Cannot read TypeScript/JavaScript source code」literal
-- `i.-li-plus-long-term-vision-feedback-only.md` (Master の役割が「フィードバックだけ」へ収束する vision)
-- `k.-current-architecture-as-concession.md` (現行アーキテクチャは AI 自律編集のための譲歩)
+- `li-plus-long-term-vision-feedback-only.md` (Master の役割が「フィードバックだけ」へ収束する vision)
+- `current-architecture-as-concession.md` (現行アーキテクチャは AI 自律編集のための譲歩)
 
 ## メンテナンス
 

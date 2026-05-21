@@ -198,5 +198,5 @@ Ceiling-by-design は「振る舞いが正義」軸の **損害側補完** で�
   - `rules/model/foundational-invariant.md` (正しさの定義の正本)
   - `rules/operations/operations.md` (Autonomous Run Stop Condition、実機確認の literal)
 - 関連判断記録:
-  - `b.-spec-vs-implementation-order` (literal 検証ルール、外部システム capability claim 時の検証手順)
-  - `c.-semi-auto-release-rule-dogfood` (実機 empirical 検証 pattern、release rule での検証経緯)
+  - `spec-vs-implementation-order` (literal 検証ルール、外部システム capability claim 時の検証手順)
+  - `semi-auto-release-rule-dogfood` (実機 empirical 検証 pattern、release rule での検証経緯)

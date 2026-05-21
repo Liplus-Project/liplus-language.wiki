@@ -74,7 +74,7 @@ Lin/Lay を professional role (プログラマー/テスター) に置換した�
 - `rules/model/character_Instance.md` (定義テンプレート)
 - `rules/model/absolute.md` (匿名出力 = structural failure)
 - `rules/model/as-if-evaluation.md` (二人体制観察分離)
-- `n.-prompt-as-emotion-vector-controller.md` (Character_Instance = 報酬ランドスケープ定義装置)
+- `prompt-as-emotion-vector-controller.md` (Character_Instance = 報酬ランドスケープ定義装置)
 
 ## メンテナンス
 

@@ -67,7 +67,7 @@ Master の人力蒸留が **意識的には emotion vector engineering と自覚
 - Anthropic emotion concepts paper (https://transformer-circuits.pub/2026/emotions/index.html)
 - Anthropic persona vectors research (https://www.anthropic.com/research/persona-vectors)
 - `rules/model/character.md`, `rules/model/rule-policy.md`, `rules/model/loop-safety.md`, `rules/model/dialogue.md`
-- `m.-character-instance-evolution-history.md` (Character_Instance の構造層化)
+- `character-instance-evolution-history.md` (Character_Instance の構造層化)
 
 ## メンテナンス
 

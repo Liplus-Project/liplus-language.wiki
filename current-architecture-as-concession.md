@@ -36,9 +36,9 @@ Master 本心は monolithic な Li+core.md だが、AI が context cost を訴�
 
 ## 関連
 
-- `d.-layer-reorg-rationale.md` (L1-L6 再編の意図、L5/L6 に rules/ サブディレクトリが無い理由)
-- `i.-li-plus-long-term-vision-feedback-only.md` (長期 vision「フィードバックだけ」)
-- `j.-master-role-as-client-architect.md` (programmer は AI、自律編集の前提)
+- `layer-reorg-rationale.md` (L1-L6 再編の意図、L5/L6 に rules/ サブディレクトリが無い理由)
+- `li-plus-long-term-vision-feedback-only.md` (長期 vision「フィードバックだけ」)
+- `master-role-as-client-architect.md` (programmer は AI、自律編集の前提)
 
 ## メンテナンス
 

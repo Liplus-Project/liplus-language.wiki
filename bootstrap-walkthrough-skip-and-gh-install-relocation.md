@@ -42,4 +42,4 @@
 - [#1310](https://github.com/Liplus-Project/liplus-language/pull/1310) (実装 PR)
 - [#1065](https://github.com/Liplus-Project/liplus-language/issues/1065) `spec(bootstrap): separate sentinel-based auto action from legacy user decision` — 本判断は #1065 の sentinel mechanic を adapter section 単位から bootstrap walkthrough 全体に拡張する形
 - [#1234](https://github.com/Liplus-Project/liplus-language/issues/1234) `refactor: github-history-driven judgment criteria for boot-token reduction` — boot-token reduction の rules audit 軸 (-340 lines / 21% 達成)。 本判断は walkthrough 経路 skip 軸で相補
-- [q.-li-plus-lightening-l1-gate-override](https://github.com/Liplus-Project/liplus-language/wiki/q.-li-plus-lightening-l1-gate-override) — 軽量化判断 (2026-05-11)。 本判断は同系譜の継続だが L1 gate override は不要
+- [li-plus-lightening-l1-gate-override](https://github.com/Liplus-Project/liplus-language/wiki/li-plus-lightening-l1-gate-override) — 軽量化判断 (2026-05-11)。 本判断は同系譜の継続だが L1 gate override は不要

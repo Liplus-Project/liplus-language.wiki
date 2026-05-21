@@ -58,8 +58,8 @@ Li+ プログラムの設計思想を軸別に蒸留した独立 docs。
 
 | ページ | 内容 |
 |--------|------|
-| [a. Decision Log](a.-Decision-Log) | 判断記録レイヤーの運用ルール |
-| [b. Spec vs Implementation Order](b.-spec-vs-implementation-order) | 外部システム依存の spec 記述ルール |
-| [c. semi_auto Release Rule Dogfood](c.-semi-auto-release-rule-dogfood) | 2026-04-20 release rule + semi_auto dogfood の知見 |
-| [d. Layer Reorg Rationale](d.-layer-reorg-rationale) | L1–L6 層再編の設計意図と L5/L6 位置付け |
-| [e. GitHub App User-to-server Token Expiration](e.-github-app-user-to-server-token-expiration) | GitHub App User-to-server token expiration の判断記録 |
+| [a. Decision Log](Decision-Log) | 判断記録レイヤーの運用ルール |
+| [b. Spec vs Implementation Order](spec-vs-implementation-order) | 外部システム依存の spec 記述ルール |
+| [c. semi_auto Release Rule Dogfood](semi-auto-release-rule-dogfood) | 2026-04-20 release rule + semi_auto dogfood の知見 |
+| [d. Layer Reorg Rationale](layer-reorg-rationale) | L1–L6 層再編の設計意図と L5/L6 位置付け |
+| [e. GitHub App User-to-server Token Expiration](github-app-user-to-server-token-expiration) | GitHub App User-to-server token expiration の判断記録 |

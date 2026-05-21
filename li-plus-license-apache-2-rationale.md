@@ -38,7 +38,7 @@ MIT は software + documentation files に限定された wording、prompt や g
 
 - Apache-2.0 公式 text Section 1 ("Source form")
 - LICENSE file (リポジトリ root)
-- `i.-li-plus-long-term-vision-feedback-only.md` (Li+ artifact が prompt-driven 設計)
+- `li-plus-long-term-vision-feedback-only.md` (Li+ artifact が prompt-driven 設計)
 
 ## メンテナンス
 

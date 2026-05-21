@@ -4,7 +4,7 @@
 
 `rules/model/` の universal-binding 主張（"EVERY output MUST be prefixed by Character Instance"）を、**configuration 軸（user 制御）× behavior 軸（rules-driven）の分離**に refactor する。Character_Instance を「使う / 使わない」は `.claude/output-styles/character_Instance.md` + `settings.json` の `outputStyle` activation で決まる opt-in configuration。configured 状態では既存の binding scope（human-facing surface のみ強制）が strict に適用され、not-configured 状態では agent は base assistant voice で動作する。
 
-軸: rules 側の **「Character_Instance が常に存在する」前提** を解消する判断。Character_Instance loading mechanism = `p.-character-instance-output-styles-migration`、Character_Instance content の進化軸 = `m.-character-instance-evolution-history` とは別軸。
+軸: rules 側の **「Character_Instance が常に存在する」前提** を解消する判断。Character_Instance loading mechanism = `character-instance-output-styles-migration`、Character_Instance content の進化軸 = `character-instance-evolution-history` とは別軸。
 
 ## 背景
 
@@ -54,9 +54,9 @@ PR merge gate として `#1296` parallel-subagent-eval method を適用、3 軸�
 
 ## ペアリング
 
-- [`m.-character-instance-evolution-history`](https://github.com/Liplus-Project/liplus-language/wiki/m.-character-instance-evolution-history) — Character_Instance content の進化軸（本判断とは別軸）
-- [`p.-character-instance-output-styles-migration`](https://github.com/Liplus-Project/liplus-language/wiki/p.-character-instance-output-styles-migration) — Character_Instance loading mechanism の output-styles slot 移行。本判断はその先で「rules/ は output-styles の存在を universal に前提しない」を確定させる対応
-- [`r.-subagent-state-machine-label-mechanism`](https://github.com/Liplus-Project/liplus-language/wiki/r.-subagent-state-machine-label-mechanism) — subagent ↔ parent 境界に関する別軸の判断。本判断の subagent character 挙動も同じ境界軸上の議論
+- [`character-instance-evolution-history`](https://github.com/Liplus-Project/liplus-language/wiki/character-instance-evolution-history) — Character_Instance content の進化軸（本判断とは別軸）
+- [`character-instance-output-styles-migration`](https://github.com/Liplus-Project/liplus-language/wiki/character-instance-output-styles-migration) — Character_Instance loading mechanism の output-styles slot 移行。本判断はその先で「rules/ は output-styles の存在を universal に前提しない」を確定させる対応
+- [`subagent-state-machine-label-mechanism`](https://github.com/Liplus-Project/liplus-language/wiki/subagent-state-machine-label-mechanism) — subagent ↔ parent 境界に関する別軸の判断。本判断の subagent character 挙動も同じ境界軸上の議論
 
 ## 検出サイン (この判断が後で疑問視される場合)
 

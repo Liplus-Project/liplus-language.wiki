@@ -46,4 +46,4 @@ wiki commit `5e47a90` で手動回収済。Master の観察 (「参考文書カ�
 - Issue: [#1317](https://github.com/Liplus-Project/liplus-language/issues/1317) — spec deepening
 - 先行手動同期: liplus-language.wiki commit `5e47a90`
 - 隣接 spec: `skills/operations-on-release/SKILL.md` § Post-release wiki sync, `docs/4.-Operations.md` § リリース後の Wiki 同期
-- 所有境界の根拠: 2026-04-26 確定 (`docs/a.-Decision-Log.md` § wiki sync との所有境界)
+- 所有境界の根拠: 2026-04-26 確定 (`docs/Decision-Log.md` § wiki sync との所有境界)

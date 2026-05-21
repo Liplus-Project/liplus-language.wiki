@@ -55,9 +55,9 @@ Li+ source (rules / skills / adapter) の編集判定基準として、**「AI �
 
 ## 関連
 
-- [q.-li-plus-lightening-l1-gate-override](https://github.com/Liplus-Project/liplus-language/wiki/q.-li-plus-lightening-l1-gate-override) — 2026-05-11 Li+ 軽量化 3 件並走、本原則を articulable 化する前の直観的判断の前例
-- [i.-li-plus-long-term-vision-feedback-only](https://github.com/Liplus-Project/liplus-language/wiki/i.-li-plus-long-term-vision-feedback-only) — Li+ 長期 vision、AI 単独 curation 能力を vision integrity 軸に位置付ける
-- [k.-current-architecture-as-concession](https://github.com/Liplus-Project/liplus-language/wiki/k.-current-architecture-as-concession) — 現行アーキテクチャは譲歩、AI consumption 原則による絞り込みは譲歩の最小化方向
+- [li-plus-lightening-l1-gate-override](https://github.com/Liplus-Project/liplus-language/wiki/li-plus-lightening-l1-gate-override) — 2026-05-11 Li+ 軽量化 3 件並走、本原則を articulable 化する前の直観的判断の前例
+- [li-plus-long-term-vision-feedback-only](https://github.com/Liplus-Project/liplus-language/wiki/li-plus-long-term-vision-feedback-only) — Li+ 長期 vision、AI 単独 curation 能力を vision integrity 軸に位置付ける
+- [current-architecture-as-concession](https://github.com/Liplus-Project/liplus-language/wiki/current-architecture-as-concession) — 現行アーキテクチャは譲歩、AI consumption 原則による絞り込みは譲歩の最小化方向
 - `rules/model/liplus-coding-rule.md` — Li+ source AI-to-AI 前提の literal 出典
 - `rules/model/trigger-check-gate.md` — registry table 撤去対象 (撤去後は 5-axis gate 本文のみ残存)
 - `docs/K.-Router-Mechanism-Design.md` — registry 設計議論ドキュメント、撤去対象

@@ -64,9 +64,9 @@ method を整備したその場で同じ method を自己適用し、3 subagent 
 
 ## ペアリング
 
-- [`u.-character-instance-opt-in-and-surface-scope`](https://github.com/Liplus-Project/liplus-language/wiki/u.-character-instance-opt-in-and-surface-scope) — 本 skill (#1296 当時の M=1 axis-separated パターン) を実適用した最初の big-ticket 判断。本判断はその method 側の設計次元を整理した対応
-- [`f.-sheepdog-engineering-concept`](https://github.com/Liplus-Project/liplus-language/wiki/f.-sheepdog-engineering-concept) — Sheepdog Engineering の modifier 軸（AI が Li+ source を自編集）の道具立てとして本 skill が機能する。三軸分解は modifier の解像度を上げる方向の整理
-- [`j.-master-role-as-client-architect`](https://github.com/Liplus-Project/liplus-language/wiki/j.-master-role-as-client-architect) — Master の設計意図と AI の文面化の二重読みズレを修復した事例として、client+architect / programmer の二項に当てはまる
+- [`character-instance-opt-in-and-surface-scope`](https://github.com/Liplus-Project/liplus-language/wiki/character-instance-opt-in-and-surface-scope) — 本 skill (#1296 当時の M=1 axis-separated パターン) を実適用した最初の big-ticket 判断。本判断はその method 側の設計次元を整理した対応
+- [`sheepdog-engineering-concept`](https://github.com/Liplus-Project/liplus-language/wiki/sheepdog-engineering-concept) — Sheepdog Engineering の modifier 軸（AI が Li+ source を自編集）の道具立てとして本 skill が機能する。三軸分解は modifier の解像度を上げる方向の整理
+- [`master-role-as-client-architect`](https://github.com/Liplus-Project/liplus-language/wiki/master-role-as-client-architect) — Master の設計意図と AI の文面化の二重読みズレを修復した事例として、client+architect / programmer の二項に当てはまる
 
 ## 検出サイン (この判断が後で疑問視される場合)
 

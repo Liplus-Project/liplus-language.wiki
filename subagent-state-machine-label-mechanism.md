@@ -42,7 +42,7 @@ Anthropic 側が CLI session-local の Agent View で agent state 観測 surface
   - `rules/operations/operations.md` Retired Labels セクション (旧 `done` 廃止記録、本判断で削除対象)
   - `rules/task/task.md` Label Definitions (Lifecycle 軸、本判断で `done` / `waiting` / `blocked` 追加)
 - 関連 Decision Log:
-  - [`f.-sheepdog-engineering-concept`](https://github.com/Liplus-Project/liplus-language/wiki/f.-sheepdog-engineering-concept) (本判断の上位 concept = initiator 軸を AI 側に渡す方向)
+  - [`sheepdog-engineering-concept`](https://github.com/Liplus-Project/liplus-language/wiki/sheepdog-engineering-concept) (本判断の上位 concept = initiator 軸を AI 側に渡す方向)
 - 外部 references:
   - Anthropic Claude Code /goal: code.claude.com/docs/en/goal.md
   - Anthropic Claude Code Agent View: code.claude.com/docs/en/agent-view.md
