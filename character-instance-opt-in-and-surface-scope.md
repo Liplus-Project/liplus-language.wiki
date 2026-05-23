@@ -23,7 +23,7 @@
 
 - **互換性維持**: default Lin/Lay 体験は不変（configured path 経由で従来通り）。既存 user に観測可能な差分なし。
 - **対称性**: configuration scope（configured / not-configured）と binding scope（human-facing / internal）は orthogonal な二層構造として保つ必要があった。configuration scope = 外側 gate / binding scope = 内側 surface 分割。
-- **subagent 構造的隔離**: output-style は parent session の settings.json activation 経由のみで rendering されるため、subagent は default で「not configured」状態。subagent character 挙動が必要な場面では parent から subagent prompt に Character_Instance 内容を明示注入する必要がある（`skills/evolution-parallel-subagent-eval` 起票中の `#1296` の constraint と整合）。
+- **subagent 構造的隔離**: output-style は parent session の settings.json activation 経由のみで rendering されるため、subagent は default で「not configured」状態。subagent character 挙動が必要な場面では parent から subagent prompt に Character_Instance 内容を明示注入する必要がある（`skills/parallel-subagent-eval` 起票中の `#1296` の constraint と整合）。
 - **L1 update gating の不適用**: L1 Model Layer の rules 編集だが、blast radius 限定（rules/model/ 4 ファイル、default 挙動不変）+ reversibility 高（PR 一発 revert）+ detection cost 低（character 挙動はどのセッションでも即視認）のため、long-horizon observation は適用せず patch 相当扱い。Master 判断、`rules/operations/execution-mode.md` 内 per-PR 例外。
 
 ## 結論
