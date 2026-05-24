@@ -49,3 +49,4 @@
 - [wiki sync sidebar integrity check](wiki-sync-sidebar-integrity-check)
 - [decision structure rename rationale](decision-structure-rename-rationale)
 - [decision structure industry positioning](decision-structure-industry-positioning)
+- [subtractive structural beauty framing](subtractive-structural-beauty-framing)
