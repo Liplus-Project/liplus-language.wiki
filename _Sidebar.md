@@ -50,3 +50,7 @@
 - [decision structure rename rationale](decision-structure-rename-rationale)
 - [decision structure industry positioning](decision-structure-industry-positioning)
 - [subtractive structural beauty framing](subtractive-structural-beauty-framing)
+- [Li+ authorship is collaborative](liplus-authorship-collaborative)
+- [Li+ design intent vs current limit](liplus-design-intent-vs-current-limit)
+- [Li+ history is empirical](liplus-history-is-empirical)
+- [Master verification at runtime not spec](master-verification-at-runtime-not-spec)
