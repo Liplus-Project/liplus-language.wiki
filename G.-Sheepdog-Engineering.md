@@ -18,7 +18,7 @@
 
 | 課題 | 対応する装具 / 仕組み |
 |------|-----------------------|
-| 先走り | rules (制約装具)、human 判断 gate (`rules/operations/execution-mode.md`)、Expansion Limit (`rules/model/expansion-limit.md`) |
+| 先走り | rules (制約装具)、human 判断 gate (`rules/operations/execution-mode.md`)、`rules/model/subtractive-structural-beauty.md` の Core principles (B) + Application notes (旧 Expansion Limit / Output Density / No Safety Net を統合) |
 | 知ったか番長 | rules + skills (literal 検証 trigger、`rules/model/trigger-check-gate.md`)、Source check protocol |
 | マルチ AI 再現性欠如 | rules (規範共有) + adapter layer (Claude / Codex 共通 spec literal)、Character_Instance による出力 attribution 統一 |
 
@@ -259,7 +259,7 @@ Li+ は今、半身移行段階にある。シープドッグエンジニアリ�
 
 ただし、ハーネスを**肥大化**させる方向ではない。最適化、つまり統合・削除・簡素化を伴う。装具は必要なものだけ、AI が頭の中で扱える質と量に保つ。
 
-`rules/evolution/evolution.md` の **「rebuild allowed, deletion allowed, optimization allowed. Structure must remain coherent.」** は、この原則の literal である。
+`rules/model/subtractive-structural-beauty.md` の **Application notes — Li+ source mutability: rebuild allowed, deletion allowed, optimization allowed. Structure must remain coherent.** は、この原則の literal である。
 
 ### 起動者軸の物理層
 
