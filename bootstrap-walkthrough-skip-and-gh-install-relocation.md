@@ -2,11 +2,11 @@
 
 ## 判断
 
-2026-05-18 セッション内で、(1) `Li+bootstrap.md` Phase 2.1 の gh install spec を hook 側に移譲、(2) `adapter/claude/hooks/on-session-start.sh` に 3 軸 sentinel-skip 機構を追加して bootstrap walkthrough を skip 可能化、(3) `Li+configを実行` magic phrase で強制再走経路を確保、の 3 点を一括実装する判断を確定。 PR [#1310](https://github.com/Liplus-Project/liplus-language/pull/1310) merge 完了。
+2026-05-18 セッション内で、(1) `Li+update.md` Phase 2.1 の gh install spec を hook 側に移譲、(2) `adapter/claude/hooks/on-session-start.sh` に 3 軸 sentinel-skip 機構を追加して update walkthrough を skip 可能化、(3) `Li+configを実行` magic phrase で強制再走経路を確保、の 3 点を一括実装する判断を確定。 PR [#1310](https://github.com/Liplus-Project/liplus-language/pull/1310) merge 完了。
 
 ## 背景
 
-セッション開始時に Li+config + Li+bootstrap を実行する経路で AI context を約 4% 消費していた (Li+config 実行 10% vs 未実行 6% の Master 実測)。 99% のセッションでは tag / schema / config 値とも前回から変化が無く、 spec walkthrough は verification only に終わっている。 bootstrap は本質的に idempotent installer であり、 毎セッション spec を読み下す構造的必然性が無いと判断した。
+セッション開始時に Li+config + Li+update を実行する経路で AI context を約 4% 消費していた (Li+config 実行 10% vs 未実行 6% の Master 実測)。 99% のセッションでは tag / schema / config 値とも前回から変化が無く、 spec walkthrough は verification only に終わっている。 update procedure は本質的に idempotent installer であり、 毎セッション spec を読み下す構造的必然性が無いと判断した。
 
 ## 制約
 
@@ -18,10 +18,10 @@
 ## 結論
 
 採用案:
-- `Li+bootstrap.md` Phase 2.1 は「prerequisite install は hook が管理」の 1 行参照に圧縮
+- `Li+update.md` Phase 2.1 は「prerequisite install は hook が管理」の 1 行参照に圧縮
 - hook が `command -v ~/.local/bin/gh` で sandbox gh の有無を check、 無ければ curl + tarball で `~/.local/bin/gh` に install (失敗時は cold-start material で Master 介入要請を emit)
-- 3 軸 (sentinel tag 一致 / schema canonical / `LI_PLUS_BASE_LANGUAGE` + `LI_PLUS_PROJECT_LANGUAGE` 解決済み) AND gate で `LI_PLUS_BOOTSTRAP_STATUS=unnecessary` signal を emit
-- AI 側は signal を読んで bootstrap skip、 magic phrase `Li+configを実行` で bypass (adapter `CLAUDE.md` Execute block に contract 記述)
+- 3 軸 (sentinel tag 一致 / schema canonical / `LI_PLUS_BASE_LANGUAGE` + `LI_PLUS_PROJECT_LANGUAGE` 解決済み) AND gate で `LI_PLUS_UPDATE_STATUS=unnecessary` signal を emit
+- AI 側は signal を読んで update walkthrough skip、 magic phrase `Li+configを実行` で bypass (adapter `CLAUDE.md` Execute block に contract 記述)
 - `~/.local/bin/gh` literal 指定は据え置き (`~` は universal expansion で distribution 上の hardcode 問題は実質発生しない)
 
 却下案:

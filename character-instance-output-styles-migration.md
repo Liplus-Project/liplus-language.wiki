@@ -31,8 +31,8 @@ PR [#1227](https://github.com/Liplus-Project/liplus-language/pull/1227) (Closes 
 - `adapter/claude/hooks/on-user-prompt.sh` — re-notify block 削除
 - `adapter/claude/CLAUDE.md` — `[Character_Instance]` 配線記述を output-styles 経由に書き換え
 - `adapter/claude/hooks-settings.md` — settings.json template に `"outputStyle": "character_Instance"` 追加
-- `Li+bootstrap.md` Phase 4c.2 — install target 変更 + frontmatter rewrite + 一回限り migration ロジック
-- `docs/6.-Adapter.md` / `docs/C.-Bootstrap.md` — 新仕様に追従
+- `Li+update.md` Phase 4c.2 — install target 変更 + frontmatter rewrite + 一回限り migration ロジック
+- `docs/6.-Adapter.md` / `docs/C.-Update.md` — 新仕様に追従
 
 ## Codex 側
 

@@ -13,7 +13,7 @@
 
 - [A. Concept](A.-Concept)
 - [B. Configuration](B.-Configuration)
-- [C. Bootstrap](C.-Bootstrap)
+- [C. Update](C.-Update)
 - [D. Installation](D.-Installation)
 - [E. Li+ language](E.-Li+language)
 - [F. Behavior-First](F.-Behavior-First)
