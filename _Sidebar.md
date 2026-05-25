@@ -45,6 +45,7 @@
 - [LSP integration out of scope](lsp-integration-out-of-scope)
 - [Character_Instance opt-in and surface scope](character-instance-opt-in-and-surface-scope)
 - [parallel-subagent-eval three-axis decomposition](parallel-subagent-eval-three-axis-decomposition)
+- [parallel-subagent-eval cost acceptance](parallel-subagent-eval-cost-acceptance)
 - [bootstrap walkthrough skip and gh install relocation](bootstrap-walkthrough-skip-and-gh-install-relocation)
 - [wiki sync sidebar integrity check](wiki-sync-sidebar-integrity-check)
 - [decision structure rename rationale](decision-structure-rename-rationale)
