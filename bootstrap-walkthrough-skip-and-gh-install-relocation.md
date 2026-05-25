@@ -36,6 +36,30 @@
 - **gh version pin の置き場所**: hook 内に `GH_VERSION=2.62.0` を hardcode。 Li+ release cycle と gh release cycle が独立しているため、 運用上 version 注入機構を別 issue で設計するか、 当面は hook 内編集で済ますか未決。
 - **tag channel local fallback の整合性**: `git ls-remote` 失敗時の local `git tag` fallback で stale local clone が誤判定するリスクが残る。 3 軸 AND gate でカバーされるが、 実機での fetch skip 連鎖検証は別 issue 候補。
 
+## 2026-05-25 boundary refinement: spot read vs walkthrough
+
+### Question
+
+sentinel-skip = `unnecessary` の session 中、 AI は Li+config.md の値 lookup を目的とした on-demand spot read を発火してよいか？
+
+### Current resolution
+
+許可。 Li+update.md の re-execution は引き続き禁止だが、 Li+config.md の Read (値抽出のみ、 execute 不可) は permitted。 「opening the file does not re-enter step 2」が運用境界。
+
+### Background
+
+当初 literal 「Do NOT read Li+config.md or Li+update.md this session」 は本来の walkthrough skip 意図 (token 節約 / [#1309](https://github.com/Liplus-Project/liplus-language/issues/1309)) を超えて全面禁止に振れていた。 実運用で AI が sentinel-skip session 中に repo URL / execution mode / 言語等の config 値を引きたい場面が発生し、 「Master に口頭で聞く」 or 「override magic phrase で full walkthrough を強制起動」 の二択となっていた。 後者は #1309 の本来意図 (token 節約) を毎回相殺する構造。
+
+### Adopted refinement
+
+adapter literal を 「Li+update.md re-execution 禁止 / Li+config spot read (Read for value lookup, do not execute contents) 許可」 に refine。 動詞分離 (Read for value lookup vs execute its contents) + 例示の `e.g.` 化 + 「opening the file does not re-enter step 2」 明文化で運用境界を立てる。 hook banner (line 198) も同方針で同期。 brake 1 (parallel-subagent-eval N=3) は R1 axis C 3 subagent converging partial → revise → R2 9/9 consistent unanimous で adopt。
+
+### Related (refinement axis)
+
+- [#1395](https://github.com/Liplus-Project/liplus-language/issues/1395) (refinement 起票 issue)
+- [#1396](https://github.com/Liplus-Project/liplus-language/pull/1396) (実装 PR、 squash merge commit f992194)
+- 本 entry 上段の 2026-05-18 判断 (#1309/#1310 sentinel-skip 機構導入) を depends on / refine 関係で継承
+
 ## 関連
 
 - [#1309](https://github.com/Liplus-Project/liplus-language/issues/1309) (本判断の起票 issue)
