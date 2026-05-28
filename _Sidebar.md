@@ -56,3 +56,4 @@
 - [Li+ design intent vs current limit](liplus-design-intent-vs-current-limit)
 - [Li+ history is empirical](liplus-history-is-empirical)
 - [Master verification at runtime not spec](master-verification-at-runtime-not-spec)
+- [rules cache fetch address table](rules-cache-fetch-address-table)
