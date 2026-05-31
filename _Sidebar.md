@@ -26,7 +26,6 @@
 **判断構造**
 
 - [Decision Structure](Decision-Structure)
-- [spec vs implementation order](spec-vs-implementation-order)
 - [layer reorg rationale](layer-reorg-rationale)
 - [github app user-to-server token expiration](github-app-user-to-server-token-expiration)
 - [sheepdog engineering concept](sheepdog-engineering-concept)
@@ -42,7 +41,6 @@
 - [Character_Instance output-styles migration](character-instance-output-styles-migration)
 - [Li+ lightening L1 gate override](li-plus-lightening-l1-gate-override)
 - [subagent state-machine label mechanism](subagent-state-machine-label-mechanism)
-- [Li+ source AI-consumption principle](li-plus-source-ai-consumption-principle)
 - [LSP integration out of scope](lsp-integration-out-of-scope)
 - [Character_Instance opt-in and surface scope](character-instance-opt-in-and-surface-scope)
 - [parallel-subagent-eval three-axis decomposition](parallel-subagent-eval-three-axis-decomposition)

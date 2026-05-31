@@ -24,7 +24,7 @@ Anthropic ブログは大規模コードベースで Claude Code を運用する
   - メモリ常駐 (複数サーバ同時起動)
   - バージョン整合 (Node / Python / Rust toolchain 依存)
   - クロスプラットフォーム (Windows / WSL / macOS / Linux) で挙動差が出る
-- **Li+ の「AI-to-AI シンプル原則」と衝突** (`li-plus-source-ai-consumption-principle` の AI-consumption テスト): LSP が解く問題 (false match 削減 / シンボル精度) は、現状 Li+ 運用で Master や AI が訴える pain point ではない。grep / Glob / Read 中心の探索で実用上問題が発生していない
+- **Li+ の「AI-to-AI シンプル原則」と衝突** (AI-consumption テスト、旧 li-plus-source-ai-consumption-principle、現在は `rules/model/subtractive-structural-beauty.md` に包含): LSP が解く問題 (false match 削減 / シンボル精度) は、現状 Li+ 運用で Master や AI が訴える pain point ではない。grep / Glob / Read 中心の探索で実用上問題が発生していない
 - ブログが LSP の効果を強調する文脈 (大規模 monorepo / コンパイル言語 / 多言語混在大組織) は、現行 Li+ ワークスペース規模と一致しない
 
 ## 結論
@@ -50,14 +50,14 @@ Anthropic ブログは大規模コードベースで Claude Code を運用する
 ## 含意
 
 - Li+ の「言語非依存 universal harness」という設計軸が、新規 harness 機能採用判断のフィルタとして機能することを示した最初の明示例
-- AI-consumption テスト (`li-plus-source-ai-consumption-principle`) と並んで、**言語非依存性テスト**が Li+ source / 拡張採否の articulable filter として確立
+- AI-consumption テスト (`rules/model/subtractive-structural-beauty.md` に包含、旧 li-plus-source-ai-consumption-principle) と並んで、**言語非依存性テスト**が Li+ source / 拡張採否の articulable filter として確立
 - Anthropic 公式が推奨する拡張すべてを採るのではなく、Li+ の設計原理 (汎用性 / シンプル / AI-to-AI) と照合してから採否を決める姿勢の事例化
 - 将来「Master が特定言語で精密検索の不足を感じた」時点で本判断は supersede 候補になる。トリガは Master 側の pain point 発生であり、業界標準採用は十分条件ではない
 
 ## 関連
 
 - [sheepdog-engineering-concept](https://github.com/Liplus-Project/liplus-language/wiki/sheepdog-engineering-concept) — ハーネス思想の母体。本判断はハーネス拡張 5 要素のうち 1 つを除外する具体例
-- [li-plus-source-ai-consumption-principle](https://github.com/Liplus-Project/liplus-language/wiki/li-plus-source-ai-consumption-principle) — AI-consumption テスト。本判断は言語非依存性テストとして同種の articulable filter
+- `rules/model/subtractive-structural-beauty.md` — 引き算原則 (旧 li-plus-source-ai-consumption-principle の AI-consumption テスト判断を包含) — 本判断は言語非依存性テストとして同種の articulable filter
 - [current-architecture-as-concession](https://github.com/Liplus-Project/liplus-language/wiki/current-architecture-as-concession) — 現行アーキテクチャは譲歩。本判断は譲歩を最小化する方向 (拡張採用前の判断ふるい)
 - Anthropic ブログ: [Claude Code in Large Codebases: Best Practices and Where to Start](https://claude.com/blog/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start) (2026-05-14)
 - `docs/G.-Sheepdog-Engineering.md` — Sheepdog Engineering 3 軸 (position / modifier / initiator) と harness ステージ定義
