@@ -19,8 +19,6 @@
 - [F. Behavior-First](F.-Behavior-First)
 - [G. Sheepdog Engineering](G.-Sheepdog-Engineering)
 - [H. Roles and Evaluation](H.-Roles-and-Evaluation)
-- [I. Sort Criterion and Substrate](I.-Sort-Criterion-and-Substrate)
-- [J. Restructure Inventory](J.-Restructure-Inventory)
 - [K. Source File Format](K.-Source-File-Format)
 
 **判断構造**
