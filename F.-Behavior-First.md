@@ -198,4 +198,4 @@ Ceiling-by-design は「振る舞いが正義」軸の **損害側補完** で�
   - `rules/model/foundational-invariant.md` (正しさの定義の正本)
   - `rules/operations/operations.md` (Autonomous Run Stop Condition、実機確認の literal)
 - 関連判断構造:
-  - `skills/model-source-check/SKILL.md` (External-capability spec-write order — 旧 spec-vs-implementation-order の判断を吸収)
+  - `skills/model-source-check/SKILL.md` External-capability spec-write order（literal 検証ルール、外部システム capability claim 時の検証手順。旧 spec-vs-implementation-order を吸収）
