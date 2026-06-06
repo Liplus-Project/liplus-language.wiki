@@ -15,6 +15,7 @@
 - [B. Configuration](B.-Configuration)
 - [C. Update](C.-Update)
 - [D. Installation](D.-Installation)
+- [DiDD（対話駆動開発）](DiDD)
 - [E. Li+ language](E.-Li+language)
 - [F. Behavior-First](F.-Behavior-First)
 - [G. Sheepdog Engineering](G.-Sheepdog-Engineering)
@@ -55,3 +56,4 @@
 - [rules cache fetch address table](rules-cache-fetch-address-table)
 - [dialogue-evaluator scoring redesign](dialogue-evaluator-scoring-redesign)
 - [Li+ always-on footprint is load-bearing](li-plus-always-on-footprint-load-bearing)
+- [DiDD umbrella naming](didd-umbrella-naming)
