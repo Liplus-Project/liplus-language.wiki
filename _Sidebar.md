@@ -54,3 +54,4 @@
 - [Master verification at runtime not spec](master-verification-at-runtime-not-spec)
 - [rules cache fetch address table](rules-cache-fetch-address-table)
 - [dialogue-evaluator scoring redesign](dialogue-evaluator-scoring-redesign)
+- [Li+ always-on footprint is load-bearing](li-plus-always-on-footprint-load-bearing)
