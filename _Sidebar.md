@@ -57,3 +57,4 @@
 - [dialogue-evaluator scoring redesign](dialogue-evaluator-scoring-redesign)
 - [Li+ always-on footprint is load-bearing](li-plus-always-on-footprint-load-bearing)
 - [DiDD umbrella naming](didd-umbrella-naming)
+- [milestone subsystem removal](milestone-subsystem-removal)
