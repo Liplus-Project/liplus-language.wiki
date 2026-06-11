@@ -42,7 +42,14 @@ brake 2 の座は Master の人間レビューから、**Li+ 根本評価基準�
 - 却下: patch 級スライスのみの部分代替（AI 提案、Master が方向修正）
 - 却下: Master レビューとの並走観察期間（Master 裁可で不要、即代替）
 
+## 較正データ（初回発火、2026-06-11）
+
+- 初回発火 = 実装 PR #1478 の L1 diff（評価者定義ファイル自身の追加）を inline 入力した存在証明 run。判定 = **DEVIATION**。逸脱指摘は「PASS が人間承認の代替となる」条項のみ（ファイル本体と「追加ブレーキとして」の運用には逸脱なしと判定内で明示）。根拠: 評価者の入力は説明・意図のみで現実の挙動に触れない / 自動チェックは CI 軸 / brake 2 の人間レビューはゲート唯一の対話=現実接点だった / L1 自己タグによる自己承認閉ループ。
+- Master 裁定（対話 literal 2026-06-11）: 「まぁでも安心していい。Li＋の自己進化は常に対話で評価されていくものだから、間違っても人間がフィードバックするだけなんだよ。そしてまた修正すればいい。」→ 現実接点はゲートの外に常設（対話 = 常時評価面、人間 = 事後フィードバック評価者、revert / 修正で閉路）。条項変更なし、squash merge（build-2026-06-11.1）。
+- 読み: 異議は「pre-merge のテキスト照合は現実を運べない」という本物の緊張の検出であり誤作動ではない。回答は構造側に既在（Human = final judge 別軸 / Post-L1-Merge 観察 / 対話評価）。初回発火は、装置が仕込まれた基準を作者の都合に逆らって適用できることの existence proof。
+- stated reason を盛った再 run による PASS 釣りは不実行（説明で正しさを作る形になるため）。gameability 監視軸として継続。
+
 ## Related
 
-- issue #1477（要求仕様）/ 実装 PR は #1477 から
+- issue #1477（要求仕様）/ 実装 PR #1478（merged 2026-06-11、build-2026-06-11.1）
 - 書き換え対象: `rules/evolution/initiator-autonomy.md` / `rules/operations/execution-mode.md` / `adapter/claude/CLAUDE.md` / `skills/evolution-l1-update-gating/SKILL.md` / `docs/2.-Evolution.md` / `docs/G.-Sheepdog-Engineering.md`
