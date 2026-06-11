@@ -58,3 +58,4 @@
 - [Li+ always-on footprint is load-bearing](li-plus-always-on-footprint-load-bearing)
 - [DiDD umbrella naming](didd-umbrella-naming)
 - [milestone subsystem removal](milestone-subsystem-removal)
+- [L1 brake 2 root-criteria evaluator](l1-brake2-root-criteria-evaluator)
