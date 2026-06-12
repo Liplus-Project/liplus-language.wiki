@@ -45,6 +45,7 @@
 - [parallel-subagent-eval three-axis decomposition](parallel-subagent-eval-three-axis-decomposition)
 - [parallel-subagent-eval cost acceptance](parallel-subagent-eval-cost-acceptance)
 - [parallel-subagent-eval model floor](parallel-subagent-eval-model-floor)
+- [release version rule always-on relocation](release-version-rule-always-on-relocation)
 - [bootstrap walkthrough skip and gh install relocation](bootstrap-walkthrough-skip-and-gh-install-relocation)
 - [wiki sync sidebar integrity check](wiki-sync-sidebar-integrity-check)
 - [decision structure rename rationale](decision-structure-rename-rationale)
