@@ -61,3 +61,4 @@
 - [DiDD umbrella naming](didd-umbrella-naming)
 - [milestone subsystem removal](milestone-subsystem-removal)
 - [L1 brake 2 root-criteria evaluator](l1-brake2-root-criteria-evaluator)
+- [Hook-driven gate trigger](hook-driven-gate-trigger)
