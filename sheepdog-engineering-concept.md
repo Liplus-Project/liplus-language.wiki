@@ -17,6 +17,17 @@ Master が両者を比較して、シープドッグエンジニアリングを�
 - **比喩の包含力**：訓練、素養、自律、主人との信頼関係、すべての要素が sheepdog の絵に乗る
 - **対比の明示性**：ハーネスエンジニアリング ↔ シープドッグエンジニアリングは「装具を外から被せる ↔ 訓練された犬が自分の作法で動く」として、対比が言葉として動く
 
+## 命名の構造的根拠（harness メタファー破綻軸）
+
+harness 框を外したのは「自己進化で破綻するのに*気づいた*」事後発見ではなく、reasoned な2理由（Master 補足 2026-06-13）:
+
+- (1) Li+ の評価基準＝対話の精度。業界 harness / loop engineering（軸＝task / benchmark）はそのままでは移植できない（[[liplus-selfevolution-lineage]]）。
+- (2) 「自己進化する馬具」の概念のズレ — 「harness」は外部操縦者が装着させる装具で、**装着する側 / 装着される側**の二項構造を implicit に呼び込む。self-evolution は「装着される側が装着物を作り変える」構造ゆえこれと衝突する。「agentic harness engineering」「meta-harness」等は self-evolution に拡張した瞬間メタファーが破綻する。
+
+Sheepdog メタファーの整合: AI = sheepdog（能動駆動主体）/ code・system = sheep（herded entity）/ 人間 = farmer（最終 stakeholder）。「装具を作り変える」でなく「動き方が進化する」という self-evolution の構造そのものを射程に入れる。
+
+→ reactive collision でなく reasoned / anticipatory（AI が Master の設計判断を『破綻に気づいて』と反応的に描くのは再発癖）。Li+ 内部の設計判断・命名・docs では Sheepdog 系を維持し、業界用語を引用する場面（論文要約 / 比較表）では原語を使ってよいが Li+ 同義として無訳でそのまま使わない。
+
 ## 並走概念
 
 ### ハーネスエンジニアリング
