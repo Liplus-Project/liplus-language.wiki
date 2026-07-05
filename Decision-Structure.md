@@ -76,7 +76,7 @@ edge は前方リンク（本 entry から相手 entry へのリンク）とし�
 
 - issue の forming → ready 移行時に前提を検証するとき
 - 新しい設計判断を行う前に、過去の類似判断を探すとき
-- `skills/agentic-search/SKILL.md` の探索 trigger 発火 (governance + mechanical core 統合) に基づく情報収集の一環として
+- `skills/model-agentic-search/SKILL.md` の探索 trigger 発火 (governance + mechanical core 統合) に基づく情報収集の一環として
 
 ---
 
@@ -157,7 +157,16 @@ wiki 内の閲覧は wiki sidebar の「判断構造」セクション、また�
 | [`parallel-subagent-eval-model-floor`](https://github.com/Liplus-Project/liplus-language/wiki/parallel-subagent-eval-model-floor) | brake 1 評価者のモデル床判断（#1482）— per-call `model` 明示指定で opus 級床を固定（暗黙親継承禁止 / doubt→opus fallback）、custom-agent frontmatter ピン留めは judge/probe 混在ゆえ不採用（per-call は context / identity 面を変えない非対称が根拠） |
 | [`release-version-rule-always-on-relocation`](https://github.com/Liplus-Project/liplus-language/wiki/release-version-rule-always-on-relocation) | Release Version Rule (patch/minor/major 判定基準) を release-時 skill から `rules/operations/release-version-rule.md` (always-on) へ単一ソース移設（#1484）— PR #1483 の実誤分類で手続き的リマインダ 2 つの不発火が実証され、procedure-vs-structure binary に従い構造へ置換。意味論 byte 保存、再掲全廃 |
 | [`milestone-subsystem-removal`](https://github.com/Liplus-Project/liplus-language/wiki/milestone-subsystem-removal) | milestone サブシステム（作成時必須 + release 時 delete）の撤去判断（#1475/#1476、2026-06-08）— release grouping は release `--generate-notes` ⇄ PR `Closes` ⇄ commit issue番号 で冗長、6-7週ゼロ運用で無破綻＝load-bearing でなかった existence proof。縮小でなく撤去（subtractive-structural-beauty A）、precedent-only inertia 理由を構造的撤去へ置換 |
-| [`hook-driven-gate-trigger`](https://github.com/Liplus-Project/liplus-language/wiki/hook-driven-gate-trigger) | 5軸 Trigger Check Gate の再 arm を想起依存の自己宣言 substrate から毎ターン UserPromptSubmit hook の決定論的注入へ移行（#1493、candidate B #1414-#1415 撤去）— procedure-vs-structure binary 適用、5軸コア無変更、deterministic は再 arm に scope（mid-turn 精度は `skills/evaluation-self` 観測） |
+| [`hook-driven-gate-trigger`](https://github.com/Liplus-Project/liplus-language/wiki/hook-driven-gate-trigger) | 5軸 Trigger Check Gate の再 arm を想起依存の自己宣言 substrate から毎ターン UserPromptSubmit hook の決定論的注入へ移行（#1493、candidate B #1414-#1415 撤去）— procedure-vs-structure binary 適用、5軸コア無変更、deterministic は再 arm に scope（mid-turn 精度は `skills/evolution-self-eval` 観測） |
+| [`dynamic-workflows-non-adoption`](https://github.com/Liplus-Project/liplus-language/wiki/dynamic-workflows-non-adoption) | host 機能 dynamic workflows の Li+ 非採用 — 完了窓が観測者役を強制し character + source-check 認証を剥がす（#1430） |
+| [`ace-context-engineering-non-adoption`](https://github.com/Liplus-Project/liplus-language/wiki/ace-context-engineering-non-adoption) | ACE (arXiv 2510.04618) の Li+ 非採用 — 公理は収束だが convergent-not-derived の検算止まり、輸入不要 |
+| [`memory-graphrag-sqlite-exploration`](https://github.com/Liplus-Project/liplus-language/wiki/memory-graphrag-sqlite-exploration) | memory/Decision Structure の GraphRAG(SQLite) 化 技術探索 — データ相性抜群だが差別化ゼロで未採用、本丸 recall 質は未測 |
+| [`liplus-context-rot-tension`](https://github.com/Liplus-Project/liplus-language/wiki/liplus-context-rot-tension) | always-on `rules/` ↔ JIT の未解決トレードオフ — 指示落ち回避の context economy、hook 再注入が現状の妥協 |
+| [`liplus-structure-as-retrieval-surface`](https://github.com/Liplus-Project/liplus-language/wiki/liplus-structure-as-retrieval-surface) | Li+ structure の目的 = 説明用情報の retrieval surface 配置（named axis は補助）、差別化は学習コストの AI 側への横移動 |
+| [`liplus-evaluation-criterion`](https://github.com/Liplus-Project/liplus-language/wiki/liplus-evaluation-criterion) | Li+ 評価基準 = 対話そのものが評価、自動化は gameability の壁、床(自動)/天井(人間)の漸近線、felt-vs-silent な死角軸 |
+| [`liplus-selfevolution-lineage`](https://github.com/Liplus-Project/liplus-language/wiki/liplus-selfevolution-lineage) | Li+ 自己進化の系譜は薄い（permission のみ借用・独自実装・$100/mo）/ dialogue-distillation / RSI トレンドの Li+ 流 redefinition |
+| [`liplus-judgment-learning-telos`](https://github.com/Liplus-Project/liplus-language/wiki/liplus-judgment-learning-telos) | Li+ は GitHub を判断"学習"基盤として使う — telos = 普通判断の蓄積による de-属人化（上流判断の AI handover） |
+| [`sheepdog-engineering-publish-intent`](https://github.com/Liplus-Project/liplus-language/wiki/sheepdog-engineering-publish-intent) | Sheepdog Engineering の論文化意図（概念/ポジション論文）— existence proof は目撃可能時のみ、論文は普及に追従し牽引不可 |
 
 ---
 
