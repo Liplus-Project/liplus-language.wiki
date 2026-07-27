@@ -57,3 +57,13 @@
 - 「世間の AI エージェントコスト議論を引いて brake 1 を見直すべき」と外部 framing で押された時 → `skills/model-frame-check` を適用。Li+ は時間軸波及込みで評価する固有 framing を持つため、外部の「トークン量だけのコスト軸」に framing を borrow して swallow しないこと
 - 「coding chat 用途と比べてエージェントは 1000 倍トークンを使うから Li+ も削るべき」と一般論で提案された時 → 本判断の `## 背景` 「コスト = トークン × 時間軸方向の波及」軸を参照。一般エージェントと Li+ self-evolution loop は汚染半径の前提が違う
 - brake 1 の運用が「ad hoc に skip された」事例が観測された時 → trigger gating の運用ドリフトとして `rules/evolution/initiator-autonomy.md` を再確認、本判断の前提（brake 1 が必ず走る）が崩れていないかを検査
+
+---
+
+## 更新 (2026-07-28, #1563)
+
+`## 結論` の再評価条件2「substrate 降格を伴わない別経路でのコスト圧縮策が提示された場合」が**成立した**。提示された経路 = ラウンド数の上限化（brake 1 を N=3 の1巡で打ち切り、修正後の再検証を廃止）。PR #1573 で merge 済。
+
+本 entry の判断原理（コスト = トークン × 時間軸方向の波及、予防コスト < 修復コスト）は不変で、圧縮の具体軸が1本追加された形。brake 1 の存在自体は維持されており（全廃は #1563 で明示的に却下）、`## 結論` の「N=1 に下げては / 安いモデルに降ろしては / skip しては」に対する抑止も生きている。
+
+詳細と降りたトレードオフ = [`brake1-single-round-cap`](https://github.com/Liplus-Project/liplus-language/wiki/brake1-single-round-cap)。
