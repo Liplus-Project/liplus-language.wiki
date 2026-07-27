@@ -71,3 +71,4 @@
 - [Li+ self-evolution lineage](liplus-selfevolution-lineage)
 - [Li+ judgment-learning telos](liplus-judgment-learning-telos)
 - [Sheepdog Engineering publish intent](sheepdog-engineering-publish-intent)
+- [Implementation always delegated](implementation-always-delegated)
