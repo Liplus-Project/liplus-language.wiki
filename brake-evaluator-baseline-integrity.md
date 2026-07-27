@@ -46,6 +46,20 @@ PR #1583 の brake 1 では、親が手でこの指示を書いた状態で評�
 
 PR URL 経路はリポジトリ外のディレクトリから実測済み。`gh pr diff <n> --repo <owner>/<repo>` は clone 無しで差分を返し、`gh api repos/<owner>/<repo>/contents/<path>?ref=<SHA>` は任意 SHA の任意ファイル本文を返す。弱点はリポジトリ全体の grep で、GitHub code search は本リポジトリで総ヒット 0 が返り当てにできない。全体掃きが要る軸では評価者が自分の作業ディレクトリへ clone することになるが、共有面ではないので隔離は保たれる。
 
+## 再評価条件
+
+本判断は**事故の軸**（評価者が混乱して評価対象を書き換える）に対する解であり、**敵対の軸**（評価者が読む材料に仕込まれた指示に乗る）には効かない。プロンプトの言葉で縛る相手が、まさにプロンプトを読んで動く相手であるため、指示は敵対入力に対して構造的に無力である。
+
+現状は敵対の軸が立っていない。Li+ の PR / issue はすべて Master と AI が書いており、評価者が読む材料に外部の書き手が入る経路がない。この前提が崩れたときが再評価点。
+
+具体的な再評価トリガー:
+
+- Discussions 経由の外部起票（`skills/operations-discussions/SKILL.md` が定める外部エントリポイント）が、issue 本文や PR 本文として brake 評価者の読む材料に入る運用になったとき
+- 外部コントリビュータが PR を開けるようになったとき
+- 評価者へ渡す材料に、Li+ 外で書かれたテキスト（外部記事、サードパーティのツール出力）を含める軸が立ったとき
+
+いずれかが成立した時点で、`rules/model/subtractive-structural-beauty.md` の Surfaces of freedom（Action = least authority）および Subtraction safeguards（Security は明示的冗長性が load-bearing な領域）が本来の意味で効いてくる。そのときツール権限による制約は、事故対策ではなく security 対策として要求される。
+
 ## Related
 
 - [#1584](https://github.com/Liplus-Project/liplus-language/issues/1584) — 本判断の実装先
