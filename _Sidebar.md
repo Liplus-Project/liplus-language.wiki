@@ -67,6 +67,7 @@
 - [memory GraphRAG SQLite exploration](memory-graphrag-sqlite-exploration)
 - [Li+ context-rot tension](liplus-context-rot-tension)
 - [Li+ structure as retrieval surface](liplus-structure-as-retrieval-surface)
+- [常時ロード分の重複を削る向き](always-on-duplication-removal-direction)
 - [Li+ evaluation criterion](liplus-evaluation-criterion)
 - [Li+ self-evolution lineage](liplus-selfevolution-lineage)
 - [Li+ judgment-learning telos](liplus-judgment-learning-telos)
