@@ -74,3 +74,4 @@
 - [Sheepdog Engineering publish intent](sheepdog-engineering-publish-intent)
 - [Implementation always delegated](implementation-always-delegated)
 - [brake evaluator baseline integrity](brake-evaluator-baseline-integrity)
+- [skill の発火条件は description 内に置く](skill-trigger-declaration-in-description)
