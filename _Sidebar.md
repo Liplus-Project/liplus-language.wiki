@@ -82,3 +82,4 @@
 - [wiki sync drift-targeted mirror](wiki-sync-drift-targeted-mirror)
 - [decision structure writer surface activation](decision-structure-writer-surface-activation)
 - [decision structure state-form edge binding](decision-structure-state-form-edge-binding)
+- [Neuron Graph RAG integrated prototype](neuron-graph-rag-integrated-prototype)
