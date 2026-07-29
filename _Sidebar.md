@@ -74,4 +74,7 @@
 - [Sheepdog Engineering publish intent](sheepdog-engineering-publish-intent)
 - [Implementation always delegated](implementation-always-delegated)
 - [brake evaluator baseline integrity](brake-evaluator-baseline-integrity)
+- [brake1 single-round cap](brake1-single-round-cap)
 - [skill の発火条件は description 内に置く](skill-trigger-declaration-in-description)
+- [subagent parallel-width cap](subagent-parallel-width-cap)
+- [brake1 operational-copy target-conditional](brake1-operational-copy-target-conditional)
