@@ -38,7 +38,15 @@ AI 側は当初「親実装は単一 issue の直列作業では正当」と推�
 
 - **親は判定時に文脈を組み直す。** 実装時に持たない代わりに、brake 1 の指摘を裁く時点で報告から再構成する。組み直しは劣化コピーであり、この損失は受容済み。
 - **小規模変更でも委譲プロンプトの作成コストが乗る。** 1ファイル1行の変更でも例外を置かない。例外条項を置けば適用の瞬間に判断が要求され、それが単純さを崩すため。
-- **委譲プロンプトが新しい汚染面になる。** 親のプロンプト記述の誤りがそのまま評価・実装の前提になる実例が2件記録されている（#1557 = 解決集合の条件が仕様より狭い / #1560 = 古い ref の diff を渡した）。実装委譲が必須化すると、この面を通る回数が増える。
+- **委譲プロンプトが新しい汚染面になる。** 親のプロンプト記述の誤りがそのまま評価・実装の前提になる実例が3件記録されている（#1557 = 解決集合の条件が仕様より狭い / #1560 = 古い ref の diff を渡した / #1561 = title の ASCII 制約を body まで拡張し、repository governance と衝突）。実装委譲が必須化すると、この面を通る回数が増える。
+
+## 汚染面の言語境界
+
+委譲プロンプト内の成果物例は、例文であることを理由に独立した ASCII-only category へ入れない。issue / PR / commit のタイトル例は ASCII 英語のみとし、body 例は対象成果物の governing language contract で解決する。
+
+body 言語の解決順は、対象成果物への human 明示指示、thread で受容済みの合意、対象 repository / workspace の project-language default。これらと別に対象 repository 固有の governance を同時に満たす。host workspace の言語契約は `LI_PLUS_REPO` governance を上書きせず、liplus-language の issue / PR / commit body は日本語要件を保持する。
+
+byte-level の ASCII 検証はタイトル field に限定する。body は well-formed UTF-8 と mojibake なく表示されることを検証する。却下した経路は、title と body を一つの ASCII-only clause に束ねること、および body を bare な `LI_PLUS_PROJECT_LANGUAGE` だけへ無条件に固定すること。
 
 ## 副次的な効果（決定理由ではない）
 
@@ -50,5 +58,7 @@ AI 側はこれを「観測して決める項目」として提案していた�
 
 - [#1582](https://github.com/Liplus-Project/liplus-language/issues/1582) — brake 1 / brake 2 を CI green 後へ固定し、委譲の停止条件へ接続する（本判断の実装先）
 - [#1575](https://github.com/Liplus-Project/liplus-language/issues/1575) / [PR #1581](https://github.com/Liplus-Project/liplus-language/pull/1581) — 親実装の実例、および汚染の観測元
+- [#1561](https://github.com/Liplus-Project/liplus-language/issues/1561) / [PR #1622](https://github.com/Liplus-Project/liplus-language/pull/1622) — 汚染面の言語境界を title / body の field 契約へ分離した実装
 - `skills/task-subagent-delegation/SKILL.md` — 委譲の意味論（何を渡し、親が何を保持するか）
+- `skills/task-subagent-prompt/SKILL.md` — 委譲プロンプト内の成果物言語と検証方法
 - `skills/operations-on-pr-review/SKILL.md` — 停止条件（`auto` / `semi_auto` の subagent は PR open + CI green で停止）
