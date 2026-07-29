@@ -45,5 +45,5 @@ wiki commit `5e47a90` で手動回収済。Master の観察 (「参考文書カ�
 - PR: [#1318](https://github.com/Liplus-Project/liplus-language/pull/1318) — implementation (squash merge `afae460`)
 - Issue: [#1317](https://github.com/Liplus-Project/liplus-language/issues/1317) — spec deepening
 - 先行手動同期: liplus-language.wiki commit `5e47a90`
-- 隣接 spec: `skills/operations-on-release/SKILL.md` § Post-release wiki sync, `docs/4.-Operations.md` § リリース後の Wiki 同期
-- 所有境界の根拠: 2026-04-26 確定 (`docs/Decision-Log.md` § wiki sync との所有境界)
+- 隣接 spec: `skills/operations-on-wiki-sync/SKILL.md` § Pre-sync Verification, `docs/4.-Operations.md` § リリース後の Wiki 同期
+- 所有境界の根拠: 2026-04-26 確定 (`docs/Decision-Structure.md` § wiki sync との所有境界)。導出は [wiki sync drift-targeted mirror](https://github.com/Liplus-Project/liplus-language/wiki/wiki-sync-drift-targeted-mirror)

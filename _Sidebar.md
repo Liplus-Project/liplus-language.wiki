@@ -78,3 +78,7 @@
 - [skill の発火条件は description 内に置く](skill-trigger-declaration-in-description)
 - [subagent parallel-width cap](subagent-parallel-width-cap)
 - [brake1 operational-copy target-conditional](brake1-operational-copy-target-conditional)
+- [wiki sync code-notation strip](wiki-sync-code-notation-strip)
+- [wiki sync drift-targeted mirror](wiki-sync-drift-targeted-mirror)
+- [decision structure writer surface activation](decision-structure-writer-surface-activation)
+- [decision structure state-form edge binding](decision-structure-state-form-edge-binding)
