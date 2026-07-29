@@ -35,9 +35,26 @@ LLM Wiki 側の役割は、raw source を AI が維持する相互リンク済�
 - `github-rag-mcp` と Graphify は比較対象・先行実装であり、初期コアの必須依存にしない
 - 採用判断は実装可能性ではなく、通常のハイブリッド検索に対する recall、原典数、トークン量の比較で行う
 
+## Success oracle
+
+第一の success oracle は、検索結果を消費する AI 自身の downstream source-use とする。AI は retrieval trace の候補を見たあと、どの node を実際の判断材料として選び、source check を通し、最終回答・実装判断・レビュー判断へ使用したかを `record_success` へ返せる。
+
+成功信号は「良さそう」という自己申告ではなく、後続行動に現れた段階で扱う。
+
+1. `retrieved`: 候補に出た
+2. `selected`: 詳細を読む対象に選んだ
+3. `validated`: 原典確認を通った
+4. `used`: 最終判断の根拠として実際に使った
+
+結合強化の対象は `validated + used` に到達した node と説明経路に限定する。候補に出ただけの結果、読んだが不適切と判断した結果、exact source を見つけられず fallback を要した検索は強化しない。失敗結果は即座に負の重みへ変換せず、retrieval failure として別に記録する。query や index 側の不全を知識 node の誤りとして罰する混同を避けるためである。
+
+この AI 内生信号に、後から human correction、CI、merge、rollback、同種判断の再修正有無などの delayed outcome を別軸で重ねられる。各検索ごとの human 承認を success oracle の必須条件にはしない。
+
+2026-07-29 の設計対話では、RAG 検索が広い skill 文書を返し exact Decision Structure page を取れなかった結果を AI が不採用と判断し、直接取得した `memory-graphrag-sqlite-exploration`、`liplus-structure-as-retrieval-surface`、`liplus-judgment-learning-telos`、本 entry を判断根拠として使用した。これは consuming AI が同一 session 内で retrieval failure と successful source-use を分離できる実例である。
+
 ## Conclusion
 
-Li+ 本体や既存RAGへの即時統合は行わない。独立リポジトリでは「取り込み、検索、活性伝播、成功フィードバック、再検索」まで通る最小実装と比較evalが成立した。これは機構の成立確認であり、Li+ の実運用でうまく機能することの証明ではない。次段は GitHub 履歴、Decision Structure、LLM Wiki 書き込み面を接続する Adapter と成功判定を設計し、通常のハイブリッド検索に対する recall、原典数、トークン量、判断再利用の実績で採用を判断する。
+Li+ 本体や既存RAGへの即時統合は行わない。独立リポジトリでは「取り込み、検索、活性伝播、成功フィードバック、再検索」まで通る最小実装と比較evalが成立した。これは機構の成立確認であり、Li+ の実運用でうまく機能することの証明ではない。次段は GitHub 履歴、Decision Structure、LLM Wiki 書き込み面を接続する Adapter と consuming AI の source-use trace を実装し、通常のハイブリッド検索に対する recall、原典数、トークン量、判断再利用の実績で採用を判断する。
 
 ## Related
 
