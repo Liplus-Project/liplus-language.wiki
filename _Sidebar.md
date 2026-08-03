@@ -9,7 +9,7 @@
 - [5. Notifications](5.-Notifications)
 - [6. Adapter](6.-Adapter)
 
-**参考文書 (A-K)**
+**参考文書 (A-L)**
 
 - [A. Concept](A.-Concept)
 - [B. Configuration](B.-Configuration)
@@ -21,6 +21,7 @@
 - [G. Sheepdog Engineering](G.-Sheepdog-Engineering)
 - [H. Roles and Evaluation](H.-Roles-and-Evaluation)
 - [K. Source File Format](K.-Source-File-Format)
+- [L. Hop Count Instrument](L.-Hop-Count-Instrument)
 
 **判断構造**
 
