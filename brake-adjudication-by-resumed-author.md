@@ -8,7 +8,18 @@ brake 1 / brake 2 が出した指摘を誰が裁き、誰が修正するか。�
 
 **指摘の裁定と修正は、実装した subagent を再開したもの（著者）が持つ。** 評価者は指摘を PR コメントに直接投稿し、親への戻り値は1行に絞る。親が保持するのはセルフレビューとマージ判断のみ。
 
-再開機構はホスト側の既存機能を使う。Claude Code = Agent ツールの `SendMessage`（文脈を保持したまま継続）、Codex = `resume_agent`（保存済み rollout から復元）。Codex 側で再開が使えない場合は、著者役を新規 spawn し issue body + PR diff + PR コメントから再構成するフォールバックを許容する。役割（著者が指摘に応答する）は両ホストで同一に保つ。
+再開機構はホスト側の既存機能を使う。Claude Code = Agent ツールの `SendMessage`（文脈を保持したまま継続）、Codex = `resume_agent`（保存済み rollout から復元）。
+
+**再開には親が宛先にできる対象が要る。それを持たない状態は2つあり、どちらも同じ再構成フォールバックへ入る**（#1689 / PR [#1693](https://github.com/Liplus-Project/liplus-language/pull/1693) で条件を一般化。当初はホスト機能の欠如＝Codex の `resume_agent` 不在のみを条件としていた）。
+
+1. ホスト側に再開機構が無い場合（`resume_agent` の無い Codex）
+2. 親がフェーズ1のエージェント id を持たない場合
+
+2 は避けるべき事故ではなく、実装より後のセッションで裁定が走るときの**常態**である。id は spawn したセッションの文脈にあるため、その後に開いた親はそもそも持っていない。#1682 が実際にこの経路を通り、当時の条文を外側から類推適用して切り抜けた。
+
+フォールバックの形は、著者役を新規 spawn し issue body + PR diff + PR コメントから再構成させるもの。役割（著者が指摘に応答する）は両ホスト・両形で同一に保つ。真の再開との差は1点のみで、cold なセッションが自力で供給できない「この spawn はフェーズ2から入る」を追加注入する。停止条件・2つの否定・指摘の所在の3点は不変。
+
+これは `skills/task-subagent-delegation/SKILL.md` Autonomy の substrate-absence フォールバックとは別物である。あちらは subagent 能力そのものが無いときに発火して仕事を親へ移すが、ここでは能力はあり失われたのは再開先だけなので、仕事は subagent 側に留まる。id 喪失を親へ流せば裁定が著者から外れ、本判断そのものが壊れる。
 
 **エージェントの深さは 1 に固定する。** 評価者の spawn 元は親のままで、孫（spawnDepth 2）を要求する設計は採らない。
 
@@ -66,5 +77,7 @@ brake 1 / brake 2 が出した指摘を誰が裁き、誰が修正するか。�
 ## Related
 
 - [#1683](https://github.com/Liplus-Project/liplus-language/issues/1683) — 本判断の実装 issue
+- [#1689](https://github.com/Liplus-Project/liplus-language/issues/1689) / [PR #1693](https://github.com/Liplus-Project/liplus-language/pull/1693) — 再構成フォールバックの発火条件を「親が宛先にできる再開先を持たない」へ一般化
+- [#1682](https://github.com/Liplus-Project/liplus-language/pull/1682) — セッション跨ぎで id を失い、条文の外側から類推適用して通した実測
 - [#1628](https://github.com/Liplus-Project/liplus-language/issues/1628) — 停止条件オーバーランの実測
 - [#1582](https://github.com/Liplus-Project/liplus-language/issues/1582) — `implementation-always-delegated` の起点
