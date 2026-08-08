@@ -77,6 +77,7 @@
 - [brake evaluator baseline integrity](brake-evaluator-baseline-integrity)
 - [brake1 single-round cap](brake1-single-round-cap)
 - [brake 指摘の裁定を再開した著者が持つ](brake-adjudication-by-resumed-author)
+- [brake1 の発火条件を基準で閉じる](brake1-firing-closed-by-criterion)
 - [skill の発火条件は description 内に置く](skill-trigger-declaration-in-description)
 - [subagent parallel-width cap](subagent-parallel-width-cap)
 - [brake1 operational-copy target-conditional](brake1-operational-copy-target-conditional)
