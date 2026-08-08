@@ -46,5 +46,5 @@
 ## Related
 
 - #1704 / PR #1706 — 最初の実装（brake 1 評価者コメントの言語）
-- #1580 — 残る 6 箇所の解決値保持の是正（#1707 を統合。前提の #1575 は 2026-07-27 close 済み＝unblocked）
-- #1575 — 言語契約が値を手続きで解決していた問題（参照化の前提条件）
+- #1580 / PR #1709 — 実測された 6 箇所の是正、完了（#1707 を統合）。`rules/operations/operations.md` の body 系 2 行を `LI_PLUS_PROJECT_LANGUAGE` 参照へ、`skills/task-subagent-prompt/SKILL.md` の 3 箇所から言語名を除去（うち 1 箇所は項目ごと削除 = `Mode-specific delegation injection` の `(a) commit body language`、同節の自己規定に乗らないため）。あわせて title 軸が別軸である理由を明文化し、`ja` / `en` / `English` へ掃き出しを広げた
+- #1575 — 言語契約が値を手続きで解決していた問題（参照化の前提条件、2026-07-27 close）
