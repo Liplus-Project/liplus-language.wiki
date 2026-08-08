@@ -90,3 +90,4 @@
 - [body 節と description の被覆ずれの解き方](description-body-coverage-resolution-priority)
 - [グラフエンジニアリング非採用](graph-engineering-non-adoption)
 - [Li+ の配布形式は GitHub 直配布](distribution-form-github-direct)
+- [配布される source に config の解決値を書かない](distributed-source-carries-no-resolved-config-value)
