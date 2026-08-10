@@ -40,7 +40,7 @@ instruction としてセッションへ読み込まれる本文に、その規�
 
 ## Edges
 
-- **conflicts with**: [[li-plus-always-on-footprint-load-bearing]] — 同 entry の Current resolution は「always-on に乗っている内容は load-bearing」「これ以上の文脈圧縮は cargo-cult」と一般命題の形で述べている。本判断は always-on / skill 面に載る特定クラス（来歴番号、実測 65 件 / 17 ファイル）が load-bearing でないと確定させたため、literal では衝突する。ただし同 entry が実際に論じたのは3つの**構造的移設案**（operations 層の skill 化 / hook 注入 / adapter dedup）であり、いずれの却下理由も本判断は動かさない。未解決点 = 一般命題の側に scope 限定（「構造的移設に安全な余地は無い」であって「内容の非 load-bearing 残渣は無い」ではない）を入れるか否か
+- **conflicts with**: [[li-plus-always-on-footprint-load-bearing]] — 同 entry の Current resolution は「always-on に乗っている内容は load-bearing」「これ以上の文脈圧縮は cargo-cult」と一般命題の形で述べている。本判断は always-on / skill 面を含む instruction 面に載る特定クラス（規則の来歴を述べている記述）が load-bearing でないと確定させたため、literal では衝突する。ただし同 entry が実際に論じたのは3つの**構造的移設案**（operations 層の skill 化 / hook 注入 / adapter dedup）であり、いずれの却下理由も本判断は動かさない。未解決点 = 一般命題の側に scope 限定（「構造的移設に安全な余地は無い」であって「内容の非 load-bearing 残渣は無い」ではない）を入れるか否か
 - **depends on**: [[liplus-structure-as-retrieval-surface]] — 「説明に要る情報は retrieval 可能な surface に配置され、pre-stored vocabulary から出さない」という設計が前提。来歴の記述を落として到達可能性が保たれるのは、この surface 群が実在するからである。前提が崩れれば本判断は再評価対象
 - **relates to**: [[always-on-duplication-removal-direction]] — 同じ always-on の分量を扱うが軸が違う。あちらは「同一内容のコピーが2つあるときどちらを残すか」、本 entry は「そもそも常駐すべき内容か」
 
