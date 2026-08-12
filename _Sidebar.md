@@ -93,3 +93,4 @@
 - [Li+ の配布形式は GitHub 直配布](distribution-form-github-direct)
 - [配布される source に config の解決値を書かない](distributed-source-carries-no-resolved-config-value)
 - [ルールは基準を持ち、来歴は git に置く](rules-hold-criteria-not-provenance)
+- [人間と Li+AI の関係を根本評価基準に置く](human-ai-tool-relation-root-criterion)
