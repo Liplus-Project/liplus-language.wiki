@@ -2,7 +2,7 @@
 
 ## 判断
 
-release / Latest flip 操作で観測される drift は **2 種類の構造的誤り**に分類できる。spec literal (`rules/operations/execution-mode.md` Master judgment gate, `rules/operations/release-version.md` Authority axis) で防げない手前の振る舞い drift パターンを、検知サインとして固定する。
+release / Latest flip 操作で観測される drift は **2 種類の構造的誤り**に分類できる。spec literal (`rules/operations/execution-mode.md` human judgment gate, `rules/operations/release-version-rule.md` の判断権限行) で防げない手前の振る舞い drift パターンを、検知サインとして固定する。
 
 ## 経緯
 
@@ -37,13 +37,13 @@ spec literal を絶対化して反対極端へ振れる drift。
 
 1. ambiguous な Master 発話 = 「最も保存的な解釈」を第一候補。Master 判断ゲート操作では特に厳格に
 2. Phase 完了時に自動停止して confirm: release 前 / Latest flip 前 / 破壊的操作前 / 外部送信前
-3. 「go sign を広く取って一気通貫」誘惑が出たら `rules/operations/release-version.md` literal 再読
+3. 「go sign を広く取って一気通貫」誘惑が出たら `rules/operations/release-version-rule.md` literal 再読
 4. Master 向け文面に CLI literal を転載しない。実行は AI、Master 文面は open question 形 (詳細: feedback「Master の判断領域には open question で委ね、imperative を使わない」)
 
 ## 関連
 
-- `rules/operations/execution-mode.md` Master judgment gate (judgment ↔ execution axis 分離)
-- `rules/operations/release-version.md` Authority axis (decision authority vs execution authority)
+- `rules/operations/execution-mode.md` human judgment gate (judgment ↔ execution axis 分離)
+- `rules/operations/release-version-rule.md`「AI proposes patch or minor. Human confirms minor or major. AI executes.」(decision authority vs execution authority)
 - spec 昇格元 issue: PR #1183
 
 ## メンテナンス

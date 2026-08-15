@@ -2,7 +2,7 @@
 
 ## 判断
 
-`skills/parallel-subagent-eval/SKILL.md` の検証設計を、`subagent_count (N)` / `axes_per_subagent (M)` / `premise_variations (P)` の三軸直交として明文化し、デフォルトを **`N=3, M=全 axes, P=1`（safer-side OR aggregation）** に固定する。「最低 3 並列 + 異なる評価軸」という旧来の文面が、(A) 1 subagent = 1 axis と (B) 1 subagent = 全 axes の二通りに読める曖昧さを抱えていたため、設計者意図側 (B) に寄せた。
+`skills/evolution-parallel-agent-eval/SKILL.md`（当時の名は `skills/parallel-subagent-eval/SKILL.md`）の検証設計を、`subagent_count (N)` / `axes_per_subagent (M)` / `premise_variations (P)` の三軸直交として明文化し、デフォルトを **`N=3, M=全 axes, P=1`（safer-side OR aggregation）** に固定する。「最低 3 並列 + 異なる評価軸」という旧来の文面が、(A) 1 subagent = 1 axis と (B) 1 subagent = 全 axes の二通りに読める曖昧さを抱えていたため、設計者意図側 (B) に寄せた。
 
 軸: 検証 cost と検出力を独立に動かす三つの設計次元の分離。verification 運用そのものに semantic 変化はなく、語彙の二重読みを除去する patch 相当の整理。
 

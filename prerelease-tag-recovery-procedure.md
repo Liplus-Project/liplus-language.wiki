@@ -31,7 +31,7 @@ gh release create {tag} \
   --latest=false
 ```
 
-state flag は意図に応じて `--prerelease` / `--latest=false` を選択。Latest anchor は別途 `gh release edit {tag} --latest=true` で human が flip する (詳細: `rules/operations/release-version.md` Anchor flip procedure)。
+state flag は意図に応じて `--prerelease` / `--latest=false` を選択。Latest anchor は別途 `gh release edit {tag} --latest=true` で human が flip する (詳細: `skills/operations-on-release-state/SKILL.md` Anchor Flip Procedure)。
 
 ## 含意
 

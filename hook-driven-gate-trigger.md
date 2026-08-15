@@ -33,7 +33,7 @@ Gate は**毎ターン `on-user-prompt.sh` UserPromptSubmit hook によって決
 
 - 採用: UserPromptSubmit hook による毎ターン決定論的再 arm（#1413 candidate A）+ 自己宣言 substrate 撤去
 - 却下: 自己宣言 substrate の維持・再追加（forgettable relief path は決定論的 hook に strictly dominated）
-- 残し: mid-turn gist-assertion 精度の構造的強制（scope 外、post-judgment miss は `skills/evaluation-self/SKILL.md` が観測）/ PostToolBatch「読んだ直後」の精密 re-arm（follow-up）/ habituation（毎ターン同一号令の壁紙化）監視 → 起きれば号令動的化（cold-start diff-only 作法）
+- 残し: mid-turn gist-assertion 精度の構造的強制（scope 外、post-judgment miss は `skills/evolution-self-eval/SKILL.md` が観測）/ PostToolBatch「読んだ直後」の精密 re-arm（follow-up）/ habituation（毎ターン同一号令の壁紙化）監視 → 起きれば号令動的化（cold-start diff-only 作法）
 
 ## 検証（brake / 観察）
 
