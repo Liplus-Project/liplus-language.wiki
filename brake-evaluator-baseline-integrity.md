@@ -71,7 +71,7 @@ PR URL 経路はリポジトリ外のディレクトリから実測済み。`gh 
 - 外部コントリビュータが PR を開けるようになったとき
 - 評価者へ渡す材料に、Li+ 外で書かれたテキスト（外部記事、サードパーティのツール出力）を含める軸が立ったとき
 
-いずれかが成立した時点で、`rules/model/subtractive-structural-beauty.md` の Surfaces of freedom（Action = least authority）および Subtraction safeguards（Security は明示的冗長性が load-bearing な領域）が本来の意味で効いてくる。そのときツール権限による制約は、事故対策ではなく security 対策として要求される。
+いずれかが成立した時点で、`rules/model/subtractive-structural-beauty.md` の Surfaces of freedom（Action = least authority）が本来の意味で効いてくる。security 面では引き算より明示的冗長性が load-bearing であるという但し書きも同時に立つ（旧 Subtraction safeguards 節。同節は L1 縮約時に撤去され、汎用宣言としてはどこにも残っていない）。そのときツール権限による制約は、事故対策ではなく security 対策として要求される。
 
 ## Related
 

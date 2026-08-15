@@ -10,14 +10,15 @@ Li+ の always-on context footprint（`rules/**/*.md` + adapter `CLAUDE.md` + ou
 
 1. **operations 層 → on-demand skill 化**: skill auto-invoke は drift 直前の introspection-gap 中に発火判定する性質で、毎瞬間に効くべき規律（must-fire）を落とす（recall gap）。#1315 が `expansion-limit` を skill→rule に戻した実証（1セッションで27回以上の発火漏れ）あり。却下。
 2. **operations 層 → hook イベント注入**: この機構は #988（Milestone Rules を on_issue hook 注入）で一度実装されたが、#1102（adapter flatten）が「rules 常時ロード + skills auto-invoke」へ単純化する際に撤去済。差し戻しは撤去した複雑性の回帰。加えて PostToolUse はツール実行**後**に発火するため、commit/PR 作法を操作前に載せられないタイミング問題を持つ。割に合わず却下。
-3. **adapter `CLAUDE.md` autonomy 節 ↔ `rules/evolution/*.md` の dedup**: 一見二重持ちだが、(a) 各 autonomy ブロックは既に「宣言 + 要約 + `see rules/...` ポインタ」構造で DRY、(b) brake1/brake2 と human-gate 列挙（release create / Latest flip / force push / tag delete / 不可逆外部副作用）は `rules/model/subtractive-structural-beauty.md` の subtraction-safeguards（irreversibility checkpoints）ドメインで、明示的冗長性が load-bearing。token のために削るのは禁止対象。却下。
+3. **adapter `CLAUDE.md` autonomy 節 ↔ `rules/evolution/*.md` の dedup**: 一見二重持ちだが、(a) 各 autonomy ブロックは既に「宣言 + 要約 + `see rules/...` ポインタ」構造で DRY、(b) brake1/brake2 と human-gate 列挙（release create / Latest flip / force push / tag delete / 不可逆外部副作用）は不可逆な外部副作用の確認点そのものであり、誤って落ちたときの復旧経路が git 内に無い。この列挙では明示的冗長性の側が load-bearing であり、token のために削るのは禁止対象。却下。
 
 結論として、always-on コストは**構造的単純さのために受容された tradeoff**（#1102）であり、未最適化の無駄ではない。これ以上の文脈圧縮は cargo-cult（圧縮のための圧縮）になる。
 
 ## Edges
 
 - **depends on（外部前提）**: 本判断は2つの外部前提に依存する。(1) Claude Code の rules `paths` がイベントトリガー非対応で glob のみ（#995）、(2) skill auto-invoke の recall 信頼性が構造的に弱い（#1315）。いずれかが解消されれば本判断は再評価対象。
-- supersede / conflict edge なし。`li-plus-lightening-l1-gate-override` は Li+ lightening 系列の別軸判断（L1 gate override であって always-on footprint ではない）であり、本 entry と並立する。
+- **superseded（根拠のみ、結論は据え置き）**: 却下理由 3(b) の保護根拠は当初 `rules/model/subtractive-structural-beauty.md` の Subtraction safeguards 節（irreversibility checkpoints ドメイン）に預けていた。同節は L1 を芯 4 節へ縮約した際に撤去され、保護根拠は不可逆性そのものへ置き直してある（上記 Current resolution 3(b)）。却下という結論は動かない。
+- conflict edge なし。`li-plus-lightening-l1-gate-override` は Li+ lightening 系列の別軸判断（L1 gate override であって always-on footprint ではない）であり、本 entry と並立する。
 
 ## Background
 
@@ -45,4 +46,4 @@ Master「Li+自体を圧縮できる?」→ 文脈コスト軸を選択。always
 - [#995](https://github.com/Liplus-Project/liplus-language/issues/995) operations always-load experiment（`paths` glob-only 制約）
 - [#1234](https://github.com/Liplus-Project/liplus-language/issues/1234) github-history-driven judgment criteria for boot-token reduction
 - 判断構造: [li-plus-lightening-l1-gate-override](li-plus-lightening-l1-gate-override)（lightening 系列の別軸）
-- 関連 rule: `rules/model/subtractive-structural-beauty.md`（subtraction-safeguards / artifact deletion calibration）
+- 関連 rule: `rules/model/subtractive-structural-beauty.md`（Core principles）/ `rules/evolution/memory-entry-format.md`（Artifact deletion calibration）

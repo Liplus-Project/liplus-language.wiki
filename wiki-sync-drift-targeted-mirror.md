@@ -23,7 +23,7 @@ diff-targeted。docs/ と wiki 作業ツリーの内容が異なる docs/ 所有
 
 PR #1330（Decision-Log → Decision-Structure リネーム）後の wiki sync 実行中、subagent の bulk wipe が auto-mode classifier に block された。回避として docs/ と wiki の差分を取り、drift set（当時 7 files、いずれも docs/ 所有）だけに操作を限定したところ、結果は wipe-and-copy と完全に一致した。この実測を仕様側に昇格したのが #1331 / PR #1332。
 
-classifier の拒否は一過性の設定不備ではなく、`rules/model/subtractive-structural-beauty.md` の Artifact deletion calibration が持つ blast radius 軸に対応する構造的なものである。したがって「classifier が煩いので別経路で通す」は誤った読みで、drift-targeted が構造に合っている側。
+classifier の拒否は一過性の設定不備ではなく、`rules/evolution/memory-entry-format.md` の Artifact deletion calibration が持つ blast radius 軸に対応する構造的なものである。したがって「classifier が煩いので別経路で通す」は誤った読みで、drift-targeted が構造に合っている側。
 
 ### 行末正規化
 

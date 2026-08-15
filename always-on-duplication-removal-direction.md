@@ -31,7 +31,7 @@ Anthropic の記事（Claude 5 世代向けに Claude Code のシステムプロ
 
 - 統治層（二段ブレーキ、人間判断ゲート一覧、`Evolution_Initiator_Autonomy`、`Human = final judge`）は本規則の適用対象外。モデルの能力向上で消える理由がないため、削減の可否を跳躍数で裁いてはならない
 - A 分類のセクションの内側に統治条項が埋め込まれている箇所がある。セクション単位で削ると統治内容が消えるため、カーブアウトが先
-- `rules/model/subtractive-structural-beauty.md` の Detection signs は同ファイル内で観測面として保護宣言済
+- Detection signs は `skills/evolution-impression-literal-detection/SKILL.md` に置かれ、同ファイル内で観測面として保護宣言済（brake 1 固定軸の protected negative）。遅延ロード側にあるが、これは常時ロード分との重複ではなく単一の正本であり、本規則の「跨ぐ重複は常時ロード側を残す」判定の対象外
 
 ## 結論
 

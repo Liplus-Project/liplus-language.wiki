@@ -40,7 +40,7 @@ instruction としてセッションへ読み込まれる本文に、その規�
 - **基準の根拠を落とす許可ではない。** 基準を述べていない文から番号だけ抜けば、背後に何も無い主張が残る。その文は (b) であり、操作は文ごと落とすこと。番号へ手を伸ばす前に型を読む。番号を外して文が残るのは (a) だけ。
 - **format サンプル中の番号は削除ではなくプレースホルダ化。** サンプルの番号と生きた参照は読んだ時点で区別が付かない。
 
-正本 = `rules/model/subtractive-structural-beauty.md` の `Criterion resident, provenance in git` 節、および同ファイル Detection signs の provenance-in-text 系 3 項目。
+正本 = 本 entry 本文。`rules/model/subtractive-structural-beauty.md` の `Criterion resident, provenance in git` 節に置かれていたが、同ファイルを芯 4 節へ縮約した際に撤去された。運用上の兆候（provenance-in-text 系 3 項目）は `skills/evolution-impression-literal-detection/SKILL.md` の Detection signs に残る。
 
 ## Edges
 
