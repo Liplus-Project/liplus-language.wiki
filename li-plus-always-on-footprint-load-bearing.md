@@ -17,12 +17,13 @@ Li+ の always-on context footprint（`rules/**/*.md` + adapter `CLAUDE.md` + ou
 ## Edges
 
 - **depends on（外部前提）**: 本判断は2つの外部前提に依存する。(1) Claude Code の rules `paths` がイベントトリガー非対応で glob のみ（#995）、(2) skill auto-invoke の recall 信頼性が構造的に弱い（#1315）。いずれかが解消されれば本判断は再評価対象。
-- **superseded（根拠のみ、結論は据え置き）**: 却下理由 3(b) の保護根拠は当初 `rules/model/subtractive-structural-beauty.md` の Subtraction safeguards 節（irreversibility checkpoints ドメイン）に預けていた。同節は L1 を芯 4 節へ縮約した際に撤去され、保護根拠は不可逆性そのものへ置き直してある（上記 Current resolution 3(b)）。却下という結論は動かない。
-- conflict edge なし。`li-plus-lightening-l1-gate-override` は Li+ lightening 系列の別軸判断（L1 gate override であって always-on footprint ではない）であり、本 entry と並立する。
+- supersede / conflict edge なし。`li-plus-lightening-l1-gate-override` は Li+ lightening 系列の別軸判断（L1 gate override であって always-on footprint ではない）であり、本 entry と並立する。
 
 ## Background
 
 Master「Li+自体を圧縮できる?」→ 文脈コスト軸を選択。always-on footprint を実測（rules 71KB / 合計 86KB ≈ 21,500 tok）。レイヤー別では operations 層 14.5KB が「event-driven と自己宣言しているのに always-on でロードされている」ズレを持ち、最大の圧縮余地に見えた。しかし起票前の judgment-learning（RAG）+ source-check（実ファイル Read）で3候補とも溶解した。
+
+却下理由 3(b) の保護根拠は、当初 `rules/model/subtractive-structural-beauty.md` の Subtraction safeguards 節（irreversibility checkpoints ドメイン）に預けていた。同節は #1758 で L1 を芯 4 節へ縮約した際に撤去され、移設先を持たない。保護根拠は不可逆性そのものへ置き直してあり（上記 Current resolution 3(b)）、却下という結論は動かない。これは根拠の所在が動いた記録であって entry 間の関係ではないため、Edges には置かない。
 
 ## Constraints
 
