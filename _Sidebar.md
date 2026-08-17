@@ -98,3 +98,4 @@
 - [人間と AI の関係条項を absolute.md に置く](human-ai-tool-relation-clause)
 - [来歴を預けた retrieval 面が実際に答えるか](provenance-retrieval-reachability)
 - [存在側の欠陥は空欄ラベルの可視性に届かない](presence-defect-cannot-reach-blank-label-visibility)
+- [brake 2 の判定対象は変更の内容](brake2-scoped-to-content-not-evidence)
