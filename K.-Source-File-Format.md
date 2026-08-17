@@ -46,6 +46,7 @@ Li+ source ファイル (`rules/*.md` / `skills/*/SKILL.md`) の構造的 wrap �
 - **wrap 対象外**: H3 / H4 は plain markdown のまま (H2 wrap 内に nest)
 - **tag 配置**: opening tag が heading の前 (`<tag>` → 空行 → `# heading` の順、Option Y)
 - **tag name 生成**: heading text を slugify (lowercase, kebab-case, em-dash 等は hyphen に変換または削除)
+- **語中の `+`**: 前後がともに単語文字なら hyphen に変換する (`Li+AI` → `li-ai`)。後ろが区切り (空白・記号・行末) なら削除する (`Li+ Coding Rule` → `li-coding-rule`)。削除で一律に処理すると `Li+AI` が `liai` となり token 境界が消えるため、位置で割る
 - **空行**: 各 `<tag>` の後と各 `</tag>` の前に空行 1 行 (GFM type-7 HTML block を 1 行で閉じるため、後続 markdown を正常 render させる)
 - **frontmatter 保持**: 既存 YAML frontmatter 不変
 - **body 内容**: 不変 (purely additive wrap)
@@ -60,7 +61,8 @@ Li+ source ファイル (`rules/*.md` / `skills/*/SKILL.md`) の構造的 wrap �
 | `## Evolution Layer` | `<evolution-layer>` |
 | `## Source Check — Two-Pillar Verify` | `<source-check-two-pillar-verify>` (em-dash 削除) |
 | `# Characters` | `<characters>` |
-| `# Li+ Coding Rule` | `<li-coding-rule>` (`+` は slugify で削除) |
+| `# Li+ Coding Rule` | `<li-coding-rule>` (`+` の後ろが区切りなので削除) |
+| `## Phase framing (Li+AI compile pipeline)` | `<phase-framing-li-ai-compile-pipeline>` (語中の `+` は hyphen) |
 
 ## skill `description` の固定形
 
@@ -87,6 +89,8 @@ description: Invoke when <条件1> / <条件2> / <条件3>. <何を提供する�
 発火条件数 = 先頭文（`description` 先頭から最初の `. ` まで）を ` / ` で分割した要素数。
 
 この規則は正規表現によるキーワード推測（`when|whenever|before|after` 等）を置き換えるために置いた。キーワード推測は `Invoke for A / B / C` 形や「1 個の `when` が 3 項目を束ねる」形を取りこぼし、実際に存在しない分類を生む事故を起こしている（#1598 の背景、判断構造 entry [skill-trigger-declaration-in-description](https://github.com/Liplus-Project/liplus-language/wiki/skill-trigger-declaration-in-description)）。
+
+`. ` 終端の存在は `tests/test_skill_description_limit.py` が CI で検査する。計数規則がこの終端を読む以上、終端の消失は「発火条件数が数えられない description」を無検出で通す。末尾文をまるごと削除する trim は終端ごと持っていき、他にその喪失を報せる面が無いため、手作業での保存に依存させず構造で固定する（`rules/model/subtractive-structural-beauty.md`）。検査対象は終端と末尾文の非空のみで、末尾文の内容は検査しない（短縮そのものは削減作業の目的側）。
 
 ### 却下した代替
 
