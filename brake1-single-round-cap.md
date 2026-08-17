@@ -56,13 +56,19 @@ AI 側の推奨は「一律のラウンド数ではなく、指摘の性質変�
 2. 後半ラウンドでしか出ない散文層（#1550 R4）— テストでは落ちない
 3. 初回実装に在り R1 が届かなかった挙動欠陥（#1543 R3 / #1533 R2）
 
-## 未解決の境界: 基盤停止で verdict ゼロになった場合
+## 決着した境界: 基盤停止で verdict ゼロになった場合
 
-本 entry の打ち切り規定は **verdict が 1 つ出た後の 2 周目**を廃するものであり、**verdict がゼロのラウンド**の扱いは別軸である。仕様側 (`skills/evolution-parallel-agent-eval/SKILL.md` Procedure step 6) は再実行の例外を `rules/*` の apply 拒否 1 経路のみに限定列挙し、`evaluator crash / malformed prompt / timeout` は新しいラウンドを与えないと明記している。**基盤側の停止（予算上限 / レート制限 / ホスト障害）はこの列挙に無く、literal 適用では再実行の道が閉じる。**
+**2026-08-17、[`brake1-rerun-gated-on-what-the-round-audited`](https://github.com/Liplus-Project/liplus-language/wiki/brake1-rerun-gated-on-what-the-round-audited) が一般解として確定した。** 本節はその経緯の記録として残す。
 
-2026-08-03、PR #1644 の brake 1 で N=3 の 3 体すべてが月間予算上限により途中終了し verdict ゼロになった。AI 側で「基盤停止は評価者クラッシュではない」と読み替えることは可能だが、**L1 に触る PR で仕様の限定列挙を自分の都合で広げる形になる**ため自己認可せず、Master へ提起して再実行の go-sign を得た。
+本 entry の打ち切り規定は **verdict が 1 つ出た後の 2 周目**を廃するものであり、**verdict がゼロのラウンド**の扱いは別軸である。この別軸が長く未確定のまま置かれていた。
 
-これは**その一件に対する上書きであり、一般規則の確定ではない**。一般解は [#1647](https://github.com/Liplus-Project/liplus-language/issues/1647) で追う。無人 run では同じ状況で PR が詰まったまま復帰できない点が、そちらの主要な論点。
+旧仕様 (`skills/evolution-parallel-agent-eval/SKILL.md` Procedure step 7。当時の記述と本節の以前の版はいずれも step 6 と誤記していた) は再実行の例外を `rules/*` の apply 拒否 1 経路のみに限定列挙し、`evaluator crash / malformed prompt / timeout` は新しいラウンドを与えないと明記していた。基盤側の停止（予算上限 / レート制限 / ホスト障害）はこの列挙に無く、literal 適用では再実行の道が閉じていた。
+
+2026-08-03、PR #1644 の brake 1 で N=3 の 3 体すべてが利用枠の上限により途中終了し verdict ゼロになった。AI 側で「基盤停止は評価者クラッシュではない」と読み替えることは可能だが、**L1 に触る PR で仕様の限定列挙を自分の都合で広げる形になる**ため自己認可せず、Master へ提起して再実行の go-sign を得た。この時点では**その一件に対する上書きであり、一般規則の確定ではない**という位置づけだった。無人 run では同じ状況で PR が詰まったまま復帰できない点が主要な論点として残されていた。
+
+2026-08-11 の PR #1729 で同じ停止が再発し、2 度目の観測をもって issue #1730 が起票され、PR #1774 で一般規則が確定した。判定は原因ではなく「そのラウンドが何を監査したか」に置かれ、条件は「verdict が下限未満」かつ「baseline の SHA 不変」の AND となった。本 entry の打ち切り規定そのものは不変である。
+
+（当時この節が一般解の追跡先として挙げていた issue 番号は、現在 GitHub 上で解決しない。当該番号帯の未診断の retrieval 欠落については本 entry の範囲外）
 
 ## 再評価条件
 
