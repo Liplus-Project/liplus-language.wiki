@@ -60,7 +60,9 @@ brake 1（N=3、5軸）は6件受理・2件却下で、18追加 / 20削除の**�
 
 **この失敗は結果を強くした。** 判定したのは未改訂のゲート — PR #1738 で3回 DEVIATION を返したまさにそのプロンプト — であり、それが PASS を返した。評価者は自ら「未マージのものに事前の実挙動証拠を要求する読みは、標準ではなく恒久的なブロックに変えてしまう」と述べて、3回の DEVIATION を生んだ読みを退けている。設計時に受容していた自己参照の懸念（ゲートの変更を変更後のゲートが判定する）は成立しなかった。ただしこれは operational copy の設計を正当化しない — 偶然得られた、より強い測定である。
 
-**観測の到達性そのものにも同じ穴がある。** `.claude/agents/` は Create-only ミラー（#1740）であり、マージは既存ワークスペースへ伝播しない。したがって本変更の Post-L1-Merge Runtime Observation（5分の trigger sample）は走らせる経路が無く、verdict は fire / partial / miss ではなく **not observable** として記録した。実際の観測は再 bootstrap 後の最初の brake 2 実行になる。
+**観測の到達性そのものにも同じ穴があった。** 本 PR の時点で `.claude/agents/` は Create-only ミラーであり、マージは既存ワークスペースへ伝播しなかった。したがって本変更の Post-L1-Merge Runtime Observation（5分の trigger sample）は走らせる経路が無く、verdict は fire / partial / miss ではなく **not observable** として記録した。実際の観測は再 bootstrap 後の最初の brake 2 実行になる。
+
+この伝播経路は #1740 / PR #1783 で閉じた（2026-08-17）。所有の境界がファイル単位から sentinel 区画へ移り、`l1-gate-eval` の判定基準はタグ更新で入れ替わるようになった。判断は [`agent-file-criteria-owned-by-sentinel-region`](https://github.com/Liplus-Project/liplus-language/wiki/agent-file-criteria-owned-by-sentinel-region)。ただし本 entry の測定が行われた時点の状態は上記のとおりであり、記述はその時点のものとして残す。
 
 ## Related
 
