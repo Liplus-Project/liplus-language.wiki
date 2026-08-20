@@ -63,6 +63,7 @@
 - [milestone subsystem removal](milestone-subsystem-removal)
 - [L1 brake 2 root-criteria evaluator](l1-brake2-root-criteria-evaluator)
 - [Hook-driven gate trigger](hook-driven-gate-trigger)
+- [ゲート適用漏れは強制より先に測る](gate-miss-measured-not-enforced)
 - [dynamic-workflows non-adoption](dynamic-workflows-non-adoption)
 - [ACE context-engineering non-adoption](ace-context-engineering-non-adoption)
 - [memory GraphRAG SQLite exploration](memory-graphrag-sqlite-exploration)
