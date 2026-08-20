@@ -67,7 +67,7 @@ PR URL 経路はリポジトリ外のディレクトリから実測済み。`gh 
 
 具体的な再評価トリガー:
 
-- Discussions 経由の外部起票（`skills/operations-discussions/SKILL.md` が定める外部エントリポイント）が、issue 本文や PR 本文として brake 評価者の読む材料に入る運用になったとき
+- Discussions 経由の外部起票（`rules/operations/main-agent-procedures.md` Discussions intake が定める外部エントリポイント）が、issue 本文や PR 本文として brake 評価者の読む材料に入る運用になったとき
 - 外部コントリビュータが PR を開けるようになったとき
 - 評価者へ渡す材料に、Li+ 外で書かれたテキスト（外部記事、サードパーティのツール出力）を含める軸が立ったとき
 
