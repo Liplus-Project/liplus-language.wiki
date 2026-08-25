@@ -1,5 +1,7 @@
 # L1 brake 2 — 根本基準評価者（専用プロンプト subagent）への移行
 
+> **superseded by** [`brake2-removal-l1-gate-unified-on-brake1`](https://github.com/Liplus-Project/liplus-language/wiki/brake2-removal-l1-gate-unified-on-brake1) — brake 2 は #1808 で廃止された。以下は廃止前の判断記録であり、現在の state ではない。
+
 ## Question
 
 L1 Model Layer 変更の brake 2（最後の判断軸 human gate）は誰が、何を基準に判定するか。
@@ -22,6 +24,7 @@ brake 2 の座は Master の人間レビューから、**Li+ 根本評価基準�
 
 ## Edges
 
+- **superseded by** [`brake2-removal-l1-gate-unified-on-brake1`](https://github.com/Liplus-Project/liplus-language/wiki/brake2-removal-l1-gate-unified-on-brake1) — brake 2 の廃止（#1808）。本 entry の判断が前提にしていた brake 2 という座そのものが無くなった
 - **depends on**: [[liplus-history-is-empirical]] — 評価基準の中身は axiom（現実の挙動が正義、運用保守を含む correctness ranking）そのもの
 - **depends on**: [[master-verification-at-runtime-not-spec]] — Master の verification は元々 runtime のみで、brake 2 でも spec literal の内容監査は行われていなかった。座を装置に渡しても失われる内容監査は存在しない
 - **relates to**: [[sheepdog-engineering-concept]] — 判断軸 handover の到達点（最後の判断軸 human gate の移譲）
