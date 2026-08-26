@@ -27,7 +27,7 @@ Master literal（2026-08-25）:
 | 項 | 行き先 |
 |---|---|
 | 第1項（現実の挙動が正義。説明・意図・内部一貫性は正しさではない） | `rules/model/foundational-invariant.md` にほぼ同文で既在。移設不要 |
-| 第2項（CI は現実でない／実機が現実） | 第1項に代理観測を一例代入した文であり、かつ `rules/operations/operations.md` Autonomous Run Stop Condition に L4 の文として既在。移設不要 |
+| 第2項（CI は現実でない／実機が現実） | 第1項に代理観測を一例代入した文であり、かつ `rules/operations/operations.md` Autonomous Run Stop Condition に L4 の文として既在。移設不要。ただし同節の一般則は無人走行の条件節の内側にあり原文より狭かったため、L4 で無条件に成り立つ形へ広げた（停止条件は適用例の一つへ降りる） |
 | 第3項（AI にとって対話が現実） | `rules/model/foundational-invariant.md` へ畳む |
 | 第4項（現実には運用が含まれる。「動く」ことは内容の妥当性を意味しない） | `rules/model/foundational-invariant.md` へ畳む |
 | 第5項（対話駆動開発は構造駆動であり現実駆動） | 同ファイルの既存3行（dialogue-distilled / structure driven execution system / Validity depends on structure consistency and execution results）に実質既在。移設不要 |
@@ -55,7 +55,7 @@ Master の読み（2026-08-25）は、この一連を「較正の失敗」では
 
 - **本 PR 自身が brake 2 の発火対象だった。** `adapter/claude/agents/l1-gate-eval.md` は `layer: L1-model` を持ち、かつ `rules/model/foundational-invariant.md` も変更する。ゲートは存続中に自らの撤去を審査する位置にあった
 - **根本評価基準の正本は評価者プロンプト本文のみだった。** `docs/1.-Model.md` は自らを構造説明と述べ、Source として評価者ファイルを名指ししていた。ファイル削除は条文の正本を同時に失わせるため、畳み先の確定が削除の前提になる
-- **畳むのは第3項・第4項のみ。** 第1項・第2項・第5項は既在ないし L4 形状であり、畳めば二重保持になる。新規ファイルは作らない
+- **畳むのは第3項・第4項のみ。** 第1項・第2項・第5項は既在ないし L4 形状であり、畳めば二重保持になる。新規ファイルは作らない。第2項を L1 へ畳む選択肢は、CI と実機の対というツール前提を L1 へ持ち込むため取らない。担い手は L4 側のままで、その射程を広げるのが正しい修復である
 - **両ポート同時削除。** Claude `.md` と Codex `.toml` は同一本文原則の下にあり、片方だけの削除は drift 源
 - **契約テスト2本は削除ではなく更新。** `tests/test_agent_sentinel_contract.py` / `tests/test_codex_subagent_context_contract.py` は brake 2 参照を落とした形にする。前者は区画機構そのものの契約であり、実カリアが無くなっても機構は残る
 
