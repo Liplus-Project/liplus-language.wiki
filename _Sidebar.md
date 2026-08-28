@@ -102,3 +102,4 @@
 - [brake 2 の判定対象は変更の内容](brake2-scoped-to-content-not-evidence)
 - [エージェント定義の判定基準を sentinel 区画で所有](agent-file-criteria-owned-by-sentinel-region)
 - [brake 2 を廃し L1 のゲートを brake 1 へ一本化](brake2-removal-l1-gate-unified-on-brake1)
+- [多セッションが効くのは入力が変わるとき](multi-session-review-pays-on-input-difference)
