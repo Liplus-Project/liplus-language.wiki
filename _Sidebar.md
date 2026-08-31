@@ -84,6 +84,7 @@
 - [subagent parallel-width cap](subagent-parallel-width-cap)
 - [brake1 operational-copy target-conditional](brake1-operational-copy-target-conditional)
 - [brake1 findings は親を経由する](brake1-findings-routed-through-parent)
+- [brake1 の per-draft 軸を 2 本に固定する](brake1-per-draft-axes-held-at-two)
 - [brake 2 の DEVIATION を人間が上書きする](brake2-deviation-overridden-by-human)
 - [wiki sync code-notation strip](wiki-sync-code-notation-strip)
 - [wiki sync drift-targeted mirror](wiki-sync-drift-targeted-mirror)
