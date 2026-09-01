@@ -1,0 +1,80 @@
+# parallel-agent-eval の skill 本文は振る舞いのみを載せ、剥いだ理由はここが保持する
+
+## Question
+
+`rules/model/liplus-coding-rule.md` の `Body States Behavior`（#1838 で新設、PR #1842 で着地）は道具として立っただけで、既存の Li+ source 本文へは一度も適用されていなかった。最初の適用対象 `skills/evolution-parallel-agent-eval/SKILL.md`（49,217 B）から理由を剥ぐとき、剥いだ理由の行き先はどこか。そして判別線は、評価者が差分全体を見渡す位置ではなく**著者が一文ずつ読む位置**で実際に働くか。
+
+## Current resolution
+
+**判別線は一文ずつの位置でも働いた。57 箇所を剥ぎ、49,217 → 39,796 B（−9,421、−19.1%）。**剥いだ理由の総量は 9,418 B、加えたポインタ文言との差引きが上の値である。
+
+剥いだ理由のうち、既存 entry が既に保持しているものはそちらへ合流させ、本文にはその slug へのポインタだけを残した（下の「合流先」）。既存 entry が持たないものを本 entry が保持する（下の「本 entry が保持する理由」）。
+
+**行き先の割り振りは節単位ではなく句単位である。**同じ節から剥いだ 2 句が別々の entry へ行くことがあり、逆に離れた 3 節から剥いだ句が 1 つの entry へ合流することもある。
+
+### 合流先（既存 entry へ寄せた分。本文のポインタはそちらを指す）
+
+| 剥いだ位置 | 合流先 |
+|---|---|
+| Trigger 軸選定の導出（A/B は同じ集合を形で読んだもの／固定が brake 1 経路で止まる根拠＝保持 2 本の `Basis` が PR と issue に対して解決すること／測定が届いたのが brake 1 経路だけであること） | `brake1-per-draft-axes-held-at-two` |
+| Held per-draft axes の「なぜ 2 本か、なぜ保持か」 | 同上 |
+| Procedure step 4「投稿前に落とした指摘は権限を持つ主体へ届かない」／step 8「往復は evaluator を再 spawn しないため cap に触れない」「毎回異なる欠陥は Loop Safety の射程外」／Constraint「親が findings を運ぶことが検分を買う」 | `brake1-findings-routed-through-parent` |
+| Procedure step 5 の復元を怠った場合の帰結／step 2 の対象条件つき適用の導出 | `brake1-operational-copy-target-conditional` |
+| Procedure step 7 の単巡打ち切りと再走査判定の導出 | `brake1-single-round-cap` / `brake1-rerun-gated-on-what-the-round-audited` |
+| Axis statement form の artifact visibility と実行保証の差／Question パートの操作命名が届く範囲と残余 | `presence-defect-cannot-reach-blank-label-visibility` |
+| Constraint モデル床の judge-type / probe-type 併存と agent file body = identity | `parallel-subagent-eval-model-floor` |
+| Constraint 評価者ツール権限と `tools:` 経路却下 | `brake-evaluator-baseline-integrity` |
+| Default pattern の N=3 が盲点被覆と分散頑健性を同時に取る旨 | `parallel-subagent-eval-three-axis-decomposition` |
+
+### 本 entry が保持する理由
+
+**Divergence handling（割れの扱い）。**割れの多くは不一致ではない——2 体が軸の一つの読みを、3 体目が別の読みを検査しており、誰も誰にも反論していない。だから same-question check の No は判定基準ではなく軸の書き方へ着地する。同 check は `rules/model/trigger-check-gate.md` と同じ形（一つでも No なら止まって取得・検証し、そして**進む**）であり、何も間違っていないと確認することは正常な帰結である。答えの置き場を固定軸の 1/3 フラグと同じ面にしたのは、記録面を新設しないため。分岐の片方だけに「merge を止めない」と書けば、書かれなかった側へ圧力が戻る——だから両分岐に等しく書くか、どちらにも書かないかである（採ったのは後者：どちらの帰結も単独では merge を止めないと 1 文で述べ、分岐ごとの但し書きを持たない）。
+
+**Ratio（比率）。**比率を捨てずに残すのは、全ての所見を等コストで検証することが実際的でなく、親自身のリテラル照合も無謬ではないため。閾値を持つ唯一の面である固定軸の数値は、判断の非対称性（load-bearing な仕様文言を削り過ぎる側が高コスト）から来ており、票を数えたものではない。per-judgment の aggregation rule も同じく非対称性から選ぶ——多数決はその選択肢に無い。
+
+**Procedure step 3（プロンプト payload）。**Report shape の節そのものをプロンプトへ貼れば、この契約が削っている嵩をプロンプトへ戻すことになる。だから親が 1 文へ composes し、節の側は親の参照に留まる。報告形式を評価者の裁量に委ねると全軸が所見の長さで書かれる——これが形を契約として固定している理由である。掃引のクローン許可に理由が付いていたのは、GitHub コード検索が本リポジトリで当てにならないため（総ヒット 0）であり、掃引に他の行き場が無い。材料の規則が縛るのはプロンプトが**名指す**ものであるため、step 2 の operational copy は影響を受けない——それは名指されたパスではなく自動注入される文脈として届く。取得コマンドを載せるのは、評価者がクローンを要ると仮定しないため。
+
+**Axis statement form（軸の書式）。**この form が塞ぐ隙間は、親が評価器具を、その器具の対象をリテラルに読んでいるのと同じ瞬間に書いていること——リテラル検証は対象には届くが器具には届かない。2 本を保持形にしたことで `Question` はその瞬間から出ており、残るのは `Unit` と `Scope` の記入である。操作を書くことが多義な述語を解凍する——読みは軸を書いているその場で別々の疑問文へ分かれ、既存の節の禁止がそこへ発火する。操作を名乗らない疑問文が「未記入」なのは、評価者が自前の読みを補わなければ着手できず、独立に補われた読みこそが不一致の顔をして現れる割れだからである。`Unit` を書かない場合も同じ形で割れる。`Scope` の第二次元（言語）が要るのは、本リポジトリが正規テキストを二重に持ち（`rules/` `skills/` が英語、`docs/` が日本語。多くはミラーだが `docs/5.-Notifications.md` は自らを正本と宣言し、ミラー元の `rules/notifications/` を持たない）、英語パターンだけの掃引は日本語側へ一度も届かないため——その不在の主張は見落としではなく構造的に掃き残している。正本側の事例のほうが鋭く、掃引が代わりに当たれる英語の対応物がそもそも無い。`Verdict terms` が要るのは、Design Dimensions の集約語彙が draft への判定を語っているため、極性を名乗らない軸が誤った極性を継ぐこと。`Basis` の解決可能性は復路（Report shape）が既に依拠している性質と同一であり、除いているのは親が自分で書いた本文についての記憶からの断定＝この form が断とうとしている gist 読みである。事後の same-question check とこの事前の form は代替関係になく、事後側は「部分は埋まっていたが緩く埋まっていた」軸を捕まえ、この form 以前に書かれた軸にも効き続ける。No の着地先が「次回の申し送り」（どこにも残らない）から form の部分（残る面）へ移ったことがこの form の効果である。
+
+**Report shape（成果物の形）。**形を固定しなければ各主体が毎回作文し、全軸が所見の長さで書かれる。full が削減対象でないのは、次の主体が引用に当てて裁定するため、削るとソースの取り直しが争点ごとに発生し、リテラルに当てずに断定する形（`rules/model/trigger-check-gate.md` Literal check）へ戻るからである。1 行の側で「見て clean と言った」と「見ずに clean と言った」の差を支えているのはポインタの解決可能性——名指した SHA で開けること、開いて判定と合わなければ 1 回の参照で露見すること。引用の利点は同じ検査が無コストになることであり、その嵩に見合うのは同じ行が繰り返し裁かれる側、すなわち所見の側だけである。不在の主張が再実行で検査されるため、再現しないヒット数は解決しないポインタと同じ形で落ちる。基準の復唱を両側で禁じるのは、親が書き著者が写し元を読む以上、復唱は二つ目の写しであり、ずれるのは二つ目だからである。統合コメント冒頭の 3 節がすべて payload なのは、前 2 節だけでは固定軸の位置で偽になり（その軸は計数の triage 読みも、リテラル照合による判定経路も取らない）、第 3 節だけでは per-draft 軸の計数が票に読めるため。親が自分の言葉で言い直すことがまさに carve-out を跨いだ一般化を生む。clean な軸を載せるのは、著者が step 6 で軸横断に集約するため、所見だけのコメントでは分母が見えないこと。統合コメントで受入・却下・順位づけ・推奨を禁じるのは、それが重みづけの権限を持つ主体より先に着いてしまうため。言語の継ぎ目を明示しなければ、引用まで訳されるか地の文まで引用の言語へ倒れるかのどちらかに崩れる——著者は引用に当てて裁定するため、訳された literal は literal ではない。裁定の 1 件も受け入れなかった枝が「著者以外が書いた durable な artifact へ理由が着地する唯一の枝」であり、step 9 が唯一保証された外部化先と呼ばれる理由がそこにある（他の面はすべて書く対象がある場合にのみ存在する）。
+
+**Constraint / Boundary。**N=1 が過信の源であるのは、N=1 で positive だった結論が独立サンプリングで反転するため。床の根拠はサンプル数であって軸の配置ではなく、M の構成が変わっても不変である。モデル床を暗黙継承させない理由は、床未満の親が評価の床を静かに下げること。no-write の literal と step 3 の材料規則が対であるのは、前者が書き込みの意図を断ち、後者が共有ベースラインという的そのものを外すこと。literal が carve-out を持たないのは、`Do not post to the PR` が報告先を否定形で述べることで「コメントは書き換えに当たるか」という問い自体を開かないため。並列幅 cap の免除を Boundary にも書いていたのは、cap の数値が skill の description 経由で全文脈へ届くのに対し、免除は同 skill の遅延ロード本文に在るため。
+
+## 判別線を一文ずつの位置で使った所見
+
+**働いた。**判別テスト（読んだ者の行いが変わるか）は、著者が一文ずつ読む位置でもほぼ迷わず切れた。迷いが出たのは 2 形だけである。
+
+1. **帰結記述（「怠れば X になる」）。**行いは前段の指示で既に決まっており、変わるのは納得だけ——判定は理由。だが同じ形が**検出サイン**（その状態に陥ったことを読み手が気付ける記述）でもあり得る。採った線は、直前に禁止／指示が在れば理由、無ければ振る舞い。この線で `Character_Instance non-inheritance` の hollow prefix sleeping bug の記述だけは本文に残した（直前が「注入せよ」で完結しておらず、症状名が検出の唯一の手掛かりであるため）。
+2. **句の内側で振る舞いと理由が混ざる形。**「A である。なぜなら B だから」ではなく「B であるがゆえに A せよ」の語順で書かれた文が多く、剥ぐには**書き直し**が要った。単純な削除（一箇所を切るだけ）で済んだのは 57 箇所中 26 箇所で、残る 31 箇所は文の書き直しを伴った。判別線そのものの欠陥ではないが、適用コストは削除より高い。
+
+## 読み味の変化（本 issue の成果はバイト数ではなくこの問いへの答え）
+
+**読めるものになった。ポインタの嵩は懸念ほどではなかった。**
+
+- `judgment record: <slug>` 形の出現は 13 → 20（+7）。内訳は新設 slug が 5、既存 slug への追加が 3（`source-body-behavior-only-reasoning-relocates` / `brake1-per-draft-axes-held-at-two` / `brake1-operational-copy-target-conditional`）、`presence-defect-cannot-reach-blank-label-visibility` が 2 → 1 への統合で −1。issue が懸念した「10 本に 15 本足す」形にはならなかった——剥いだ理由の大半が既存 entry へ合流したためである。
+- 最も読み味が改善したのは `Procedure` step 5・step 8 と `Report shape` The asymmetry。手順が手順として読めるようになった——剥ぐ前は 1 手順あたり 3〜5 文のうち指示が 1 文で、残りが「なぜそうなっているか」だった。
+- 逆に読みにくくなった箇所が 1 つある。`Axis statement form` の `Scope` パートで、日本語側の掃き残しという**具体例**が消え、要求（二次元で述べよ）だけが残った。要求としては完結しているが、なぜ言語が次元なのかがその場では分からない。判定は理由で正しく、本 entry が保持しているが、**この形が積み上がると本文は「正しいが動機の見えない要求の列」になる**。これは判別線の欠陥ではなく、適用範囲を広げる際に測るべき残余である。
+
+## 制約
+
+- 適用対象は `skills/evolution-parallel-agent-eval/SKILL.md` 一ファイル（issue #1845 constraints）。他ファイルへの展開は観測を経てから
+- `docs/` は本規則の scope 外（記録面）。ミラーは理由を持ち続けてよく、写るのはポインタだけ
+- ポインタ無しの抜き取りは禁止。57 箇所すべてが既存 slug か本 entry のいずれかを指す
+
+## Edges
+
+- **depends on** [`source-body-behavior-only-reasoning-relocates`](https://github.com/Liplus-Project/liplus-language/wiki/source-body-behavior-only-reasoning-relocates) — 判別線と移設ポインタの規則そのもの。本 entry はその**最初の適用実例**であり、規則側は不変
+- **relates to** [`brake1-per-draft-axes-held-at-two`](https://github.com/Liplus-Project/liplus-language/wiki/brake1-per-draft-axes-held-at-two) — 剥いだ理由の主要な合流先の一つ
+- **relates to** [`brake1-findings-routed-through-parent`](https://github.com/Liplus-Project/liplus-language/wiki/brake1-findings-routed-through-parent) — 同上
+- **relates to** [`presence-defect-cannot-reach-blank-label-visibility`](https://github.com/Liplus-Project/liplus-language/wiki/presence-defect-cannot-reach-blank-label-visibility) — 同上。Axis statement form の残余の受け皿も同 entry
+- **conflicts with** （現時点で対立 entry なし）
+
+## 検出サイン（この判断が後で疑問視される場合）
+
+- 同 skill 本文へ「なぜそうなっているか」を書き足そうとしている → 本 entry か合流先のいずれかへ書き、本文にはポインタを残す
+- ポインタが指す先を読まずに本文だけで判断しようとして詰まった → その句は理由であり、判断には要らない。詰まったなら slug を引く
+- `Scope` パートに日本語側の掃き残しの例を書き戻そうとしている → 判定は理由で正しい。動機が要るなら本 entry を引く。ただし同じ形が積み上がっていないかは観測対象
+
+## 関連
+
+- issue [#1845](https://github.com/Liplus-Project/liplus-language/issues/1845)（適用側） / [#1838](https://github.com/Liplus-Project/liplus-language/issues/1838)（規則新設側） / PR [#1842](https://github.com/Liplus-Project/liplus-language/pull/1842)
