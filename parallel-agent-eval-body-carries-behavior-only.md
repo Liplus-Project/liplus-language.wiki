@@ -6,7 +6,7 @@
 
 ## Current resolution
 
-**判別線は一文ずつの位置でも働いた。57 箇所を剥ぎ、49,217 → 39,796 B（−9,421、−19.1%）。**剥いだ理由の総量は 9,418 B、加えたポインタ文言との差引きが上の値である。
+**判別線は一文ずつの位置でも働いた。57 箇所を剥ぎ、49,217 → 42,089 B（−7,128、−14.5%）。**剥いだ理由の総量は 9,418 B、brake 1 の裁定で補ったポインタ 33 本が +2,293 B である。
 
 剥いだ理由のうち、既存 entry が既に保持しているものはそちらへ合流させ、本文にはその slug へのポインタだけを残した（下の「合流先」）。既存 entry が持たないものを本 entry が保持する（下の「本 entry が保持する理由」）。
 
@@ -51,9 +51,32 @@
 
 **読めるものになった。ポインタの嵩は懸念ほどではなかった。**
 
-- `judgment record: <slug>` 形の出現は 13 → 20（+7）。内訳は新設 slug が 5、既存 slug への追加が 3（`source-body-behavior-only-reasoning-relocates` / `brake1-per-draft-axes-held-at-two` / `brake1-operational-copy-target-conditional`）、`presence-defect-cannot-reach-blank-label-visibility` が 2 → 1 への統合で −1。issue が懸念した「10 本に 15 本足す」形にはならなかった——剥いだ理由の大半が既存 entry へ合流したためである。
+- `judgment record:` の出現は 13 → **54**。初回パスでは 20 に留めていたが、brake 1 が置き場所を指摘し、裁定で理由を抜いた**全 33 単位**へ補った（下の「ポインタの粒度」）。**issue が懸念した「本文が振る舞い一文＋ポインタ一行の連続になる」形は、粒度を厳密に取ると実際に起きる。**剥ぎ取り 9,418 B に対しポインタが 2,293 B——**削減の 24% を食い戻している。**
 - 最も読み味が改善したのは `Procedure` step 5・step 8 と `Report shape` The asymmetry。手順が手順として読めるようになった——剥ぐ前は 1 手順あたり 3〜5 文のうち指示が 1 文で、残りが「なぜそうなっているか」だった。
 - 逆に読みにくくなった箇所が 1 つある。`Axis statement form` の `Scope` パートで、日本語側の掃き残しという**具体例**が消え、要求（二次元で述べよ）だけが残った。要求としては完結しているが、なぜ言語が次元なのかがその場では分からない。判定は理由で正しく、本 entry が保持しているが、**この形が積み上がると本文は「正しいが動機の見えない要求の列」になる**。これは判別線の欠陥ではなく、適用範囲を広げる際に測るべき残余である。
+
+## ポインタの粒度（brake 1 の裁定で確定）
+
+**`at the place reasoning is taken out of` の粒度 = 段落。リストでは項。**
+
+規則（`rules/model/liplus-coding-rule.md` Body States Behavior）はこの粒度を literal に持たない。brake 1（PR #1846）で評価者の判定が 1/3 対 1/3 に割れ、Divergence handling を実行した結果:
+
+1. **同じ問いに答えたか** — 答えた。両者とも「理由が抜かれた単位の外に在るポインタは `at the place` を満たすか」に答えており、一方は No、他方は「ブロック末尾の slug がブロック全体を覆う慣行」として Yes。軸の文言側の欠陥ではない
+2. **なぜ割れたか** — **判定基準の曖昧さ**に遡る。規則が粒度を固定していない
+
+粒度を決めたのは**規則自身の初適用**である。`Body States Behavior` は理由を抜いた段落を 2 つ持ち、**同一 slug のポインタを段落ごとに 1 本ずつ**置いている（PR #1842）。加えて本 skill の `Constraint` は変更前から**項ごと**にポインタを持つ形だった（`N=1` だけが理由をインラインで抱えていたため持っていない）。この 2 つが粒度を決めており、緩い読み（ブロック末尾 1 本）は採らない。
+
+**規則側に粒度の literal が無いこと自体は spec gap** であり、`rules/evolution/promotion-judgment.md` の経路へ回す（merge を単独では止めない）。
+
+## brake 1 が拾った振る舞いの脱落（1 件）
+
+Procedure 手順8 から剥いだ次の句は**理由ではなく振る舞いだった**——裁定で条件の側を本文へ戻した。
+
+> Accepted with it: a round trip that names a different real defect each time is a switched axis, which Loop Safety's own scope clause places outside the safeguard; what the safeguard reaches is the same correction pressed again
+
+`skills/model-loop-safety` 自身は `Persistence with axis switch is outside this safeguard` を持つが、**「毎回別の実在欠陥を挙げる往復＝軸の切り替え」という当てはめは持たない。**親が収束判断を保持する以上、この当てはめが無いと閾値に何を数えるかが決まらない。判別線の `under which conditions` 側である。
+
+**剥ぎ取りの失敗形はこれ 1 件のみ**（57 箇所中）。受容の言い回し（`Accepted with it:`）は理由として移設したままにした。
 
 ## 制約
 
