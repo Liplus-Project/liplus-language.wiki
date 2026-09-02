@@ -89,13 +89,23 @@ probe は 5 問である。削除要素のうち **`Three roles of the judging A
 
 対象は `layer: L1-model`。`skills/evolution-l1-update-gating/SKILL.md` の long-horizon observation threshold は **AI 単独起案に対する安全装置**であり、human が起案した L1 変更では initiation 軸で discharge される。本件は Master の直接指示による起案のため、観測閾値は独立の前提条件とならない。merge gate 側の brake 1（`skills/evolution-parallel-agent-eval`）は通常どおり適用する。
 
-## ポインタについての申告
+## ポインタ要件の扱い（brake 1 裁定後に更新）
 
-本文には `Judgment record:` ポインタが 1 本も立っていない。`rules/model/liplus-coding-rule.md` Body States Behavior の `Taking reasoning out with no pointer left behind is prohibited` に対して、本 PR の本文はこれを満たしていない。
+本文には `Judgment record:` ポインタが 1 本も立っていない。brake 1 の評価者 3 体が全員、`rules/model/liplus-coding-rule.md:39` の
 
-**満たさない形を選んだのは、本文が実測に使われた B 腕そのものだからである。** ポインタを足せば、merge される本文は測定された本文ではなくなる。ポインタの追加は独立の作業単位として扱い、追加後の本文で再測するか、追加が振る舞いに触れないことを別途確定させる必要がある。`parallel-agent-eval-body-carries-behavior-only` の実測では、ポインタ 33 本の追加が剥ぎ取り分の 24% を食い戻している。本件でも同じ嵩が乗るため、53% という数値はポインタ追加後には後退する。
+> Taking reasoning out with no pointer left behind is prohibited.
 
-この申告そのものが判断であり、記録面はここである。
+に対する違反として独立に検出した。**彼らの読みは literal どおりで正しい。**
+
+疑われたのは literal のほうである。Master の判断（2026-09-02、dialogue）:
+
+> 「`Judgment record:` ポインタはいらない機能だね。」
+
+これを受けて要件撤廃の issue #1852 が起票された。ポインタを足さなかったのはこの判断による。
+
+**当初この節に書いていた理由づけ（「足せばこの本文は測定された本文でなくなるため、ポインタ追加は独立の作業単位である」）は撤回する。** 規則側に対応する carve-out が無く、規則の literal に対して立たない構成だった。ポインタを足さない結論自体は残ったが、それを支えているのは測定の保全ではなく human の判断である。結論が同じでも、根拠が構成であったことは記録に残す価値がある——同じ形（規則に無い carve-out を自分で組んで、それで literal を跨ぐ）は再発しうる。
+
+要件が疑われた側の観測（#1852 本文より）: 理由づけ一件を本文から抜くごとに本文へポインタ一行と wiki へ項目一つが増えるため、本文は痩せるが統治の総量は減らない。`rules/model/subtractive-structural-beauty.md` が既定を subtraction に寄せろと言っている、その当の既定に対して逆向きの摩擦になっている。
 
 ## Edges
 
