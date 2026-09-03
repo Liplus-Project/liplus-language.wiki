@@ -105,3 +105,4 @@
 - [brake 2 を廃し L1 のゲートを brake 1 へ一本化](brake2-removal-l1-gate-unified-on-brake1)
 - [多セッションが効くのは入力が変わるとき](multi-session-review-pays-on-input-difference)
 - [brake1 の評価者数の床を N=1 へ](brake1-evaluator-floor-lowered-to-one)
+- [Judgment record ポインタ要件を撤廃](judgment-record-pointer-requirement-dropped)
