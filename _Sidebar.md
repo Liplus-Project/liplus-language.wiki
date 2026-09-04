@@ -106,3 +106,4 @@
 - [多セッションが効くのは入力が変わるとき](multi-session-review-pays-on-input-difference)
 - [brake1 の評価者数の床を N=1 へ](brake1-evaluator-floor-lowered-to-one)
 - [Judgment record ポインタ要件を撤廃](judgment-record-pointer-requirement-dropped)
+- [brake1 を上限 3 往復の収束ループへ](brake1-bounded-convergence-loop-on-pr-comments)
