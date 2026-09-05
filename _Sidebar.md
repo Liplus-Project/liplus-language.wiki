@@ -113,3 +113,4 @@
 - [受け皿より先に縮んだ検出幅の窓を閉じる](brake1-detection-width-window-closed)
 - [issue constraints の「対象ではない」は宣言](issue-constraint-declarative-vs-prohibitive)
 - [クローン同一性は remote で解決](workspace-clone-identity-resolved-by-remote)
+- [config 値比較は厳格に、外れた値は名指し](config-value-comparison-strict-and-surfaced)
