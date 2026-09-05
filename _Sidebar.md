@@ -110,3 +110,4 @@
 - [brake1 の評価者数の床を N=1 へ](brake1-evaluator-floor-lowered-to-one)
 - [Judgment record ポインタ要件を撤廃](judgment-record-pointer-requirement-dropped)
 - [brake1 を上限 3 往復の収束ループへ](brake1-bounded-convergence-loop-on-pr-comments)
+- [受け皿より先に縮んだ検出幅の窓を閉じる](brake1-detection-width-window-closed)
