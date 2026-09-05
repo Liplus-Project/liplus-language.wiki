@@ -112,3 +112,4 @@
 - [brake1 を上限 3 往復の収束ループへ](brake1-bounded-convergence-loop-on-pr-comments)
 - [受け皿より先に縮んだ検出幅の窓を閉じる](brake1-detection-width-window-closed)
 - [issue constraints の「対象ではない」は宣言](issue-constraint-declarative-vs-prohibitive)
+- [クローン同一性は remote で解決](workspace-clone-identity-resolved-by-remote)
