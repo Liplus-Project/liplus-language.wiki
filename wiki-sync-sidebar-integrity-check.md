@@ -19,13 +19,13 @@ wiki commit `5e47a90` で手動回収済。Master の観察 (「参考文書カ�
 
 - AI 内部 release flow への追加のみ。user / system observable behavior は不変 → patch 相当 (governance structure change with no user/system observable impact)。
 - release sync を blocking しない。整合性違反検出時は **STOP & escalate** であって sync 全体の block ではない (人間判断に渡す)。
-- 検証対象集合は `{tmpdir}` ファイルシステム実体から構築する。`docs/` ローカルや index 文書ではなく sync 直前の wiki 実体を真とする (`cp docs/*.md {tmpdir}/` 後の状態で docs/-owned と wiki-only の両系統が `{tmpdir}` に揃うため)。
+- 検証対象集合は `{tmpdir}` ファイルシステム実体から構築する。`docs/` ローカルや index 文書ではなく sync 直前の wiki 実体を真とする (drift set の適用後の状態で docs/-owned と wiki-only の両系統が `{tmpdir}` に揃うため)。
 
 ## 結論
 
 ### 採用案
 
-- Sidebar integrity assertion を Pre-sync verification の追加 bullet として埋め込む (手順 4 後・手順 5 前のタイミング)
+- Sidebar integrity assertion を Pre-sync verification の追加 bullet として埋め込む (手順 5 後・手順 6 前のタイミング)
 - 期待 slug 集合 = `Home` + `{tmpdir}/[A-Z]*.md` + `{tmpdir}/[0-9]*.md` + `{tmpdir}/[a-z].-*.md`
 - 期待集合から除外 = `_Sidebar.md`, `_Footer.md` (ナビ基盤であって被参照エントリではない)
 - `](<slug>)` リンク抽出による参照集合との差分検出
