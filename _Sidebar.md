@@ -114,3 +114,4 @@
 - [issue constraints の「対象ではない」は宣言](issue-constraint-declarative-vs-prohibitive)
 - [クローン同一性は remote で解決](workspace-clone-identity-resolved-by-remote)
 - [config 値比較は厳格に、外れた値は名指し](config-value-comparison-strict-and-surfaced)
+- [webhook 到着通知の消去は確認を伴う](webhook-arrival-clearing-requires-confirmation)
