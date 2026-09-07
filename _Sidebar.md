@@ -116,3 +116,4 @@
 - [config 値比較は厳格に、外れた値は名指し](config-value-comparison-strict-and-surfaced)
 - [webhook 到着通知の消去は確認を伴う](webhook-arrival-clearing-requires-confirmation)
 - [検索性能比較コーパスは既存リポジトリ内の path で隔離する](retrieval-parity-corpus-isolated-by-existing-repository-path)
+- [MSYS のパス変換は argv だけに効く](msys-path-conversion-argv-vs-script-literal)
