@@ -117,3 +117,4 @@
 - [webhook 到着通知の消去は確認を伴う](webhook-arrival-clearing-requires-confirmation)
 - [検索性能比較コーパスは既存リポジトリ内の path で隔離する](retrieval-parity-corpus-isolated-by-existing-repository-path)
 - [MSYS のパス変換は argv だけに効く](msys-path-conversion-argv-vs-script-literal)
+- [観測不能な主張は書き手を替えても記録にならない](unobservable-claim-not-fixed-by-changing-author)
