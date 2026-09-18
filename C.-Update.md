@@ -84,7 +84,7 @@ host OS は adapter 種別（runtime=claude / runtime=codex）から推測しな
 
 - `latest`: Latest release タグ（stable release のみ）
 - `release`: pre-release を含む最新リリースタグ（GitHub Release API）
-- `tag`: 作成日順で最新の git タグ（GitHub Release が未作成のタグも含む）。clone モードでは `git ls-remote --tags --sort=-creatordate {repo_url} | head -1` を使用
+- `tag`: tag 名のバージョン順で最新の git タグ（GitHub Release が未作成のタグも含む）。clone モードでは `git ls-remote --tags --sort=-v:refname {repo_url} | head -1` を使用。`-v:refname` は ref 名だけを読むため、リポジトリ外でも shallow clone 内でも解決できる（object data を要求する `-creatordate` は落ちる）
 - 包含関係は tag ⊇ release ⊇ latest。tag は GitHub Release 作成前の pre-release タグ検証を意図する。api モードの tag 拡張は現時点ではスコープ外
 - バージョン確認は起動のたびに Phase 4 へ進む前に必ず実施する。ローカル clone が古いままでも黙って継続してはいけない
 
@@ -99,17 +99,18 @@ host OS は adapter 種別（runtime=claude / runtime=codex）から推測しな
 
 1. 対象リポジトリは LI_PLUS_REPO の対象バージョン
 2. ワークスペース内に LI_PLUS_REPO 由来のディレクトリが存在するか確認
-   - 存在しない → 次の 2 コマンドをこの順で実行して対象タグをワークスペースに配置し、手順 3 へ
+   - 存在しない → 次のコマンドを実行して clone をワークスペースに配置する
      `git clone {LI_PLUS_REPO} {workspace_root}/{repo_dir}`
-     `git -C {workspace_root}/{repo_dir} checkout {target_tag}`
-     どちらも実行する literal そのものであり、フラグを追加しない
+     実行する literal はこれのみで、フラグを追加しない。この後に対象タグへの checkout を続けない：下の手順 3 は clone の object database からタグを直接読むため、`git clone` が残す checked-out branch が何であってもソース解決には無関係であり、そのまま触れない。手順 3 へ進む
    - 存在する → `fetch --tags` を実行し:
-     a. 現在 checkout 中のタグと、`LI_PLUS_CHANNEL` から解決した対象タグを両方確認して報告する。その際、どちらが新しいかを名指す。channel によっては対象タグが現在タグより古いことがあり、対象であることから新しさは導けない
-     b. 一致する場合はそのまま続行
-     c. 不一致の場合、Phase 4 へ進む前に人間にどうするか確認する。この選択が解決するまで bootstrap 完了扱いにしない。最小選択肢は「対象タグへ更新してから続行」「今セッションは現在タグのまま続行」
-     d. 人間が更新に同意した場合のみ対象タグへ checkout
-     e. 現在タグのまま続行を選んだ場合は、現在タグと対象タグを明示してから続行
-3. 解決済みタグでソースファイルが参照可能な状態になる。読み込みは Phase 4 が担う
+     a. clone が branch を fetch できるかを確認する。`git -C {workspace_root}/{repo_dir} config --get-all remote.origin.fetch` が、source 側を `refs/heads/` 以下に持つ refspec を最低 1 本保持していること。1 本も無い clone でも tag は解決するため、直前の `fetch --tags` は成功したまま branch はどれも動かず、後続の素の `git fetch origin` もエラーではなく no-op として成功する。無い場合は人間にその事実を名指し、代償も名指す（ローカル branch が永久に進まないため、ローカル branch から生やした worktree やビルドは古い木から取られる）。**検出のみ**であり、refspec の追加も re-clone も行わず、中断もしない（手順 3 へ続行する）。修理は人間の側にある（共有されたローカル git state を書き換えるため、エージェントが独断で踏まない）。同じ条件は on-session-start hook が毎セッション surface しており、その状態に留まる clone はそこで報告され続ける。載せ先と、それが `LI_PLUS_UPDATE_STATUS` でない理由は `rules/evolution/cold-start-synthesis.md` の Clone Branch Fetch Surface 節
+   この手順のあと HEAD が何であるか——branch に attach しているか、別タグで detached か、他セッションの操作の途中か——は、確認も分岐もしない。手順 3 は `{target_tag}` を object database から直接読み、working tree にも HEAD にも依存せず、干渉もしない。旧来の attached-HEAD STOP と、現在タグ／対象タグの比較（`checkout {target_tag}` の実行可否をここで判定していた部分）は、判定すべき HEAD 移動そのものが手順 3 では発生しなくなったため、判定先を失って両方とも削除した。
+3. `{target_tag}` の tree を、clone の HEAD にも working tree にも触れずに読み取り専用で取得する:
+   `git -C {workspace_root}/{repo_dir} archive {target_tag} | tar -x -C {resolved_source_root}`
+   `{resolved_source_root}` = `{workspace_root}/.liplus-extract/{target_tag}/`（無ければ親ディレクトリごと作成する）。この対象タグ用の `{resolved_source_root}` が既に存在する場合は再抽出をスキップする
+   この抽出は、本リポジトリの `.gitattributes`（`.md` / `.sh` の LF 正規化、先頭 BOM を保つ `-text` の `.ps1`）のもとで通常の checkout と byte 一致する。`.gitattributes` がこれと大きく異なるリポジトリでは、利用前に再検証すること
+   任意の後片付け：`.liplus-extract/` 配下の、現在の対象タグ以外のタグの抽出ディレクトリは削除してよい。対象タグが進んだ時点で Phase 4 はそれを読まなくなる
+4. ソースファイルは `{resolved_source_root}` で参照可能な状態になる。Phase 4（clone モード）が LI_PLUS_REPO から読むソースパスはすべて——`LI_PLUS_REPO/` 接頭辞付き（`LI_PLUS_REPO/rules/`）で書かれていても、接頭辞なしのリポジトリ相対パス（`adapter/claude/CLAUDE.md`、`adapter/claude/hooks/*.sh`、`adapter/codex/AGENTS.md`、`adapter/codex/hooks/*`）で書かれていても——`{workspace_root}/{repo_dir}` の working tree ではなく `{resolved_source_root}/<path>` を指す。読み込みは Phase 4 が担う
 
 ---
 
@@ -186,7 +187,7 @@ host OS は adapter 種別（runtime=claude / runtime=codex）から推測しな
   - 既存の `{workspace_root}/.claude/hooks/*.sh` 内のソースタグを確認（例: `# Source: adapter/claude/hooks/on-session-start.sh (build-2026-03-30.14)`）
   - 現在のターゲットタグと一致 → スキップ（最新）
   - 不一致またはタグなし → `adapter/claude/hooks/*.sh` を再コピーし、`{LI_PLUS_TAG}` を現在のターゲットタグへ置換（settings.json は再生成しない）
-- `on-session-start.sh` が Cold-start Synthesis 素材の emitter。stdout はセッション開始コンテキストへ注入される（Claude Code SessionStart 契約）。素材は `rules/evolution/cold-start-synthesis.md` の anchor（H1 preamble のみ）、直近の `docs/Decision-Structure.md` 先頭、`rules/` のパスツリー、最新リリースタグ、open in-progress issue、self-evaluation 先頭、promotion candidates、self-evolution observation surface（due / overdue）。素材の正本一覧と section key は [6. Adapter — on-session-start.sh](6.-Adapter#on-session-startsh) を参照する。synthesis は hook ではなく Character_Instance を介して AI が行う
+- `on-session-start.sh` が Cold-start Synthesis 素材の emitter。stdout はセッション開始コンテキストへ注入される（Claude Code SessionStart 契約）。素材は `rules/evolution/cold-start-synthesis.md` の anchor（H1 preamble のみ）、直近の `docs/Decision-Structure.md` 先頭、`rules/` のパスツリー、最新リリースタグ、open in-progress issue、self-evaluation 先頭、promotion candidates、self-evolution observation surface（due / overdue）。素材の正本一覧と section key は [6. Adapter — on-session-start.sh](6.-Adapter#on-session-startsh) を参照する。rules / skills / docs から読む素材（cold-start anchor、Decision-Structure 先頭、rules ツリー、promotion candidates の rules / skills 本文キーワード走査）は、clone の working tree ではなく、adapter 自身のインストール済み sentinel タグに固定した LI_PLUS_REPO clone の `git archive` 抽出から読む（sentinel タグが解決できない場合や抽出に失敗した場合は working tree にフォールバック）。synthesis は hook ではなく Character_Instance を介して AI が行う
 - `.sh` ファイルには実行権限を付与
 
 **4c.5. cold-start state ディレクトリの準備（diff-only 出力の永続化）**
@@ -215,7 +216,8 @@ host OS は adapter 種別（runtime=claude / runtime=codex）から推測しな
 - **どのソースが区画を持つかは列挙ではなく基準で決める。** 順に 2 つ問う:
   1. **そのファイルは、ユーザーの instance ではなく Li+ の判定基準として所有する本文を運んでいるか。** No → Create-only。基準がこの問いのどちら側にも置けないファイルも Create-only を既定とする
   2. **その本文を、ユーザー所有の内容を巻き込まずに 1 つの連続区画で覆えるか。** Yes → 区画を持つ。No（2 種類が交互に並ぶ）→ Create-only とし、そのファイルの伝播欠落は開いたまま残す。交互配置をまたぐ幅の区画はユーザーの内容を飲み込み、それは区画が防ぐために存在する失敗そのものである。問い 1 だけでは混在ファイルは決まらず、決まると読むと逆の答えが出る
-- `adapter/*/agents/dialogue-evaluator.*` は現時点の問い 2 の事例であり、列挙の 1 項ではなくその分岐の実例として名指ししている。Li+ 所有の判定基準（5 軸、採点思想、middle-read 要求）を確かに運んでおり、かつその途中に Character_Instance literal を持つため、1 つの区画では両者を分離できない。よって Create-only のまま。**解決ではなく明示する帰結:** その軸への改訂は既存ワークスペースへ届かない。これは「伝播すべきものが無いと判定されたファイル」ではなく、「本基準では閉じられないファイルに同じ伝播欠落が残っている」状態である
+- **問い 2 に現時点の事例は無い。** `adapter/*/agents/dialogue-evaluator.*` が唯一の事例だったが、区画を広げるのではなく書き手側で解いた — 判定基準の間に挟まっていた Character_Instance literal は spawn プロンプト経由で届くようになり、本文に残るのは Li+ 所有のみとなって 1 つの区画で覆える。ただし問い 2 自体は生きている。これはファイルを決める問いであって、どのファイルが過去に落ちたかの記録ではない。No は依然として Create-only を意味し、そのファイルの伝播欠落は開いたまま残る
+- No に当たった書き手が取れる手は、区画を広げることではなく、**ユーザー所有の内容を既存の経路で本文の外へ出すこと**である。そうした経路が無ければ No のまま据え置く
 - 1 つのソースが持つ区画は最大 1 つで、sentinel 文字列はそのファイルの他の場所（コメントを含む）に現れてはならない。区画は最初の出現位置で特定するため、2 つ目の言及が境界として読まれる
 - `LI_PLUS_REPO/adapter/claude/agents/` 直下の `*.md` 各ファイルについて（FLAT、サブディレクトリなし）：
   - target = `{workspace_root}/.claude/agents/<filename>.md`
@@ -269,7 +271,7 @@ Codex ホストでは Phase 4 claude branch と同型に adapter / skills / hook
 - `{workspace_root}/.codex/hooks/*.{ps1,sh}` の tag 追跡再生成:
   - 既存ファイルの `# Source: ... (build-...)` 行のタグを確認。一致でスキップ、不一致 / タグなしで再コピー（バイト忠実 .ps1 + `{LI_PLUS_TAG}` 置換）
   - 再生成は hook 内容ハッシュを変えるため Codex の GUI trust を**無効化**する。完了報告で再 trust を案内する
-- `on-session-start` が Codex の rules 注入 + Cold-start Synthesis 素材 emitter。LI_PLUS_REPO clone の `rules/**/*.md` を読み literal を `additionalContext` で注入（Claude の `.claude/rules/` 常時フォルダの Codex 代替）+ update-status marker（LI_PLUS_UPDATE_STATUS、startup matcher 限定）+ language contract marker（LI_PLUS_BASE_LANGUAGE / LI_PLUS_PROJECT_LANGUAGE、全 matcher）+ diff-only cold-start 素材。synthesis は hook ではなく Character_Instance を介して AI が行う
+- `on-session-start` が Codex の rules 注入 + Cold-start Synthesis 素材 emitter。`rules/**/*.md`、および `docs/Decision-Structure.md` と `skills/*/SKILL.md` を、clone の working tree ではなく、adapter 自身のインストール済み sentinel タグに固定した LI_PLUS_REPO clone の `git archive` 抽出から読む（sentinel タグが解決できない場合や抽出に失敗した場合は working tree にフォールバック）。rules の literal を `additionalContext` で注入（Claude の `.claude/rules/` 常時フォルダの Codex 代替）+ update-status marker（LI_PLUS_UPDATE_STATUS、startup matcher 限定）+ language contract marker（LI_PLUS_BASE_LANGUAGE / LI_PLUS_PROJECT_LANGUAGE、全 matcher）+ diff-only cold-start 素材。synthesis は hook ではなく Character_Instance を介して AI が行う
 - `.sh` ファイルに実行権限を付与（`.ps1` は `powershell -File` 経由で呼ばれるため実行ビット不要）
 
 **4x.4. cold-start state ディレクトリの準備（diff-only 出力の永続化）**
@@ -289,16 +291,18 @@ Codex ホストでは Phase 4 claude branch と同型に adapter / skills / hook
 
 **4x.5. `.codex/agents/` ファイル生成（sentinel 区画ミラー）**
 
-- 4c.6 と同型（所有の境界、区画を持つかの基準、3 分岐の区画判定はすべて同じ）だが、Codex agents は `.codex/agents/*.toml`（TOML）であり、sentinel は HTML コメントではなく TOML コメント記法（`# --- Li+ BEGIN (<tag>) ---` / `# --- Li+ END ---`）で書く。本面では区画が覆うのは `developer_instructions` の代入であり、インスタンス側フィールド（`name` / `description` / `model_reasoning_effort` / `sandbox_mode`）は Claude 側の frontmatter と同じく区画外に置く
+- 4c.6 と同型（所有の境界、区画を持つかの基準、3 分岐の区画判定はすべて同じ）だが、Codex agents は `.codex/agents/*.toml`（TOML）であり、sentinel は HTML コメントではなく TOML コメント記法（`# --- Li+ BEGIN (<tag>) ---` / `# --- Li+ END ---`）で書く。本面では区画が覆うのは `developer_instructions` の代入であり、インスタンス側フィールド（`name` / `description` / `sandbox_mode` と、ローカルに保持された場合の `model_reasoning_effort`）は Claude 側の frontmatter と同じく区画外に置く
 - `LI_PLUS_REPO/adapter/codex/agents/` が存在しなければ本サブフェーズ全体をスキップ
 - `{workspace_root}/.codex/agents/` が存在しなければ作成
 - `LI_PLUS_REPO/adapter/codex/agents/` 直下の `*.toml` 各ファイルについて（FLAT）:
   - target = `{workspace_root}/.codex/agents/<filename>.toml`
+  - 下のタグ一致判定より先に、per-launch effort への one-time migration を実行する。対象は既知のファイル名と旧既定値の組だけである：`implementer.toml` の `model_reasoning_effort = "high"`、`dialogue-evaluator.toml` の `model_reasoning_effort = "high"`、`brake-evaluator.toml` の `model_reasoning_effort = "medium"`。render 済み source に top-level `model_reasoning_effort` assignment が無い場合だけ migration を走らせる。target の top-level assignment line を byte で読み、assignment がちょうど1件で、その完全な行が対応する ASCII literal と一致する場合だけ、その行自身の LF または CRLF terminator ごと削除する。owned region のタグが既に一致していても旧 override を残さないため、migration はタグ判定より先に置く。2回目は assignment が無く何も変更しない
+  - ファイル名が対象外、値または spacing が異なる、assignment が複数ある場合は target を byte-for-byte で保存する。これらはユーザーの custom 値である可能性があり、配布済み旧既定値とは帰属できない。他の instance fields は常に保存する。この migration だけが branch b の区画外逐語保存の例外であり、agent file の削除も stale-removal の拡張も行わない
   - 生成内容中の `{LI_PLUS_TAG}` を解決済みターゲットタグへ置換する。区画を持つソースでは sentinel がそのファイル唯一のタグ担持者であり、区画を持たないソースは `# Source: ... ({LI_PLUS_TAG})` 行にタグを持つ。区画を持つファイルが区画外にもう 1 つタグを持ってはならない — タグ更新で書き換わるのは区画だけであり、区画外のタグはインストール時点で凍結して実体と食い違うバージョンを表示する
   - **sentinel を持たないソース（Create-only）:** target が存在しなければ生成内容を書き、存在すればスキップ（ユーザーカスタマイズを保持）
   - **sentinel を持つソース — 区画判定:**
     - a. target が存在しない → 生成内容を書く
-    - b. target が存在し `Li+ BEGIN` を含む → sentinel のタグを抽出。現ターゲットタグと一致すればスキップ、異なる／欠落していれば `Li+ BEGIN`〜`Li+ END`（両端含む）をソース側の区画で置換し、区画外（上のヘッダコメントとインスタンス側フィールド、下にユーザーが足した記述）はそのまま保持する
+    - b. target が存在し `Li+ BEGIN` を含む → sentinel のタグを抽出。現ターゲットタグと一致すればスキップ、異なる／欠落していれば `Li+ BEGIN`〜`Li+ END`（両端含む）をソース側の区画で置換し、上の migration 後に残る区画外（ヘッダコメント、他のインスタンス側フィールド、下にユーザーが足した記述）はそのまま保持する
     - c. target が存在するが `Li+ BEGIN` を含まない → ユーザーへ確認：再生成かスキップか。区画導入以前のインストールはすべてこの状態から入る。確認の内容と帰結は 4c.6 と同じ
 - stale 削除はしない。4c.6 と同じ条件であり、Li+ ソース側が削除された target も含む
 
@@ -316,7 +320,23 @@ Codex ホストでは Phase 4 claude branch と同型に adapter / skills / hook
 
 - 値がデフォルト値（テンプレート初期値の URL プレースホルダ等）の場合はスキップ
 - 値が `LI_PLUS_REPO` と一致する場合: ローカル clone で `git checkout main` を実行
-- それ以外: ワークスペースに対象リポジトリのディレクトリが存在しなければリポジトリ名で clone。既に存在する場合はスキップ（再 clone しない）
+- それ以外: clone 要否は**ディレクトリ名ではなく remote で判定する**（下記）
+
+**clone 要否の判定（remote 照合）**
+
+ワークスペース直下1階層の各ディレクトリ（`.git` を持つもののみ、再帰しない）の `git remote get-url origin` を読み、entry の URL と Phase 2.5 の正規化形で突き合わせる。`.git` を持たない、または `origin` が読めないディレクトリは origin 無しとして扱い、一致しない。Phase 5 は独自の正規化規則を持たない。
+
+| 走査結果 | 導出名のディレクトリ | 動作 |
+|---|---|---|
+| 一致1件 | 無い、または一致したものと同一 | 一致したパスを作業ディレクトリとして採用し clone をスキップ |
+| 一致無し | 無い | `git clone <url>` |
+| 一致1件（導出名と別のディレクトリ） | 在る | **STOP**。両パスと各 origin、entry URL を報告する。どちらを作業ツリーとするかは Li+ が決めてよい判断ではない |
+| 一致無し | 在る（origin が entry URL と不一致、または読めない） | **STOP**。パスと origin、entry URL を報告する |
+| 一致2件以上 | — | **STOP**。一致した全パスと各 origin、entry URL を報告する |
+
+STOP した entry は未準備のまま残し、clone は行わない。残りの `USER_REPO<N>` は続行し、STOP した entry は Phase 6 の完了報告に載せる。
+
+リポジトリ改名（例: `liplus-chat` → `pullcept`）の後、改名前に clone したディレクトリは名前が追従しない。ディレクトリ名だけで判定すると同一リポジトリの2つ目のクローンが生まれるため、判定軸を remote に置いている。
 
 URL から owner / repository name は parse して抽出する（gh CLI integration 用）。HTTPS / git+ssh / local path / `file://` はいずれも受容する（詳細は B. Configuration の `USER_REPOn` 節を参照）。
 

@@ -56,14 +56,16 @@ Li+リポジトリからLi+ファイルを取得する方法を指定します�
 |----|------|
 | `latest` | Latestリリースのタグを使用（安定版のみ） |
 | `release` | Pre-release含む最新リリースのタグを使用 |
-| `tag` | GitHub Release 未作成の tag も含む最新 git tag を使用（`git ls-remote --tags --sort=-creatordate` で解決、clone mode 第一対応） |
+| `tag` | GitHub Release 未作成の tag も含む、tag 名のバージョン順で最新の git tag を使用（`git ls-remote --tags --sort=-v:refname` で解決、clone mode 第一対応） |
 
 包含関係: `tag` ⊇ `release` ⊇ `latest`。
 
+値は**大小文字を区別**します。`Latest` はどの分岐にも一致せず、対象タグが解決されないため `LI_PLUS_UPDATE_STATUS=needed` へ倒れます。既知の 3 値以外が書かれている場合、hook はセッション開始時にキー名と実際の値を含む 1 行を出します（挙動そのものは既定へ倒れたまま変わりません）。
+
 `tag` は CD や手動で tag を切っただけで GitHub Release を未作成の段階の挙動を workspace で検証したい場合に使います。api mode 向け拡張は現時点では対象外です。
 
-`LI_PLUS_MODE=clone` の場合、AI は起動時に現在 checkout 中のタグと、この設定から解決した対象タグを比較します。
-差分があれば、対象タグへ更新するか現行タグのまま続行するかを人間に確認してから進みます。
+`LI_PLUS_MODE=clone` の場合、AI は起動時にこの設定から対象タグを解決し、clone の checkout 位置（HEAD / working tree）には触れずに、そのタグの tree を `git archive` で読み取り専用に取り出してソースとして使います。
+clone の checkout 位置は他セッションと共有されうるため、比較も移動も行いません（詳細は [C. Update](C.-Update) の Phase 3.2）。
 
 ### USER_REPOn_EXE_MODE / LI_PLUS_REPO_EXE_MODE
 
@@ -120,6 +122,7 @@ webhook 通知がセッションへ届く方法を指定します。`mcp__github
 
 注意:
 
+- 値は**大小文字を区別**します。`Mcp_Hook` は `mcp_hook` として扱われず、既定の `poll` へ倒れます。既知の 3 値以外が書かれている場合、hook は毎ターンの先頭でキー名と実際の値を含む 1 行を出します（挙動そのものは既定へ倒れたまま変わりません）
 - 値を切り替えても webhook 通知の前景判定ルールは変わりません。transport（呼び出し主体）が変わるだけです
 - したがってスキップされるのは**呼び出し指示だけ**です。取り扱い指示（前景報告フィルタと `mark_processed` の re-arm）は全モードで毎ターン出力されます。これを代替するものはどのモードにも無く、発火時刻がターン境界である以上、hook 以外に担える面が無いためです（#1798）
 - この設定は on-user-prompt hook が実行時に Li+config.md から読み取ります。bootstrap での追加アクションは不要です
