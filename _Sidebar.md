@@ -122,3 +122,4 @@
 - [実装委譲エージェントに定義ファイルを与え effort を固定](implementer-agent-definition-carries-effort)
 - [cold-start diff-only 状態は agent key でパーティション分割](cold-start-state-partitioned-by-agent-key)
 - [観測不能の宣告はホストの母集団に対する主張](observation-unsampleable-is-a-population-claim)
+- [検出器は到達可能な位置にあって初めて検出器である](detector-placed-where-it-cannot-run-is-dead-code)
