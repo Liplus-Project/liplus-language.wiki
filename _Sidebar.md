@@ -107,6 +107,7 @@
 - [source 本文は振る舞いのみ、理由は移設](source-body-behavior-only-reasoning-relocates)
 - [parallel-agent-eval 本文は振る舞いのみ](parallel-agent-eval-body-carries-behavior-only)
 - [agentic-search 蒸留版は full と同等（実測）](agentic-search-distilled-body-measured-equivalent)
+- [読みの除去テストが通した削除を実測が差し戻した](measurement-caught-what-read-based-removal-test-missed)
 - [brake1 の評価者数の床を N=1 へ](brake1-evaluator-floor-lowered-to-one)
 - [Judgment record ポインタ要件を撤廃](judgment-record-pointer-requirement-dropped)
 - [brake1 を上限 3 往復の収束ループへ](brake1-bounded-convergence-loop-on-pr-comments)
