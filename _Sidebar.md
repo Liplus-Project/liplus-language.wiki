@@ -114,6 +114,7 @@
 - [受け皿より先に縮んだ検出幅の窓を閉じる](brake1-detection-width-window-closed)
 - [issue constraints の「対象ではない」は宣言](issue-constraint-declarative-vs-prohibitive)
 - [クローン同一性は remote で解決](workspace-clone-identity-resolved-by-remote)
+- [tally は機構の名前の下に置く](tally-placed-under-the-mechanism-name-not-an-adapter-home)
 - [config 値比較は厳格に、外れた値は名指し](config-value-comparison-strict-and-surfaced)
 - [webhook 到着通知の消去は確認を伴う](webhook-arrival-clearing-requires-confirmation)
 - [検索性能比較コーパスは既存リポジトリ内の path で隔離する](retrieval-parity-corpus-isolated-by-existing-repository-path)
