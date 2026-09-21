@@ -126,3 +126,4 @@
 - [観測不能の宣告はホストの母集団に対する主張](observation-unsampleable-is-a-population-claim)
 - [検出器は到達可能な位置にあって初めて検出器である](detector-placed-where-it-cannot-run-is-dead-code)
 - [ランタイムの rules はタグへ解決する](runtime-rules-resolve-to-tag-not-to-local-ahead-text)
+- [記録面の除外は読み直しで捕まる行にだけ成り立つ](record-surface-exclusion-holds-only-for-reread-catchable-lines)
