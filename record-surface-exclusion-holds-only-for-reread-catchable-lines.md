@@ -10,11 +10,15 @@ brake 1 の発火条件（self-evolution PR 定義の条件 2）で `docs/**` �
 
 判定の当てはめ例: `docs/Decision-Structure.md` の索引は wiki のページを指すが、ページ名の変化で古くなった場合は wiki sync の相互参照チェックが検出する。読むこと以外に検出手段があるため、この条件には当たらない。
 
+発火したときの外部事実の確認は、`skills/evolution-parallel-agent-eval` Non-scope と Procedure step 3 が分担を持つ（#2025 / PR #2068）。brake 1 での発生とは、diff が時間とともに変わる外部事実（API 仕様、ライブラリ挙動、ホストの動作など）を述べる行を追加・変更したことである。評価者はその行が根拠（出典・観測）を示していなければ所見として挙げ、事実そのものは検証しない。step 7 でその所見を裁定する著者が現在の外部ソースに当たって確かめ、根拠を行か PR スレッドに残す。確かめられなければ行を外すか未検証と明記する。
+
+残余: 発火はファイル単位だが、brake 1 の外部事実の確認は diff が触れた行にだけ掛かる。同じファイルの中で diff が触れていない既存行の drift は、brake 1 の範囲外のままである。
+
 ## Edges
 
 - **supersedes**（部分）: [brake1-firing-closed-by-criterion](brake1-firing-closed-by-criterion) — 非該当側の「記録面は一律に除外」を、上記の条件付きへ置き換える。基準で閉じるという判断そのものは据え置き
 - **depends on**: [brake1-firing-closed-by-criterion](brake1-firing-closed-by-criterion)（基準「誤りを捕まえるものが読み手しか無いか」をそのまま使う）
-- **conflicts with**（未解決）: brake 1 は時間とともに変わる事実の検証を範囲外としている（`skills/evolution-parallel-agent-eval` Non-scope）。発火したときにその事実を誰が確かめるかは #2025
+- **depends on**: `skills/evolution-parallel-agent-eval` Non-scope と Procedure step 3（#2025 / PR #2068）— 発火したときの外部事実の確認を、評価者（根拠の無い行を所見に挙げる）と裁定する著者（外部ソースで確かめる）に分けて持つ。この分担が崩れれば、発火しても外部事実を確かめる者がいなくなるため、本 entry は再評価の対象になる
 
 ## 背景
 
@@ -32,4 +36,4 @@ brake 1 の発火条件（self-evolution PR 定義の条件 2）で `docs/**` �
 
 ## Related
 
-- #2000 / PR #2002 / #2025
+- #2000 / PR #2002 / #2025 / PR #2068
