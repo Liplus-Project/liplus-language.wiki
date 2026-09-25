@@ -127,3 +127,5 @@
 - [検出器は到達可能な位置にあって初めて検出器である](detector-placed-where-it-cannot-run-is-dead-code)
 - [ランタイムの rules はタグへ解決する](runtime-rules-resolve-to-tag-not-to-local-ahead-text)
 - [記録面の除外は読み直しで捕まる行にだけ成り立つ](record-surface-exclusion-holds-only-for-reread-catchable-lines)
+- [再開プロンプトの注入項目は基準で閉じる](resume-prompt-injection-list-closed-by-criterion)
+- [委譲プロンプトが運ぶのは境界であって手順ではない](delegation-prompt-carries-bounds-not-procedure)
