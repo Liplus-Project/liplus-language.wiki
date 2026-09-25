@@ -129,3 +129,4 @@
 - [記録面の除外は読み直しで捕まる行にだけ成り立つ](record-surface-exclusion-holds-only-for-reread-catchable-lines)
 - [再開プロンプトの注入項目は基準で閉じる](resume-prompt-injection-list-closed-by-criterion)
 - [委譲プロンプトが運ぶのは境界であって手順ではない](delegation-prompt-carries-bounds-not-procedure)
+- [規則の効きの実測の各条件は観測された失敗の上に置かれている](rule-effect-measurement-conditions-rest-on-observed-failures)
