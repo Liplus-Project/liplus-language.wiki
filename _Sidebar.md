@@ -131,3 +131,4 @@
 - [委譲プロンプトが運ぶのは境界であって手順ではない](delegation-prompt-carries-bounds-not-procedure)
 - [規則の効きの実測の各条件は観測された失敗の上に置かれている](rule-effect-measurement-conditions-rest-on-observed-failures)
 - [parallel-agent-eval は蒸留で約 5,340 トークン、残りの超過は受容](parallel-agent-eval-distilled-to-token-guide)
+- [brake 1 の往復上限を撤廃し、同じ指摘の再発を人間へ上げる](brake1-round-cap-removed-recurrence-escalates)
