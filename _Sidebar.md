@@ -130,3 +130,4 @@
 - [再開プロンプトの注入項目は基準で閉じる](resume-prompt-injection-list-closed-by-criterion)
 - [委譲プロンプトが運ぶのは境界であって手順ではない](delegation-prompt-carries-bounds-not-procedure)
 - [規則の効きの実測の各条件は観測された失敗の上に置かれている](rule-effect-measurement-conditions-rest-on-observed-failures)
+- [parallel-agent-eval は蒸留で約 5,340 トークン、残りの超過は受容](parallel-agent-eval-distilled-to-token-guide)
