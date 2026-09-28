@@ -41,7 +41,7 @@ brake 1 の評価者数の床が `N>=3` から `N=1` へ下がった時点（PR 
 ## 制約
 
 - 床の引き下げ（PR #1856）も brake 2 の撤廃（PR #1810）も決着済みの判断であり、本判断はそのどちらの再審でもない
-- 残っている層は縮んでいない — `rules/operations/execution-mode.md` Defense-in-depth の 2 層（AI self-review + spec discipline / Release human gate）、`rules/operations/operations.md` Post-L1-Merge Runtime Observation、`rules/evolution/memory-entry-format.md` の 2 週間観測サイクル、git revert 圏内
+- 残っている層は縮んでいない — semi_auto の Defense-in-depth の 2 層（AI self-review + spec discipline / Release human gate。説明は [`operations-adapter-bodies-carry-behavior-only`](https://github.com/Liplus-Project/liplus-language/wiki/operations-adapter-bodies-carry-behavior-only) の execution-mode.md 節へ移設、振る舞いは `rules/operations/execution-mode.md` Mode matrix の `AI self-review` 行と human judgment gate が持つ）、`rules/operations/operations.md` Post-L1-Merge Runtime Observation、`rules/evolution/memory-entry-format.md` の 2 週間観測サイクル、git revert 圏内
 - **再評価条件** = 加算側の自己進化 PR で、旧 `N>=3` なら捕まえていたはずの欠陥が 3 往復を通り抜けてマージされた観測が出たとき。あるいは測定機構が発火条件（純減 PR のみ）ゆえに長期にわたり一度も走らず、移設が名目のまま定着したとき
 
 ## 結論
