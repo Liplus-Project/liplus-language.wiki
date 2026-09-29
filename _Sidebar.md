@@ -134,3 +134,4 @@
 - [brake 1 の往復上限を撤廃し、同じ指摘の再発を人間へ上げる](brake1-round-cap-removed-recurrence-escalates)
 - [rules/evolution と rules/task の本文は振る舞いのみ](evolution-task-rule-bodies-carry-behavior-only)
 - [rules/operations と adapter の本文は振る舞いのみ](operations-adapter-bodies-carry-behavior-only)
+- [rules/model（L1）の本文は振る舞いのみ](model-rule-bodies-carry-behavior-only)
