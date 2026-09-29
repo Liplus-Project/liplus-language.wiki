@@ -57,7 +57,7 @@ issue #2118。常時ロードされる `rules/` と `adapter/claude/CLAUDE.md` �
 - 振る舞いは変えない。移すのはフックの実装仕様だけで、エージェントが surface を受け取ったときに何をするか・何を禁じるかは本文に残す。
 - 移し先は `docs/` 内に置く。旧節への名指し参照は移した内容を指していたものをすべて付け替え、grep で残りを確認する。
 - `tests/` の期待（assert）は変えない。テストが固定している節見出しと文字列は本文側に保つ。
-- 本文の変更は `rules/evolution/cold-start-synthesis.md` に限る。preamble（フックが anchor として出す部分）は変えない。
+- 本文の変更は `rules/evolution/cold-start-synthesis.md` に限る。preamble（フックが anchor として出す部分）は、移した節にあった定義を常駐面に残すための追記（no-new-material marker に出力の文言を添えた 1 か所）を除いて変えない。
 
 ## Conclusion
 
