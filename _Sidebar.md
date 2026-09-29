@@ -135,3 +135,4 @@
 - [rules/evolution と rules/task の本文は振る舞いのみ](evolution-task-rule-bodies-carry-behavior-only)
 - [rules/operations と adapter の本文は振る舞いのみ](operations-adapter-bodies-carry-behavior-only)
 - [rules/model（L1）の本文は振る舞いのみ](model-rule-bodies-carry-behavior-only)
+- [main-agent-procedures の常時ロード本文はメインの運用場面で行いを決める文のみ](main-agent-procedures-carry-behavior-only)
