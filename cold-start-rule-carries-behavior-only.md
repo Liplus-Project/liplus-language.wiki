@@ -8,7 +8,7 @@
 
 **本文は、エージェントが「どの場面で何をするか・何を禁じるか」を決める文だけを持つ。フックの出力仕様は `docs/2.-Evolution.md` Cold-start Synthesis 節の「フックの出力契約」（と、既存の `docs/6.-Adapter.md` on-session-start.sh 節）が持つ。**
 
-PR #2119（issue #2118）で本文 10,822 B → 5,148 B（−5,674 B、−52.4%）。フックが anchor として出す preamble（`Scope = Li+ state, ...` の行まで）は 1 バイトも変えていない。見出し・semantic tag・frontmatter も不変。本文にポインタは置かない（`judgment-record-pointer-requirement-dropped`）。
+PR #2119（issue #2118）で本文 10,822 B → 5,611 B（−5,211 B、−48.2%）。フックが anchor として出す preamble（`Scope = Li+ state, ...` の行まで）は 1 バイトも変えていない。見出し・semantic tag・frontmatter も不変。本文にポインタは置かない（`judgment-record-pointer-requirement-dropped`）。
 
 判別線を節ごとに当てた結果は次のとおり。
 
@@ -24,14 +24,14 @@ PR #2119（issue #2118）で本文 10,822 B → 5,148 B（−5,674 B、−52.4%�
 | 各 Surface 節の `Material gathering and concrete surfacing logic belong to the adapter cold-start path` | `docs/2.-Evolution.md`「フックの出力契約」冒頭（素材の収集と表示はアダプタの選択で、規則は固定しない） |
 | 各 Surface 節の `Silent skip when ...`、section key / diff-only の扱い | `docs/2.-Evolution.md`「フックの出力契約」の surface ごとの表 |
 | Tally 節の「tally は memory と独立に解決する（memory dir が解決しない session でも tally に届く）」 | 同表の promotion tally expiry の行、`docs/6.-Adapter.md` |
-| Clone 節の述語の細部（`--single-branch` は該当しない、dst 側だけの `refs/heads/` と `^<pattern>` は満たさない）、`LI_PLUS_UPDATE_STATUS` に載せないこと | 同表の clone branch fetch の行、`evolution-task-rule-bodies-carry-behavior-only`（載せない理由） |
+| Clone 節の `LI_PLUS_UPDATE_STATUS` に載せないこと | 同表の clone branch fetch の行、`evolution-task-rule-bodies-carry-behavior-only`（載せない理由） |
 | Dependency 節の GraphQL で読むこと、走査は open issue 1 ページ分で超過時は emission に書くこと、section key（`open_blocked_by_open_issues`）と diff-only 集合 | 同表の dependency ordering の行、`docs/6.-Adapter.md` |
 
 ### 本文に残した文（振る舞いを決めるため）
 
 - Observation: `observation due` / `observation overdue, human judgment needed` の条件、両方成立なら overdue のみ、`Surfacing is observation, not auto-action`、verdict 遷移は format spec の lifecycle を通ること。
 - Tally: `tally expiry reached` / `overdue` の条件、overdue のみ、emission が解決したパスと occurrence 数を載せること（`rules/evolution/promotion-judgment.md` Tally がこのパス提示を引いている）、verdict 欄を持たないので残っている cluster が未判定の印であり毎 session 再 surface されること、閾値判定は Threshold Rules に従い actor と firing moment が surfacing であること。
-- Clone: `clone cannot fetch branches` の条件、state 駆動、条件が消えた瞬間に emission が止まり `verdict_state` / `expires` / 除去手順を持たないこと（不在は設計であり足さない）、actor と firing moment、人に条件を名指すだけで修理は go-sign を待つこと、`hook-surfaced items = silent` がこの面を黙らせないこと。
+- Clone: `clone cannot fetch branches` の条件、refspec 述語の読み方（src 側だけを読む、`--single-branch` は該当しない、dst 側だけの `refs/heads/` と `^<pattern>` は満たさない。`Li+update.md` 手順 2a で agent 自身が clone の refspec を判定するときにも使う読み方なので、brake 1 round 1 の指摘 X-1 を受けて本文に戻した）、state 駆動、条件が消えた瞬間に emission が止まり `verdict_state` / `expires` / 除去手順を持たないこと（不在は設計であり足さない）、actor と firing moment、人に条件を名指すだけで修理は go-sign を待つこと、`hook-surfaced items = silent` がこの面を黙らせないこと。
 - Dependency: open な blocker を名指すこと（別リポジトリなら `<owner>/<repo>#<n>`）、closed の blocker は数えないこと、書かれた関係だけを読み親子構造から辺を導出せず欠けた辺を補修しないこと、どの issue に着手するかはセッションを持つ agent の判断であること。
 
 Clone 節の見出しと `state-driven` / `verdict_state` / `expires` は、`tests/test_clone_refspec_branch_check.py` が固定しているため残した（lifecycle 不在の宣言であり、振る舞いでもある）。
