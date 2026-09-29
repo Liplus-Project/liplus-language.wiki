@@ -8,7 +8,7 @@
 
 **本文は Trigger、Cluster、Tally（保管面・アダプタ別 tally の禁止・追記の非直列と機構追加の禁止・書式・3d 窓・disposition log）、Threshold Rules（閾値表・actor と発火モーメント・全出口の disposition 行・起票前と全削除前の突き合わせ）、Exception、Issue Creation Metadata、および「ここで起票された issue は L1 更新を認めない」の 1 行だけを持つ。レイヤー位置と、L1 更新ゲーティング・永続化ティアリングとの関係の説明は持たない。**
 
-PR #2132（issue #2130）で 7,315 B → 5,845 B（−1,470 B、−20.1%）。1 周目（理由の剥ぎ取り）は `evolution-task-rule-bodies-carry-behavior-only` にある。本 entry は 2 周目で、主に外したのは位置の記述・軸の関係の説明・他面の再掲である。節の見出しは改名していない。削除した 2 節（Position / Relation to Persistence Tiering）は、どのファイルからも節名で参照されていなかった（`grep -rn promotion-judgment` で確認）。
+PR #2132（issue #2130）で 7,315 B → 5,871 B（−1,444 B、−19.7%）。1 周目（理由の剥ぎ取り）は `evolution-task-rule-bodies-carry-behavior-only` にある。本 entry は 2 周目で、主に外したのは位置の記述・軸の関係の説明・他面の再掲である。節の見出しは改名していない。削除した 2 節（Position / Relation to Persistence Tiering）は、どのファイルからも節名で参照されていなかった（`grep -rn promotion-judgment` で確認）。
 
 ### 外したものの合流先
 
@@ -22,13 +22,14 @@ PR #2132（issue #2130）で 7,315 B → 5,845 B（−1,470 B、−20.1%）。1 
 | Issue Creation Metadata の `promotion` の括弧（作成経路フラグ、type とは別軸） | `rules/task/task.md` Marker |
 | Tally の `No past-occurrence carryover.` | 同じファイルの Threshold Rules 表 4 行目（`no past-occurrence carryover`） |
 | Cluster の `Judge = AI.` | 同じ文の前半（`judged by the AI`） |
-| Tally の「検出は人手」と、ロックを足さない理由 | `docs/2.-Evolution.md` Promotion Judgment 節（理由は #2018 本文「同時書き込みは対策しない（受容する残余）」から引いた）。本文は「追記は直列化されず、落ちても黙る」と禁止だけを持つ |
+| Tally の、ロックを足さない理由 | `docs/2.-Evolution.md` Promotion Judgment 節（理由は #2018 本文「同時書き込みは対策しない（受容する残余）」から引いた）。本文は「追記は直列化されず、落ちても黙り、検出は人手」と禁止だけを持つ |
 
 ### 外さなかったもの
 
 - **`Name fit, ownership feel and adapter independence justify none of it.`** 理由の形をしているが、実体は将来の提案で持ち出される正当化を先に封じる禁止である。`tally-placed-under-the-mechanism-name-not-an-adapter-home` が禁止を将来の再提案への参照先として残すと決めた文の一部。
 - **`The requirement covers all three, not sub-threshold alone.`** 前文と重なって見えるが、1 周目（PR #2112）が理由だけを剥いで残した文であり、disposition 行を sub-threshold の出口だけに書く読みを止める。
 - **Retention の「書き手は trim しない、session-start hook が消す」。** `tests/test_on_session_start_tally_retention.py` の docstring が、Tally が除去を書き手ではなく hook に置くことを観測対象として名指している。
+- **Tally の `detection is by hand`。** 一度外したが brake 1 round 1 の所見 F1 で戻した。`silently` は機構が検知しないことしか言わず、衝突を見つける担い手が読み手であることは言わない。`before a collision has been observed` の観測を誰が行うかを決める句なので、振る舞いである。
 - **Relation to L1 Update Gating の節そのもの。** 起票を L1 更新の許可と読む取り違えを止める 1 行が振る舞いとして残るため、節は 1 行で残した。
 
 ### 追随した面
