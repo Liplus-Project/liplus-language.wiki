@@ -136,3 +136,4 @@
 - [rules/operations と adapter の本文は振る舞いのみ](operations-adapter-bodies-carry-behavior-only)
 - [rules/model（L1）の本文は振る舞いのみ](model-rule-bodies-carry-behavior-only)
 - [main-agent-procedures の常時ロード本文はメインの運用場面で行いを決める文のみ](main-agent-procedures-carry-behavior-only)
+- [cold-start-synthesis の本文は振る舞いのみ、フックの仕様は docs へ](cold-start-rule-carries-behavior-only)

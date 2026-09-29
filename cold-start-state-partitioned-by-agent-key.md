@@ -2,7 +2,7 @@
 
 ## Question
 
-同一ワークスペースを複数セッション（例: Pullcept の部屋に同席する Lin / Lay）が共有するとき、cold-start diff-only（`rules/evolution/cold-start-synthesis.md` Hook Emission Contract）が持つ「前回どのセクションを見せたか」の状態を単一の状態ファイルで管理すると何が壊れるか、どう直すか（issue #1811）。
+同一ワークスペースを複数セッション（例: Pullcept の部屋に同席する Lin / Lay）が共有するとき、cold-start diff-only（`docs/2.-Evolution.md` Cold-start Synthesis 節「フックの出力契約」。#2118 までは `rules/evolution/cold-start-synthesis.md` Hook Emission Contract にあった）が持つ「前回どのセクションを見せたか」の状態を単一の状態ファイルで管理すると何が壊れるか、どう直すか（issue #1811）。
 
 ## Current resolution
 
@@ -24,7 +24,7 @@
 
 採用 = 明示的な env var パーティション（`LI_PLUS_AGENT_KEY`）。人間側が各人の起動プロファイルへ一度設定する運用コストと引き換えに、分配バグの起きる余地を構造的に無くす。
 
-旧スキーマ（ルート直下 `{"sections": {...}, "last_emit_at": ...}`）からの移行は、データを引き継がない一回限りの fail-safe full emit として扱う。移行コードでデータを引き継ごうとはしない——「壊れた diff より冗長な full emit の方が軽い」という既存の fail-safe 哲学（`rules/evolution/cold-start-synthesis.md`）をそのまま延長した形。
+旧スキーマ（ルート直下 `{"sections": {...}, "last_emit_at": ...}`）からの移行は、データを引き継がない一回限りの fail-safe full emit として扱う。移行コードでデータを引き継ごうとはしない——「壊れた diff より冗長な full emit の方が軽い」という既存の fail-safe 哲学（`docs/2.-Evolution.md` Cold-start Synthesis 節、#2118 までは `rules/evolution/cold-start-synthesis.md`）をそのまま延長した形。
 
 ## Edges
 
