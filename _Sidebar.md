@@ -139,3 +139,4 @@
 - [cold-start-synthesis の本文は振る舞いのみ、フックの仕様は docs へ](cold-start-rule-carries-behavior-only)
 - [initiator-autonomy の常時ロード本文は振る舞いのみ、tests の散文規則は skill へ](initiator-autonomy-rule-carries-behavior-only)
 - [operations.md の常時ロード本文は振る舞いのみ、索引と label 辞書の写しは持たない](operations-rule-carries-behavior-only)
+- [promotion-judgment の常時ロード本文は振る舞いのみ、軸の関係の説明は docs へ](promotion-judgment-rule-carries-behavior-only)
