@@ -138,3 +138,4 @@
 - [main-agent-procedures の常時ロード本文はメインの運用場面で行いを決める文のみ](main-agent-procedures-carry-behavior-only)
 - [cold-start-synthesis の本文は振る舞いのみ、フックの仕様は docs へ](cold-start-rule-carries-behavior-only)
 - [initiator-autonomy の常時ロード本文は振る舞いのみ、tests の散文規則は skill へ](initiator-autonomy-rule-carries-behavior-only)
+- [operations.md の常時ロード本文は振る舞いのみ、索引と label 辞書の写しは持たない](operations-rule-carries-behavior-only)
