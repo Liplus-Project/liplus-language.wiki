@@ -8,7 +8,7 @@
 
 **本文は、エージェントが「どの場面で何をするか・何を禁じるか」を決める文だけを持つ。フックの出力仕様は `docs/2.-Evolution.md` Cold-start Synthesis 節の「フックの出力契約」（と、既存の `docs/6.-Adapter.md` on-session-start.sh 節）が持つ。**
 
-PR #2119（issue #2118）で本文 10,822 B → 5,611 B（−5,211 B、−48.2%）。フックが anchor として出す preamble（`Scope = Li+ state, ...` の行まで）は 1 バイトも変えていない。見出し・semantic tag・frontmatter も不変。本文にポインタは置かない（`judgment-record-pointer-requirement-dropped`）。
+PR #2119（issue #2118）で本文 10,822 B → 5,671 B（−5,151 B、−47.6%）。フックが anchor として出す preamble（`Scope = Li+ state, ...` の行まで）で変えたのは 1 か所だけで、Operational criterion の no-new-material marker に出力の実際の文言（`No new orientation material since last session`）を添えた。marker の定義は移した Hook Emission Contract 節にあったため、常駐面で語と出力の 1 行を結び付けるために残した（brake 1 round 3 の R3-3）。見出し・semantic tag・frontmatter も不変。本文にポインタは置かない（`judgment-record-pointer-requirement-dropped`）。
 
 判別線を節ごとに当てた結果は次のとおり。
 
@@ -19,7 +19,7 @@ PR #2119（issue #2118）で本文 10,822 B → 5,611 B（−5,211 B、−48.2%�
 
 | 外した記述 | 移し先 |
 |---|---|
-| `Hook Emission Contract` の anchor 切り出し、startup の 3 状態、非 startup matcher、`last_emit_at` 読み戻し行、no-new-material marker の抑止 | `docs/2.-Evolution.md` Cold-start Synthesis 節（既存の 3 状態表と `resume` / `clear` / `compact` の段落） |
+| `Hook Emission Contract` の anchor 切り出し、startup の 3 状態、非 startup matcher（`fork` を含む）、`last_emit_at` 読み戻し行、no-new-material marker の抑止 | `docs/2.-Evolution.md` Cold-start Synthesis 節（既存の 3 状態表と `resume` / `clear` / `compact` の段落） |
 | `Hook Emission Contract` の fail-safe の集合（PowerShell port では `sha256` 不在と `node` 不在が発火しない差を含む）、パーティション | `docs/2.-Evolution.md`「フックの出力契約」、`docs/6.-Adapter.md`（fail-safe 動作、パーティション分割 #1811）、`cold-start-state-partitioned-by-agent-key` |
 | 各 Surface 節の `Material gathering and concrete surfacing logic belong to the adapter cold-start path` | `docs/2.-Evolution.md`「フックの出力契約」冒頭（素材の収集と表示はアダプタの選択で、規則は固定しない） |
 | 各 Surface 節の `Silent skip when ...`、section key / diff-only の扱い | `docs/2.-Evolution.md`「フックの出力契約」の surface ごとの表 |
