@@ -141,4 +141,6 @@
 - [operations.md の常時ロード本文は振る舞いのみ、索引と label 辞書の写しは持たない](operations-rule-carries-behavior-only)
 - [memory-entry-format.md の常時ロード本文は書式と保守のみ、observation 手順は skill へ](memory-entry-format-rule-carries-behavior-only)
 - [promotion-judgment の常時ロード本文は振る舞いのみ、軸の関係の説明は docs へ](promotion-judgment-rule-carries-behavior-only)
+- [execution-mode.md の常時ロード本文は、マトリクスを言い直さず、他の常時ロード面の写しも持たない](execution-mode-rule-carries-behavior-only)
+- [task.md の常時ロード本文は issue とラベルの行いだけを持ち、写しと層の説明は持たない](task-rule-carries-behavior-only)
 - [main-agent-procedures の場面に限られる手順は、名指しが届く skill へ](main-agent-procedures-moment-scoped-procedures-move-to-skills)
