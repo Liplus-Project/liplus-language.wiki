@@ -148,3 +148,4 @@
 - [operations.md の場面に限られる節は、名指しが届く skill へ](operations-rule-moment-scoped-sections-move-to-skills)
 - [CLAUDE.md の常時ロード本文は振る舞いのみ、位置づけ・読込の説明・常時ロード面の写しは持たない](claude-adapter-carries-behavior-only)
 - [initiator-autonomy の場面に限られる記述は、brake 1 の skill へ](initiator-autonomy-moment-scoped-sections-move-to-skill)
+- [skill description の詰めは、場面を狭めない句だけを切る](skill-description-tightening-cuts-non-narrowing-phrases)
