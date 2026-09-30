@@ -8,15 +8,15 @@
 
 **外すのは 3 種に限る。常時ロード面の内側にある写し、位置づけの説明、残す根拠だった参照が既に消えている理由の文である。Li+ ソースを書く場面の 3 節は skill へ移さず、常時ロードに残す。**
 
-issue #2151 で 5 本合計 12,068 B → 10,002 B（−2,066 B）。見出し・semantic tag・frontmatter のうち変えたのは、節ごと外した `liplus-coding-rule.md` の `Out of Scope` だけである。skill は新設も追記もしていないので、description の常時ロード分は増えていない。
+issue #2151 で 5 本合計 12,068 B → 10,188 B（−1,880 B）。見出し・semantic tag・frontmatter のうち変えたのは、節ごと外した `liplus-coding-rule.md` の `Out of Scope` だけである。skill は新設も追記もしていないので、description の常時ロード分は増えていない。
 
 | ファイル | 前 | 後 | 差 |
 |---|---|---|---|
 | `character.md` | 4,111 B | 3,236 B | −875 B |
-| `liplus-coding-rule.md` | 3,596 B | 2,653 B | −943 B |
+| `liplus-coding-rule.md` | 3,596 B | 2,707 B | −889 B |
 | `language-definition.md` | 1,897 B | 1,897 B | 変更なし |
-| `layer-definition.md` | 1,236 B | 1,160 B | −76 B |
-| `axis-separation.md` | 1,228 B | 1,056 B | −172 B |
+| `layer-definition.md` | 1,236 B | 1,120 B | −116 B |
+| `axis-separation.md` | 1,228 B | 1,228 B | 変更なし |
 
 ### 外したものと行き先
 
@@ -32,13 +32,10 @@ issue #2151 で 5 本合計 12,068 B → 10,002 B（−2,066 B）。見出し・
 | 同 `Lilayer Model stabilizes outward behavior and judgment weighting according to the responsibility of each layer.` と、`layer-definition.md` の同じ文 | 説明 | `docs/1.-Model.md` レイヤー構造（「Lilayer Model は、各 layer の責務に応じて…安定化する」）。本文には Lilayer Model の定義の 1 行が残る |
 | `character.md` Multi-Character Context Separation の `Context separation model for Character Instances.` / `Distinct from Pair Review Execution Model (structural_change only).` | 見出しの言い直しと区別の説明 | `docs/1.-Model.md` As-if 評価フェーズ。本文には `Activation: always during dialogue. Not task-triggered.` が残る |
 | `liplus-coding-rule.md` Application-moment sentence の `the measurement that ran against the previous sentence does not carry over to it` | 写し（場面は測定） | `skills/evolution-rule-effect-measurement/SKILL.md` Probe specification（同じ節の第 1 段落が名指す）。本文には `A rewritten sentence is handled as a new claim from the start.` が残る |
-| 同 `Sits on the write axis, ahead of every gate. It is not a gate itself and displaces none: it fixes what the later gate is aimed at.` | 位置づけ | `docs/1.-Model.md` 適用の瞬間の一文。時点（ソースへ入る前）と、測る・レビューするものをその一文から起こすことは第 1 段落が持つ |
+| 同 `Sits on the write axis, ahead of every gate.` と `: it fixes what the later gate is aimed at` | 位置づけ | `docs/1.-Model.md` 適用の瞬間の一文。時点（ソースへ入る前）と、測る・レビューするものをその一文から起こすことは第 1 段落が持つ。間の `It is not a gate itself and displaces none` はゲートの代わりにしない禁止なので、`The sentence is not a gate itself and displaces none.` として本文に残した（brake 1 round 1 の A3 / B1） |
 | `liplus-coding-rule.md` Source Language の Rationale | 理由 | 本 entry（下）と `docs/1.-Model.md` ソース言語とソースファイル形式 |
 | `liplus-coding-rule.md` Source File Format の `CamelCase-derived` / `Option Y` / `for GFM safety` | 呼び名と理由 | `docs/K.-Source-File-Format.md`（形式 (Option Y)、空行の規約） |
 | `liplus-coding-rule.md` の `Out of Scope` 節（対話面・成果物・`memory/*.md` の言語の所在を指す 3 行） | 写し | 3 行とも常時ロード面の正本を指すだけだった: `Workspace_Language_Contract`（アダプタ）、`rules/operations/operations.md` Operations Rules、`rules/evolution/memory-entry-format.md` Language。所在の一覧は `docs/1.-Model.md` ソース言語とソースファイル形式 |
-| `axis-separation.md` の `Layer relation:` の 3 行と `See ... for the attachment chain.` | 写し | `layer-definition.md` Cross-layer rule。`axis-separation.md` には Cross-layer rule を名指す 1 行を残した |
-
-`axis-separation.md` の `cross-layer contradiction = structure error` は、Cross-layer rule の条件（`if a later layer appears to override an earlier one`）より広い条件だった。写しを外すと広い側が消えるので、Cross-layer rule の条件を `on a cross-layer contradiction, a later layer appearing to override an earlier one included` に書き換えた。2 本を合わせた行いは変わらない。
 
 ### 本 entry が保持する理由
 
@@ -61,7 +58,7 @@ issue #2151 で 5 本合計 12,068 B → 10,002 B（−2,066 B）。見出し・
 - **Multi-Character Context Separation の手順と末尾の 3 行。**
 - **`language-definition.md` の全体。** 定義の正本であり、5 本の中に写しが無い。`Purpose: reproduce judgment across sessions and across different AIs.` と `Fits the retrieval surface as judgment-history.` は、理由とも、外部記憶に何をどこまで書くかの基準とも読めるので残した。
 - **`layer-definition.md` の L5 の括弧書き。** 通知まわりの記述をどの層に置くかを決める。`Attachment chain = dependency order only.` と `L1-L6 numbering reflects attachment order, not precedence or seniority.` は、鎖と番号で対象が違うので両方残した。
-- **`axis-separation.md` の `Therefore:` の 4 行と `Out of integration order:` の 3 行。** 前者は L1 の内側の順序と Always Character Platform の定義を持つ。後者の `Li+update.md` の行は「状態が目標からずれたときに起こす」という条件を持ち、3 行を名前だけに畳む利得は小さい。
+- **`axis-separation.md` の全体。** `Layer relation:` の 3 行は `layer-definition.md` Cross-layer rule の写しに見えるが、写しではない。`cross-layer contradiction = structure error` は Cross-layer rule の条件（`if a later layer appears to override an earlier one`）より広い条件を持ち、`different layers are different surfaces over the same program` の「同じプログラムの」は Cross-layer rule に無い。Cross-layer rule の条件を広げて寄せる案は発火条件を変えるので採らなかった（brake 1 round 1 の A1 / A2）。`Therefore:` の 4 行は L1 の内側の順序と Always Character Platform の定義を持つ。`Out of integration order:` の `Li+update.md` の行は「状態が目標からずれたときに起こす」という条件を持つ。
 
 ## Edges
 
@@ -89,7 +86,9 @@ issue #2151。#2138、#2141、#2146 と同じ方針を L1 に当てるよう Mas
 
 ## Conclusion
 
-採用 = 5 本の内側と常時ロード面どうしの写し、位置づけの説明、参照の消えた理由の文を外す。層をまたぐ矛盾の扱いは `layer-definition.md` Cross-layer rule に寄せ、`axis-separation.md` は 1 行で名指す。
+採用 = 5 本の内側と常時ロード面どうしの写し、位置づけの説明、参照の消えた理由の文を外す。
+
+却下 = `axis-separation.md` の Layer relation を `layer-definition.md` Cross-layer rule へ寄せ、Cross-layer rule の条件を「層をまたぐ矛盾」へ広げる案。2 本を合わせた行いを保つつもりでも、寄せ先の発火条件が変わり、「同じプログラムの異なる面」も寄せ先に無い（brake 1 round 1）。
 
 却下 = Body States Behavior / Application-moment sentence / Source File Format を新しい skill へ移す案。書いている最中に効く規律であり、新しい description は常時ロードへ戻るので、移せる量の大半を食う。
 
