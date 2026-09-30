@@ -145,3 +145,4 @@
 - [task.md の常時ロード本文は issue とラベルの行いだけを持ち、写しと層の説明は持たない](task-rule-carries-behavior-only)
 - [main-agent-procedures の場面に限られる手順は、名指しが届く skill へ](main-agent-procedures-moment-scoped-procedures-move-to-skills)
 - [evolution.md の常時ロード本文は振る舞いのみ、レイヤーの位置づけと他面の写しは持たない](evolution-rule-carries-behavior-only)
+- [operations.md の場面に限られる節は、名指しが届く skill へ](operations-rule-moment-scoped-sections-move-to-skills)
