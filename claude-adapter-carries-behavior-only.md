@@ -10,8 +10,8 @@
 
 issue #2145。1 周目（理由・経緯の剥ぎ取り）は `operations-adapter-bodies-carry-behavior-only`（#2110 / PR #2111）にある。本 entry は 2 周目で、主に外したのは位置の記述、読込の仕組みの説明、同じ本文の中の重複、他の常時ロード面の写しである。
 
-- `adapter/claude/CLAUDE.md`：16,460 B → 11,261 B（−5,199 B、−31.6%）
-- `adapter/codex/AGENTS.md`：19,163 B → 14,003 B（−5,160 B、−26.9%）
+- `adapter/claude/CLAUDE.md`：16,460 B → 11,013 B（−5,447 B、−33.1%）
+- `adapter/codex/AGENTS.md`：19,163 B → 13,755 B（−5,408 B、−28.2%）
 
 `## Optional Webhook Notification Flow` 節は byte-frozen のまま触っていない（`tests/test_adapter_update_contract.py`）。sentinel 行は先頭と末尾の 2 行だけで、hook（`on-session-start.*` / `on-user-prompt.*`）が読むのは sentinel のタグだけ、`Li+update.md` が読むのはそのタグと区間内の webhook 見出しの有無だけなので、区間の中身の組み替えはそれらに影響しない。AGENTS.md の Codex spawn arguments のブロックは `tests/test_codex_subagent_context_contract.py` が逐語で固定しているので、1 バイトも変えていない。
 
@@ -27,10 +27,12 @@ issue #2145。1 周目（理由・経緯の剥ぎ取り）は `operations-adapte
 | `Main never reads ...` に続く「この禁止は対の片割れ」の 2 文 | `rules/operations/main-agent-procedures.md` The bar and its pair（常時ロード）。同節は「両 adapter はこの 1 行を持つ」と書いており、本文はその 1 行だけになった |
 | `Main / Subagent axis separation` の 2 行 | 同じ本文の skill 自動起動の行（subagent 不在ではメインが直接起動する）、`Subagent does not create ...`、Worktree lifecycle の見出し行の写し。軸の説明は `docs/6.-Adapter.md` Main / Subagent の軸分離節 |
 | `For release: confirm version type and tag with human.` | `rules/operations/main-agent-procedures.md` Human confirmation required（常時ロード） |
-| Worktree lifecycle 手順 1 の理由句（直列委任は worktree を使わないので、clone は `main` で始まるので） | `docs/6.-Adapter.md` worktree 並列実行節のライフサイクル手順 1。行い（main がブランチを作るのは worktree を使うときだけ、それ以外は subagent）は本文に残した |
+| Worktree lifecycle 手順 1 の理由句（直列委任は worktree を使わないので、clone は `main` で始まるので） | `docs/6.-Adapter.md` worktree 並列実行節のライフサイクル手順 1。行い（main がブランチを作るのは worktree を使うときだけ、それ以外は subagent）は本文に残した。直列委任は worktree を使わない場合の例であって定義ではないので `e.g.` を付けた（PR #2147 brake 1 round 1 指摘 3） |
 | Workspace_Language_Contract の「値は live に読まれ Li+config.md が単一の出所」、pre-bootstrap の早期終了の説明、`Keep scope local` の 2 行目（1 行目の写し）、`Bootstrap vs runtime scope` の言い直し | `docs/6.-Adapter.md` 起動時ステータスマーカー節と pre-bootstrap 早期終了の段落、同書ブートストラップ節。`Keep scope local` の 1 行目（リポジトリ内部の日本語運用から推論しない）は先頭の範囲の行に畳んだ |
 | Subagent_Delegation の意味ルールの列挙と「この節はアダプター固有の実行詳細だけ」、Resume mechanism の実測日（2026-09-26/27）、裁定主体とフェーズ分割の正本の名指し | `docs/6.-Adapter.md` サブエージェント委任節と再開機構節。正本は `rules/evolution/initiator-autonomy.md` Merge brake（常時ロード）と `skills/task-subagent-delegation/SKILL.md` |
-| Same-branch parallel constraint の 3 行、What worktree does not isolate の説明、Cross-parent-issue の理由、`Delegation info addition for worktree mode`（Worktree lifecycle 手順 3 の写し） | `docs/6.-Adapter.md` worktree 並列実行節（同じ説明を全文で持つ）。行い（同一ブランチの並列 commit は worktree で隔離、stash の共有から「worktree なら並列は安全」と読まない、親ブランチごとに worktree）は本文に残した |
+| Same-branch parallel constraint の 3 行、What worktree does not isolate の説明、Cross-parent-issue の理由、`Delegation info addition for worktree mode`（Worktree lifecycle 手順 3 の写し） | `docs/6.-Adapter.md` worktree 並列実行節（同じ説明を全文で持つ）。行い（同一ブランチの並列 commit は worktree で隔離、stash の共有から「worktree なら並列は安全」と読まない、親ブランチごとに worktree）は本文に残した。禁止文の指す先は `the worktree requirement above` と名指した（同 指摘 2） |
+| `Serial delegation does not require worktrees.`、`Worktree vs commit serialization axis separation:` の見出しと commit serialize の 1 行 | 同じ本文の `Worktree requirement applies to same-branch parallel commit only` と `Same-parent sub-issue parallelism:` が同じ行いを持つ。軸の説明は `docs/6.-Adapter.md` worktree 要否と commit serialize の軸分離節（PR #2147 brake 1 round 1 指摘 1） |
+| `Skills need no manual re-read.` と `No adapter-side trigger table is maintained.` | 前者は、再適用の義務が rules/ だけを名指すので境界の言い直し。後者は状態の記述で、routing の出所は直前の「description で自動起動する」が言う。`docs/6.-Adapter.md` セッション継続性節と post-tool-use.sh 節が持つ（同 指摘 5） |
 | `Autonomy block shape:` ブロック | 各自律ブロック末尾の `rules/evolution/autonomy-block-shape.md` の名指しの写し。ブロックとの対応は `rules/evolution/autonomy-block-shape.md` 自身と `docs/2.-Evolution.md` が持つ |
 | Memory_Write_Autonomy の `Detailed signals and routing spec live in the skill.` | 直前の行が同じ skill を名指している |
 | Evolution_Initiator_Autonomy の brake 1 の宣言と、発火位置・裁定主体・併走する保守軸の案内 | `rules/evolution/initiator-autonomy.md` Merge brake / Existing maintenance rules still apply（常時ロード）。本文には 1 行の転送点を残した |
@@ -48,7 +50,7 @@ issue #2145。1 周目（理由・経緯の剥ぎ取り）は `operations-adapte
 
 ### 追随した面
 
-- `docs/L.-Hop-Count-Instrument.md` の S2 / S3 / S7 / S8 / S9 の行番号（同ファイルの「行番号は当該ファイルを触る PR で更新する」に従う）と、S2 の追記（外した release の行は計数の外にあり、ツール跳躍は変わらない）。
+- `docs/L.-Hop-Count-Instrument.md` の S2 / S3 / S7 / S8 / S9 の行番号（同ファイルの「行番号は当該ファイルを触る PR で更新する」に従う）と、S2 の追記（外した release の行は計数の外にあり、ツール跳躍は変わらない）。S2 の経路行の中の行番号（`:126` ほか）は instrument を固定した時点の literal なので書き換えず、`:126` が指す明示ポインタの現在の位置を追記に書いた（PR #2147 brake 1 round 1 指摘 4）。
 
 ## Edges
 
