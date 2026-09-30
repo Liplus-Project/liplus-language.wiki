@@ -11,7 +11,7 @@
 issue #2152 / PR #2153。
 
 - `subtractive-structural-beauty.md`: 3,585 B → 3,346 B（−239 B）
-- `trigger-check-gate.md`: 2,838 B → 2,166 B（−672 B）
+- `trigger-check-gate.md`: 2,838 B → 2,274 B（−564 B。初回 commit では 2,166 B、brake 1 round 1 で rule-policy への名指しを戻した）
 
 見出し、semantic tag、`layer: L1-model` の frontmatter は変えていない。`trigger-check-gate.md` の 5 軸の名前・順序・本文は `on-user-prompt.sh` の再 arm の文と対になっているため変えていない。hook も変えていない。1 周目（`trigger-check-gate.md` の理由の剥ぎ取り）は `model-rule-bodies-carry-behavior-only` にある。
 
@@ -24,7 +24,7 @@ issue #2152 / PR #2153。
 | SSB (A) の `is structural noise;` | `docs/1.-Model.md` 同節の「load-bearing でない内容は構造ノイズであり」。行いは直後の「既に書かれていることでは居場所を得ない」が持ち、本文に残した |
 | SSB (B) の `If detail is needed, the receiver pulls; the writer does not preempt.` | 同じ (B) の 2 文目 `Expansion is driven by recipient request or structural necessity, not by writer-side completeness instinct.`（本文内の言い直し）。`docs/1.-Model.md` 同節 |
 | SSB Application notes の `Compact reminders for the surfaces (A) / (B) / (C) most often touch.` | `docs/1.-Model.md` 同節の「Application notes（(A)(B)(C) が最も頻繁に触れる面への簡潔な注記…）」 |
-| TCG 冒頭の `Application-moment gate. Operationalizes rule-policy.md's abstract ...` | `docs/1.-Model.md` トリガーチェックゲート節 1 行目（「ルールポリシーの…を判断形成の瞬間で発動させるためのゲート」） |
+| TCG 冒頭の `Application-moment gate.` と、rule-policy への名指しの言い回し（`rule-policy.md's abstract`） | `docs/1.-Model.md` トリガーチェックゲート節 1 行目（「ルールポリシーの…を判断形成の瞬間で発動させるためのゲート」）。名指しそのものは本文に残した（下記） |
 | TCG Trigger firing の `The hook injects a terse re-arm of`（印象語 `terse` を含む言い回し）と `The always-on rule body carries axis detail;` | `hook-driven-gate-trigger` Current resolution（最小号令の注入、always-on rule body が軸の詳細を保持）。hook 自身が `Axis detail: rules/model/trigger-check-gate.md (always-on).` を毎ターン出す。`docs/1.-Model.md` 同節に 1 段落を足した |
 | TCG Trigger firing の `Recall-gap rationale and the residual limit (...) live in the Decision Structure entry hook-driven-gate-trigger.` | `hook-driven-gate-trigger` 自身（Background が想起依存の欠落、Constraints / Conclusion が残余を持つ）と `docs/Decision-Structure.md` の索引。本文に判断記録への名指しを置かないのは `judgment-record-pointer-requirement-dropped` による。括弧書きの中の `skills/evolution-self-eval/SKILL.md` への名指しは、Scope の行（`Post-judgment observational scoring belongs to L2 Evolution self-evaluation (...)`）へ移して本文に残した |
 | TCG On-demand action surfaces 3 行目の skill の節名の列挙（perfect-defense illusion から system-injected output litmus まで） | `skills/model-source-check/SKILL.md` の見出しと description（`Provides the two-pillar verify and a guard per moment, ...`）。本文は `Source check two-pillar verify + per-moment guards → skills/model-source-check/SKILL.md` とした。1・2 行目は名指しとして短く、そのまま残した |
@@ -36,6 +36,7 @@ issue #2152 / PR #2153。
 - **`a forgettable relief path is strictly dominated by the deterministic hook`** `subagent-parallel-width-cap` が逐語で引いている。同じ結論に従った。
 - **`One tempo slower.`** 命令の形で、No が出たときに限らずゲート全体の速さを決める行として扱った。1 周目も残している。
 - **`Goal = reduce cognitive load — ...`** 何を基準に load-bearing を測るかを決める評価軸の行として扱った。直後の文と近いが、あちらは引き算の対象を言い、こちらは測る基準を言う。
+- **`Operationalizes `rules/model/rule-policy.md` `Before forming judgment, proactively gather related context`.`** 初回 commit では冒頭の位置づけの行ごと外したが、この行は rules/ で唯一 `rules/model/rule-policy.md` を名指す行だった（`grep rule-policy` を rules/ skills/ adapter/ に当てると、ほかは `skills/model-loop-safety/SKILL.md` の Requires 行だけ）。issue #2152 は参照先の名指しを落とさないことを求めるので、PR #2153 brake 1 round 1 の所見（修正案 a）を採用し、パスと引用だけの 1 行として戻した。`Application-moment gate.` と `abstract` は戻していない。
 - **Trigger firing の状況ルーティング**（external content read -> Frame + Source ほか）。hook の出力の写しに見えるが、hook の出力は subagent の文脈に届かない（`hook-driven-gate-trigger` Constraints）。subagent にとって常時ロードでルーティングを運ぶのはこの行だけである。
 
 ### 追随した面
