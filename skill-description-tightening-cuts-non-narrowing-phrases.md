@@ -12,7 +12,7 @@
    - `a memory write is about to happen and the pre-write persistence gate must run` → `a memory write is about to happen`
    - `a delegation runs in trigger execution mode and merge-gate context must be injected` → `a delegation runs in trigger execution mode`
    - `a release has just been published and docs must be mirrored to the GitHub Wiki` → `a release has just been published`
-2. **言い直した対案。** `instead of ...` / `in place of ...` / `rather than ...` で、選ばれない側をもう一度言っているだけの句。
+2. **言い直した対案。** `instead of ...` / `rather than ...` で、選ばれない側をもう一度言っているだけの句。選ばれない側が一つしか無い場合に限る。
    - `may stay local instead of being pushed to the linked branch` → `may stay local`
    - `kept or removed on impression rather than behavior` → `kept or removed on impression`
 3. **Provides の重複。** 条件の列が既に名指しているものを、Provides がもう一度挙げている部分。
@@ -21,6 +21,8 @@
 **残すのは次のものである。**
 
 - **実行主体を運ぶ句。** `skills/task-subagent-delegation/SKILL.md` の `and must go to a subagent rather than the parent` と `and the parent must fall back to direct execution` は帰結の形をしているが、読み手が親であることを運んでいる。切ると `implementation work is about to start` だけが残り、実装を始める subagent の文脈でも合致する。
+- **位置を運ぶ句。** `skills/evolution-rule-effect-measurement/SKILL.md` の `and whether to raise a measurement before brake 1 must be settled` は帰結の形をしているが、`before brake 1` が「CI green の後、brake 1 の評価者を起こす前」という位置を運んでいる（本文 Position on the self-evolution PR pipeline）。切ると、brake 1 の往復のあとの CI green にも合致する。
+- **対案が複数ありうる中で一つを名指す句。** `skills/operations-on-branch/SKILL.md` の `in place of the branch`。完了条件の代わりになりうるものは一つではなく、この句はローカル検証が何の代わりに扱われるかを特定している（本文 `it does not replace the branch as continuity surface`）。切ると、ブランチと関係の無いローカル検証の場面にも合致する。
 - **場面を狭める修飾。** `and the merge gate is next`（CI green のうち、次がマージ判定であるものに限る）、`and per-commit CI visibility is wanted`、`must be settled by measurement`、`after its human go-sign` など。狭めているかどうかが読み切れない句は残す側に倒す。
 - **二つの半分がどちらも狭めている句。** `subagent capability is unavailable and the parent is executing operations directly`（operations skill 6 本に同文）。前半だけにすると subagent の無い環境で常に成り立つ状態になり、後半だけにすると親が通常行う操作（マージなど）にも合致する。
 - **条件の列に場面が無く、照合の手掛かりだけを担っている語。** PR #2116 の brake 1 で戻した `model-source-check` の guard 名と `model-ambiguity-handling` の `hedge or softener phrasing as the surface tell` と同じ扱い。
@@ -29,7 +31,7 @@
 
 語形だけの圧縮（`has just been verified` → `was just verified` の類）は 3 種のどれでもないので行わない。利得が 30 B に届かない skill は触らない。
 
-issue #2149 の結果: L1 以外の 31 本で `description:` 行の合計 11,659 B → 11,013 B（−646 B）。変更は 10 本、場面数（先頭文を ` / ` で割った数）は 31 本合計で 111 のまま、skill ごとにも一致。
+issue #2149 の結果: L1 以外の 31 本で `description:` 行の合計 11,659 B → 11,102 B（−557 B）。変更は 10 本、場面数（先頭文を ` / ` で割った数）は 31 本合計で 111 のまま、skill ごとにも一致。初めの版は −646 B だったが、上の「位置を運ぶ句」と「対案が複数ありうる中で一つを名指す句」の 2 句は PR #2150 の brake 1 第 1 ラウンド（A-1 / A-2）で場面を広げると指摘され、戻した。
 
 ## Edges
 
@@ -54,7 +56,9 @@ description の短縮はこれで 2 周目にあたる。1 周目（issue #2113 
 
 採用 = 場面を狭めない句（帰結の句、言い直した対案、Provides の重複）だけを切る。
 
-却下 = `and ...` の句を一律に切る。実行主体を運ぶ句と、場面を狭める句が同じ形をしているため、一律に切ると subagent 側での誤発火と場面の拡大が起きる。
+却下 = `and ...` の句を一律に切る。実行主体や位置を運ぶ句と、場面を狭める句が同じ形をしているため、一律に切ると subagent 側での誤発火と場面の拡大が起きる。
+
+却下 = `instead of ...` / `in place of ...` の句を一律に切る。選ばれない側が一つしか無いときは言い直しだが、複数ありうるときは場面の対象を特定している。
 
 却下 = 語形の圧縮で利得を積む。場面は変わらないが、切る対象の 3 種のどれでもなく、`evolution-decision-structure-write` のように adapter が description を発火場面の単一ソースとして名指している行では、言い換えそのものが差分の読み手に確認を強いる。
 
