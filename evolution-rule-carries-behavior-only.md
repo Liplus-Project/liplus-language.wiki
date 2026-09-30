@@ -29,7 +29,7 @@ issue #2140 で 3,943 B → 1,752 B（−2,191 B、−55.6%）。1 周目（理�
 - **`Threshold values and concrete detection logic belong to the adapter.`** `tests/test_on_session_start_observation_surface.py` の docstring がこの文を逐語で引き、3 つの hook の実装コメントと `docs/6.-Adapter.md` がこの委譲を根拠にしきい値を adapter に置いている。しきい値を rule に書き込まない、という編集者の行いを決める文でもある。後半の「本仕様は振る舞いの契約だけを定める」は位置づけなので外した。
 - **Evolution Axis Separation の 3 つの行い。** L1 のランタイム不変条件を L2 で再定義しない、蒸留したパターンは issue body へ外部化し Li+ 仕様の改善は直接編集ではなく issue で提案する、Li+ ソース更新は標準のパイプラインを通り運用ルールを迂回しない。どれも禁止か行いで、他の常時ロード面に同じ文は無い（`rules/task/task.md` の `primary externalization destination = issue` は独立判断の外部化についての文で、蒸留したパターンは射程外）。
 - **Surfacing は昇格ではなく、昇格判断は distill → reflect → L1 Update Gating を通り、永続化ティアリングを迂回しない。** surface された候補をそのまま昇格させる取り違えを止める文。
-- **`## Evolution Layer` 節そのもの。** issue #2140 の制約（見出し名は変えない）に従い、ループの段の定義（`skills/evolution-loop/SKILL.md`）と起動権限・brake（`rules/evolution/initiator-autonomy.md`）への 1 行の転送点として残した。`memory-entry-format-rule-carries-behavior-only` が他ファイルから名指される節を 1 行の転送点として残したのと同型。
+- **`## Evolution Layer` 節そのもの。** issue #2140 の制約（見出し名は変えない）に従い、ループの段の定義（`skills/evolution-loop/SKILL.md`）と起動権限・brake（`rules/evolution/initiator-autonomy.md`）への 1 行の転送点として残した。**この 1 行は見出しを残すための最小の本文であり、振る舞いではない。** `skills/evolution-loop/SKILL.md` は description 一致で自動起動し、`initiator-autonomy.md` と `Evolution_Initiator_Autonomy` は常時ロードなので、この行が無くてもどの場面でも読み手の行いも時期も変わらない（Application-moment sentence を書けない行）。本文に置く理由は見出しの保持だけで、見出しを外す判断が別に下りたときは、この行も一緒に外してよい。その場合は `docs/K.-Source-File-Format.md` の tag 例の行と `docs/2.-Evolution.md` の always-on ファイル表の「Evolution Layer = …」を同じ PR で外す（PR #2142 brake 1 round 1 の所見、修正案 A を採用）。`memory-entry-format-rule-carries-behavior-only` が他ファイルから名指される節を 1 行の転送点として残したのと同型。
 
 ### 追随した面
 
