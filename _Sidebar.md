@@ -149,3 +149,4 @@
 - [CLAUDE.md の常時ロード本文は振る舞いのみ、位置づけ・読込の説明・常時ロード面の写しは持たない](claude-adapter-carries-behavior-only)
 - [initiator-autonomy の場面に限られる記述は、brake 1 の skill へ](initiator-autonomy-moment-scoped-sections-move-to-skill)
 - [skill description の詰めは、場面を狭めない句だけを切る](skill-description-tightening-cuts-non-narrowing-phrases)
+- [L1 の 5 本の 2 周目は内側の写しと位置づけの説明を外し、書く規律は常時ロードに残す](l1-five-rules-cut-inner-duplicates-keep-write-discipline)
