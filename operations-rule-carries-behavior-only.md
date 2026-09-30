@@ -16,8 +16,8 @@ PR #2129（issue #2127）で 11,100 B → 9,134 B（−1,966 B、−17.7%）。1
 |---|---|
 | `## Operations Layer` の Layer Position（`Layer =` / `Requires =` / `Load timing =` / `Read when:`）、Foregrounds、Reads through | frontmatter（`layer: L4-operations`、`alwaysApply: true`）、`docs/4.-Operations.md` 冒頭の層境界の段落。`main-agent-procedures-carry-behavior-only` が `## Position` を外したのと同型で、新しい置き場は作らない |
 | 同節の `[TRIGGER_INDEX]` | `docs/4.-Operations.md`「イベント駆動トリガー」表（元の索引より行が多い） |
-| Operations Label の「label は AI の可読性とフィルタリングのため」 | `rules/task/task.md` Autonomy、`docs/4.-Operations.md` ラベル運用の責務 |
-| Operations Label の `### Marker`（`promotion`） | `rules/task/task.md` の Marker（同じ定義。閾値へのポインタも持つ） |
+| Operations Label の「label は AI の可読性とフィルタリングのため」 | `docs/4.-Operations.md` ラベル運用の責務。`rules/task/task.md` Autonomy も #2136 で外れ、理由は `task-rule-carries-behavior-only` が持つ |
+| Operations Label の `### Marker`（`promotion`） | `rules/task/task.md` の Marker（同じ定義）。閾値へのポインタは #2136 で外れ、`rules/evolution/promotion-judgment.md` Issue Creation Metadata が marker を自身で名指す |
 | Post-L1 の Invocation anchor の理由句（実行主体がメインで operations skill はメインに発火しない） | `operations-adapter-bodies-carry-behavior-only`（1 周目で記録済み）、`docs/4.-Operations.md` L1 節 |
 | Post-L1 の `within ~5 min inside that session`（観測セットの見出し） | 同じ節の Start point |
 | Post-L1 Separation の各軸の時期の括弧句 | `docs/4.-Operations.md` L1 節「既存の観測軸との分離」 |
