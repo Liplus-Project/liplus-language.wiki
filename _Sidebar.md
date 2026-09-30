@@ -144,3 +144,4 @@
 - [execution-mode.md の常時ロード本文は、マトリクスを言い直さず、他の常時ロード面の写しも持たない](execution-mode-rule-carries-behavior-only)
 - [task.md の常時ロード本文は issue とラベルの行いだけを持ち、写しと層の説明は持たない](task-rule-carries-behavior-only)
 - [main-agent-procedures の場面に限られる手順は、名指しが届く skill へ](main-agent-procedures-moment-scoped-procedures-move-to-skills)
+- [evolution.md の常時ロード本文は振る舞いのみ、レイヤーの位置づけと他面の写しは持たない](evolution-rule-carries-behavior-only)
