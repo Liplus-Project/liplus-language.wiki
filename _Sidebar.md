@@ -152,3 +152,4 @@
 - [L1 の 5 本の 2 周目は内側の写しと位置づけの説明を外し、書く規律は常時ロードに残す](l1-five-rules-cut-inner-duplicates-keep-write-discipline)
 - [subtractive-structural-beauty と trigger-check-gate の常時ロード本文は振る舞いのみ、言い直し・位置づけ・他所の再掲は持たない](structural-beauty-and-trigger-gate-rules-carry-behavior-only)
 - [absolute.md の常時ロード本文は振る舞いのみ、Name prefix scope の言い直し・位置づけは持たない](absolute-name-prefix-scope-carries-behavior-only)
+- [サブエージェント起動の着地点の目安と数値の出典](subagent-spawn-cost-anchors-benchmark-basis)
