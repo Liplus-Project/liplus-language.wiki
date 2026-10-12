@@ -107,7 +107,7 @@ api モードが clone モードと違うのはソースの取得元だけであ
      `git clone {LI_PLUS_REPO} {workspace_root}/{repo_dir}`
      実行する literal はこれのみで、フラグを追加しない。この後に対象タグへの checkout を続けない：下の手順 3 は clone の object database からタグを直接読むため、`git clone` が残す checked-out branch が何であってもソース解決には無関係であり、そのまま触れない。手順 3 へ進む
    - 存在する → `fetch --tags` を実行し:
-     a. clone が branch を fetch できるかを確認する。`git -C {workspace_root}/{repo_dir} config --get-all remote.origin.fetch` が、source 側を `refs/heads/` 以下に持つ refspec を最低 1 本保持していること。1 本も無い clone でも tag は解決するため、直前の `fetch --tags` は成功したまま branch はどれも動かず、後続の素の `git fetch origin` もエラーではなく no-op として成功する。無い場合は人間にその事実を名指し、代償も名指す（ローカル branch が永久に進まないため、ローカル branch から生やした worktree やビルドは古い木から取られる）。**検出のみ**であり、refspec の追加も re-clone も行わず、中断もしない（手順 3 へ続行する）。修理は人間の側にある（共有されたローカル git state を書き換えるため、エージェントが独断で踏まない）。同じ条件は on-session-start hook が毎セッション surface しており、その状態に留まる clone はそこで報告され続ける。載せ先と、それが `LI_PLUS_UPDATE_STATUS` でない理由は `rules/evolution/cold-start-synthesis.md` の Clone Branch Fetch Surface 節
+     a. clone が branch を fetch できるかを確認する。`git -C {workspace_root}/{repo_dir} config --get-all remote.origin.fetch` が、source 側を `refs/heads/` 以下に持つ refspec を最低 1 本保持していること。1 本も無い clone でも tag は解決するため、直前の `fetch --tags` は成功したまま branch はどれも動かず、後続の素の `git fetch origin` もエラーではなく no-op として成功する。無い場合は人間にその事実を名指し、代償も名指す（ローカル branch が永久に進まないため、ローカル branch から生やした worktree やビルドは古い木から取られる）。**検出のみ**であり、refspec の追加も re-clone も行わず、中断もしない（手順 3 へ続行する）。修理は人間の側にある（共有されたローカル git state を書き換えるため、エージェントが独断で踏まない）。同じ条件は on-session-start hook が毎セッション surface しており、その状態に留まる clone はそこで報告され続ける。載せ先と、それが `LI_PLUS_UPDATE_STATUS` でない理由は [2. Evolution](2.-Evolution#cold-start-synthesis起動時の状態合成) の Cold-start Synthesis 節（Clone Branch Fetch Surface とフックの出力契約）
    この手順のあと HEAD が何であるか——branch に attach しているか、別タグで detached か、他セッションの操作の途中か——は、確認も分岐もしない。手順 3 は `{target_tag}` を object database から直接読み、working tree にも HEAD にも依存せず、干渉もしない。旧来の attached-HEAD STOP と、現在タグ／対象タグの比較（`checkout {target_tag}` の実行可否をここで判定していた部分）は、判定すべき HEAD 移動そのものが手順 3 では発生しなくなったため、判定先を失って両方とも削除した。
 3. `{target_tag}` の tree を、clone の HEAD にも working tree にも触れずに読み取り専用で取得する:
    `git -C {workspace_root}/{repo_dir} archive {target_tag} | tar -x -C {resolved_source_root}`
@@ -216,7 +216,7 @@ api モードが clone モードと違うのはソースの取得元だけであ
 - `LI_PLUS_REPO/adapter/claude/agents/` が存在しない場合は本サブフェーズ全体をスキップ（adapter に subagent 定義がない／codex 等の非 claude adapter は影響を受けない）
 - `{workspace_root}/.claude/agents/` が存在しなければ作成する
 - 生成内容中の `{LI_PLUS_TAG}` は Phase 3 で解決したターゲットタグへ置換する
-- **所有の境界:** agent ファイルは 2 種類の内容を同時に運ぶ。Li+ が判定基準として所有する本文（評価者の判定基準とその任務の射程）と、その周囲にあるユーザーのランタイムインスタンス（frontmatter の `name` / `description` / `tools` / `model`、およびユーザーが足した記述）である。ファイル単位の所有はどちらか一方しか選べず、どちらを選んでも他方を取り違える — Create-only はマージ済みの基準変更を既存ワークスペースから締め出し、ファイル全体の上書きはインスタンスを破壊する。`Li+ BEGIN` / `Li+ END` 区画は境界をファイルの内側へ移し、両方を成立させる。区画が覆うのは prompt 本文のみで、frontmatter は区画外に置く（frontmatter はワークスペースごとのランタイムカスタマイズが載る面であり、加えて Markdown の frontmatter ブロックの前に sentinel 行を置けないため）。**Claude 側で受容した代償:** frontmatter 以降がそのまま subagent の system prompt になり、Markdown には host が除去するコメント形式が無いため、sentinel 2 行は prompt の内側に入る。Codex 側にこの代償は無い（sentinel は `developer_instructions` 文字列の外の TOML コメントであり、パーサが落とす）。prompt に入る inert な 2 行は Markdown 側で伝播を得るための対価であり、これを避ける唯一の代替は当該ポートに区画を持たないことである
+- **所有の境界:** agent ファイルは 2 種類の内容を同時に運ぶ。Li+ が判定基準として所有する本文（評価者の判定基準とその任務の射程）と、その周囲にあるユーザーのランタイムインスタンス（frontmatter の `name` / `description` / `tools` / `model`、およびユーザーが足した記述）である。ファイル単位の所有はどちらか一方しか選べず、どちらを選んでも他方を取り違える — Create-only はマージ済みの基準変更を既存ワークスペースから締め出し、ファイル全体の上書きはインスタンスを破壊する。`Li+ BEGIN` / `Li+ END` 区画は境界をファイルの内側へ移し、両方を成立させる。区画が覆うのは prompt 本文のみで、frontmatter は区画外に置く（frontmatter はワークスペースごとのランタイムカスタマイズが載る面であり、加えて Markdown の frontmatter ブロックの前に sentinel 行を置けないため）。**Claude 側で受容した代償:** frontmatter 以降がそのまま subagent の system prompt になり、Markdown には host が除去するコメント形式が無いため、sentinel 2 行は prompt の内側に入る。prompt に入る inert な 2 行は Markdown 側で伝播を得るための対価であり、これを避ける唯一の代替は当該ポートに区画を持たないことである
 - **どのソースが区画を持つかは列挙ではなく基準で決める。** 順に 2 つ問う:
   1. **そのファイルは、ユーザーの instance ではなく Li+ の判定基準として所有する本文を運んでいるか。** No → Create-only。基準がこの問いのどちら側にも置けないファイルも Create-only を既定とする
   2. **その本文を、ユーザー所有の内容を巻き込まずに 1 つの連続区画で覆えるか。** Yes → 区画を持つ。No（2 種類が交互に並ぶ）→ Create-only とし、そのファイルの伝播欠落は開いたまま残す。交互配置をまたぐ幅の区画はユーザーの内容を飲み込み、それは区画が防ぐために存在する失敗そのものである。問い 1 だけでは混在ファイルは決まらず、決まると読むと逆の答えが出る
@@ -237,20 +237,43 @@ api モードが clone モードと違うのはソースの取得元だけであ
 
 ### Phase 4 codex: Codex 統合
 
-Codex ホストでは Phase 4 claude branch と同型に adapter / skills / hooks / agents を生成する（#1502 実機検証済みの Codex 配置）。
+Codex ホストでは Phase 4 claude branch と同型に adapter / rules / skills / hooks を生成する（#1502 実機検証済みの Codex 配置）。agents だけは生成しない。
 
 - skill は `.agents/skills/<name>/SKILL.md` に配置（Codex ネイティブの `description` 自動発火、**trust 不要**）
-- 常時 rules には Codex 側のフォルダ相当が無いため、SessionStart hook が LI_PLUS_REPO clone から `rules/**/*.md` を読み `additionalContext` で注入する（`.codex/hooks/on-session-start`）。旧 branch の「bootstrap で rules を直接読む」ステップは廃止
+- 常時 rules には Codex 側のフォルダ相当が無いため、SessionStart hook が導入済み `.codex/rules/**/*.md` を読み `additionalContext` で注入する（`.codex/hooks/on-session-start`）。旧 branch の「bootstrap で rules を直接読む」ステップは廃止
 - hook は `.codex/hooks/`（`*.ps1` が Windows ネイティブ主経路 + `*.sh` POSIX フォールバック）に配置し、`.codex/hooks.json` で登録
-- subagent（Codex "agents"）は `.codex/agents/*.toml` に配置
+- subagent の定義ファイルは置かない。Codex の子は組み込みエージェントとして spawn し、役割の説明は spawn プロンプトが、`model` と `reasoning_effort` は spawn 呼び出しが運ぶ（#2176）。本 branch は `.codex/agents/` に何も書かず、何も消さない。以前の build が置いた `implementer.toml` / `brake-evaluator.toml` / `dialogue-evaluator.toml` は既存ワークスペースに残るが、どの spawn も名指さないため不活性である。片付けはそのワークスペースを運用する人の手に残る
 
 **Codex hook trust 前提条件（ユーザーへ明示）:** Codex の hook は実行前に一度だけ GUI trust が必要（Codex App → 設定 → フック → 当該プロジェクト → 信頼する）。build が hook 本体を変えるたびに再 trust が必要（trust は内容ハッシュ単位）。trust 前は SessionStart の rules 注入と毎ターンの gate 再注入が無音で何もしない。bootstrap は hook ファイルを書くが trust は付与できないため、Phase 6 完了報告で GUI trust を案内する。詳細は [D. Installation](D.-Installation) を参照。
+
+**4x.0. アダプター置換前のキャラ保持**
+
+- 最初に `.codex/output-styles` と project `[liplus] output_style` を検証する。選択未設定＋フォルダありは `character_instance`、標準欠落は明示失敗。両方なしだけ legacy。検証済み file/false は gate を満たし、以下の native 既定追加を実行しない。共通指示を保持し有効 native persona の併置を移行前に解決する。
+- 以下の native 手順は legacy mode に限る。file mode の再更新で利用者 style を生成し直さない。
+
+- 実効 `developer_instructions` と明示的 opt-out を先に確認し、CLI・trusted project・選択 profile・user・managed/system の設定を解決する。profile の選択・形式・trust は変更しない（公式資料と版差は `adapter/codex/character-config.md`）
+- 旧 AGENTS.md の `[Character_Instance]` を区画置換・tag 一致スキップより先に読む。一意な sentinel と Responsibilities 境界の内側ならカスタム literal 全文を保存。境界が曖昧・legacy 無 sentinel・TOML 無効・実効設定未解決なら 4x.1 を止め、既存の legacy 判断手順へ戻る
+- Python 3.11+ `scripts/migrate_codex_character.py --agents <workspace>/AGENTS.md --config <workspace>/.codex/config.toml --native-state absent|present|disabled` の既定は read-only plan。既存キャラと opt-out を優先し、設定を書き換えない。キャラ不在なら初回・再更新とも Lin/Lay の opt-in を提案。既存キャラと明示 opt-out は保持する
+- 初回には Li+ 区画のない通常の既存 AGENTS.md も含む。旧 literal の不在や空の指示値は単なる不在であり、明示 opt-out と判断しない。sentinel 境界が曖昧なら 4x.1 を止める。既存 native 設定／opt-out を保持する分岐より先に境界を検査する
+- 既存 config の共通指示への追記は差分提示・承認後に `--apply --approve-existing` で保存。新規への opt-in は `--apply`。旧 AGENTS.md と変更する既存 config を一意名でバイト忠実にバックアップ。保存・read-back に失敗したら config を復旧し、旧区画を保持する。保存した TOML・共通指示・literal（または実効ネイティブ設定 / opt-out）を検証してから 4x.1 へ進む。helper 不在時も同じ保存判断を手動で行う
+- target に root の指示キーが無い場合は、実効設定から継承された共通指示も保持する。private UTF-8 file の `--inherited-instructions <file>` で helper へ渡し、使用後に削除する。指示本文を command line や report に出さない
+
+**4x.0s. project output-style の一回移行**
+
+- 正本は `Li+update.md` 4x.0s、API は `adapter/codex/character-config.md`。利用者所有の `.codex/output-styles/<name>.md` と選択名だけを持つ project config を導入する。`scripts/migrate_codex_output_style.py` は private file に保存された承認済み一意 persona 境界を保存し、common/無関係な設定・encoding を保持する。既定は read-only、`--apply --approve-existing` で明示適用、byte backup・同時変更 guard・read-back・失敗復旧・再適用 no-op を行う。
+- 既存 style を上書きしない。明示 `--use-existing-style` は既存本文を検証して保持し、旧 inline だけを backup 後に除去する。空 common は空キーを残す。個別承認した local config のみ `--remove` で指定し、account 保存は `--preserve-selection` で project 選択を保持する。global/profile を自動走査編集しない。
+- Claude 共有リンクは環境移行時に既存内容保護の上で作る。GUI trust・CLI startup/resume・Pullcept 実経路は source CI と別の完了証拠である。
 
 **4x.1. アダプターの bootstrap**
 
 - target = `{workspace_root}/AGENTS.md`, source = `adapter/codex/AGENTS.md`
 - sentinel 判定ロジックは 4c.1 と同一（存在しなければ新規、sentinel ありタグ一致でスキップ、不一致で section 差し替え、sentinel なしでユーザー確認）。差し替え時の legacy webhook trailer migration も4c.1と同一で、旧 section が heading を持たない時だけ、連続する byte-exact legacy trailer を `Li+ END` 直後から除去し、canonical sentinel 外のユーザー作成 suffix を保持する
-- 32 KiB 上限: ルートの AGENTS.md は最小コア（identity / character / 起動契約）のみを保持。rules 全体は 4x.3 の SessionStart hook 注入で届くため inline しない（Codex の `project_doc_max_bytes` 既定 32 KiB を超えないため）
+- 生成 AGENTS.md にキャラ定義・代替項目・参照リンクを残さない。ネイティブ設定は利用者所有のまま更新で再生成しない
+- 32 KiB 上限: ルートの AGENTS.md は最小コア（identity / 起動契約）のみを保持。rules 全体は 4x.3 の SessionStart hook 注入で届くため inline しない（Codex の `project_doc_max_bytes` 既定 32 KiB を超えないため）
+
+**4x.1r. `.codex/rules/` の導入**
+
+- 正本は `Li+update.md` 4x.1r。タグ解決した source の helper を実行し、style/disabled または legacy native 保存確認後に character_Instance.md を除く rules をコピーする。所有 manifest に従って更新・stale 削除し、無関係な追加 md と native execution-policy を保持する。既定は read-only plan、書込前 backup と読戻し・失敗時復旧を行う。
 
 **4x.2. `.agents/skills/` ファイル生成（flat ディレクトリミラー）**
 
@@ -264,6 +287,7 @@ Codex ホストでは Phase 4 claude branch と同型に adapter / skills / hook
 - ソースファイル:
   - `adapter/codex/hooks-config.md` — `.codex/hooks.json` の JSON ブロックをリテラルで保持（`config.toml [hooks]` 代替スニペットも併記）
   - `adapter/codex/hooks/*.ps1`（Windows ネイティブ主経路）+ `adapter/codex/hooks/*.sh`（POSIX フォールバック）
+  - Python >=3.11 の `scripts/codex_output_style.py` を `.codex/hooks/codex-output-style.py` として byte-faithful 導入・内容更新する。独立 SessionStart handler の `additionalContextLimit: 0` と helper の 128 KiB 出力上限を使う。既存 rules context limit と他 handler を保持し、hook body 更新後は GUI trust を再確認する。resolve 成功だけで trust 済みとしない。
 - **`.ps1` のバイト忠実コピー（重要）:** `.ps1` は BOM 付き UTF-8（先頭 3 バイト `EF BB BF`）。これを呼び出す Windows PowerShell 5.1 は BOM 無しの非 ASCII `.ps1` を誤読する。`.ps1` は生バイトでコピーし、BOM を剥がす / 付け直す / 改行を書き換えるテキスト変換を通さない。インストール後、各 `.ps1` が `EF BB BF` で始まることを検証する（`.sh` は BOM 無し LF 終端 UTF-8、こちらもそのままコピー）
 - hook 本体の `{LI_PLUS_TAG}` 置換: `# Source: ... ({LI_PLUS_TAG})` 行の token を解決済みターゲットタグへ置換。BOM とその他バイトを保つためバイトレベルの token 置換で行う（token は ASCII、置換は先頭 BOM に触れない）
 - `.codex/hooks.json` の `{WORKSPACE_ROOT}` 置換: Codex の hook は絶対パスが必要（`$CLAUDE_PROJECT_DIR` 相当が無い）。`.codex/hooks.json` 内の `{WORKSPACE_ROOT}` をすべて絶対 workspace パスへ置換。スペースを含むパスは quote（テンプレートは `-File` 引数を既に quote 済み）
@@ -292,23 +316,6 @@ Codex ホストでは Phase 4 claude branch と同型に adapter / skills / hook
   ```
 
 - このステップは冪等
-
-**4x.5. `.codex/agents/` ファイル生成（sentinel 区画ミラー）**
-
-- 4c.6 と同型（所有の境界、区画を持つかの基準、3 分岐の区画判定はすべて同じ）だが、Codex agents は `.codex/agents/*.toml`（TOML）であり、sentinel は HTML コメントではなく TOML コメント記法（`# --- Li+ BEGIN (<tag>) ---` / `# --- Li+ END ---`）で書く。本面では区画が覆うのは `developer_instructions` の代入であり、インスタンス側フィールド（`name` / `description` / `sandbox_mode` と、ローカルに保持された場合の `model_reasoning_effort`）は Claude 側の frontmatter と同じく区画外に置く
-- `LI_PLUS_REPO/adapter/codex/agents/` が存在しなければ本サブフェーズ全体をスキップ
-- `{workspace_root}/.codex/agents/` が存在しなければ作成
-- `LI_PLUS_REPO/adapter/codex/agents/` 直下の `*.toml` 各ファイルについて（FLAT）:
-  - target = `{workspace_root}/.codex/agents/<filename>.toml`
-  - 下のタグ一致判定より先に、per-launch effort への one-time migration を実行する。対象は既知のファイル名と旧既定値の組だけである：`implementer.toml` の `model_reasoning_effort = "high"`、`dialogue-evaluator.toml` の `model_reasoning_effort = "high"`、`brake-evaluator.toml` の `model_reasoning_effort = "medium"`。render 済み source に top-level `model_reasoning_effort` assignment が無い場合だけ migration を走らせる。target の top-level assignment line を byte で読み、assignment がちょうど1件で、その完全な行が対応する ASCII literal と一致する場合だけ、その行自身の LF または CRLF terminator ごと削除する。owned region のタグが既に一致していても旧 override を残さないため、migration はタグ判定より先に置く。2回目は assignment が無く何も変更しない
-  - ファイル名が対象外、値または spacing が異なる、assignment が複数ある場合は target を byte-for-byte で保存する。これらはユーザーの custom 値である可能性があり、配布済み旧既定値とは帰属できない。他の instance fields は常に保存する。この migration だけが branch b の区画外逐語保存の例外であり、agent file の削除も stale-removal の拡張も行わない
-  - 生成内容中の `{LI_PLUS_TAG}` を解決済みターゲットタグへ置換する。区画を持つソースでは sentinel がそのファイル唯一のタグ担持者であり、区画を持たないソースは `# Source: ... ({LI_PLUS_TAG})` 行にタグを持つ。区画を持つファイルが区画外にもう 1 つタグを持ってはならない — タグ更新で書き換わるのは区画だけであり、区画外のタグはインストール時点で凍結して実体と食い違うバージョンを表示する
-  - **sentinel を持たないソース（Create-only）:** target が存在しなければ生成内容を書き、存在すればスキップ（ユーザーカスタマイズを保持）
-  - **sentinel を持つソース — 区画判定:**
-    - a. target が存在しない → 生成内容を書く
-    - b. target が存在し `Li+ BEGIN` を含む → sentinel のタグを抽出。現ターゲットタグと一致すればスキップ、異なる／欠落していれば `Li+ BEGIN`〜`Li+ END`（両端含む）をソース側の区画で置換し、上の migration 後に残る区画外（ヘッダコメント、他のインスタンス側フィールド、下にユーザーが足した記述）はそのまま保持する
-    - c. target が存在するが `Li+ BEGIN` を含まない → ユーザーへ確認：再生成かスキップか。区画導入以前のインストールはすべてこの状態から入る。確認の内容と帰結は 4c.6 と同じ
-- stale 削除はしない。4c.6 と同じ条件であり、Li+ ソース側が削除された target も含む
 
 注意: bootstrap は次回セッションから有効、かつ一度きりの Codex GUI hook trust が前提（4x 冒頭）。現セッションは Li+config.md の実行で継続。trust 付与までは rules 注入と毎ターンの gate は走らない
 
