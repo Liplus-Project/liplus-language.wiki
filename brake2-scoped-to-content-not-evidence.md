@@ -21,7 +21,6 @@ brake 2 の評価者が criterion 1 を適用するとき、判定対象は何�
 
 ## Edges
 
-- **superseded by** [`brake2-removal-l1-gate-unified-on-brake1`](https://github.com/Liplus-Project/liplus-language/wiki/brake2-removal-l1-gate-unified-on-brake1) — brake 2 の廃止（#1808）。本 entry の判断が前提にしていた brake 2 という座そのものが無くなった
 - **depends on** [`l1-brake2-root-criteria-evaluator`](https://github.com/Liplus-Project/liplus-language/wiki/l1-brake2-root-criteria-evaluator) — brake 2 の座を専用プロンプト評価者へ移した判断が前提。評価者が root criteria のみで判定し他所から軸を借りないという同 entry の設計が、本 entry の出発点（ゲートは適用する機構であって解釈する機構ではない）そのものである。
 - **depends on** [`brake1-operational-copy-target-conditional`](https://github.com/Liplus-Project/liplus-language/wiki/brake1-operational-copy-target-conditional) — 本 PR の実施順序は同 entry の判定基準（draft が評価者の観測面に注入コンテキストとして届くか）を custom agent へ適用して組んだ。適用の結果は下記「未決の論点」を参照。
 - **relates to** [`brake2-deviation-overridden-by-human`](https://github.com/Liplus-Project/liplus-language/wiki/brake2-deviation-overridden-by-human) — 本 entry の観測元である PR #1738 は、その DEVIATION を Master が上書きして merge した事例。上書きは逸脱を消さないため論点が残り、それが #1739 になった。上書きの可否は同 entry、上書きされた判定基準そのものの当否は本 entry。

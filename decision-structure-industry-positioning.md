@@ -19,7 +19,7 @@ ADR (Architecture Decision Record) の派生としては説明しない。両者
 ## Edges
 
 - **depends on**: [[decision-structure-rename-rationale]] - リネーム + state 形 / refactor framing 採用を前提とする判断
-- **clarifies**: [[decision-structure-rename-rationale]] - 同 entry が確立した state-form framing を industry vocabulary 上に locate する補完軸 (forward-link で graph 一貫性維持)
+- **relates to** [`decision-structure-rename-rationale`](https://github.com/Liplus-Project/liplus-language/wiki/decision-structure-rename-rationale) - 同 entry が確立した state-form framing を industry vocabulary 上に locate する補完軸 (forward-link で graph 一貫性維持)
 
 ## 背景
 

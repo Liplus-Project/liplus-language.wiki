@@ -20,7 +20,6 @@ DEVIATION が substitute しているのは**人間の承認**であって人間
 
 ## Edges
 
-- **superseded by** [`brake2-removal-l1-gate-unified-on-brake1`](https://github.com/Liplus-Project/liplus-language/wiki/brake2-removal-l1-gate-unified-on-brake1) — brake 2 の廃止（#1808）。本 entry の判断が前提にしていた brake 2 という座そのものが無くなった
 - **depends on** [`l1-brake2-root-criteria-evaluator`](https://github.com/Liplus-Project/liplus-language/wiki/l1-brake2-root-criteria-evaluator) — brake 2 の座を人間レビューから根本評価基準の専用プロンプトへ移した判断が前提。その entry が「PASS は人間承認の代替」と定めたことが、本 entry の「代替されたのは承認であって判断ではない」という読みの根拠になる。
 - **relates to** [`li-plus-always-on-footprint-load-bearing`](https://github.com/Liplus-Project/liplus-language/wiki/li-plus-always-on-footprint-load-bearing) — 同 entry の却下理由 3(b) は、上書きで撤去された Subtraction safeguards 節に保護根拠を預けていた。根拠は不可逆性そのものへ置き直され、結論は動いていない。
 - **relates to** [`master-verification-at-runtime-not-spec`](https://github.com/Liplus-Project/liplus-language/wiki/master-verification-at-runtime-not-spec) — 上書きの正当性は spec の議論ではなく実機挙動で確定する、という軸で接続する。

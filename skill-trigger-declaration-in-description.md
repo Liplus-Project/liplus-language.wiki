@@ -21,7 +21,7 @@ skill の発火条件（いつ invoke されるべきか）の記述形式を統
 ## Edges
 
 - supersede / conflict edge なし。
-- **隣接**: [`li-plus-always-on-footprint-load-bearing`](li-plus-always-on-footprint-load-bearing) — always-on footprint を rules + adapter `CLAUDE.md` + output-style（実測 ~21,500 tok）で測り「安全な圧縮余地は枯渇」と結論している。本 entry は**同 entry が測っていない第4の always-on 面**を追加する: skill listing（`description` 合計 10,224 字 / 38本）。listing 予算はコンテキスト窓の 1% で、溢れると**呼び出し頻度の低い skill の description から黙って落とされる**（Claude Code 仕様）。圧縮判断そのものは同 entry の結論を変えない（本 entry は形式の話であり削減の話ではない）が、**skill 本数が増える変更は listing 圧を上げる**という副作用軸を新設する。
+- **relates to** [`li-plus-always-on-footprint-load-bearing`](li-plus-always-on-footprint-load-bearing) — always-on footprint を rules + adapter `CLAUDE.md` + output-style（実測 ~21,500 tok）で測り「安全な圧縮余地は枯渇」と結論している。本 entry は**同 entry が測っていない第4の always-on 面**を追加する: skill listing（`description` 合計 10,224 字 / 38本）。listing 予算はコンテキスト窓の 1% で、溢れると**呼び出し頻度の低い skill の description から黙って落とされる**（Claude Code 仕様）。圧縮判断そのものは同 entry の結論を変えない（本 entry は形式の話であり削減の話ではない）が、**skill 本数が増える変更は listing 圧を上げる**という副作用軸を新設する。
 - **depends on（外部前提）**: Agent Skills オープン標準が `when_to_use` を採用しないこと。標準側が将来これを取り込めば案 C は再評価対象。
 
 ## Background
