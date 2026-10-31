@@ -8,9 +8,11 @@
 
 **実装は常に subagent へ委譲する。親は実装しない。** 適用範囲は Li+ 全体（`LI_PLUS_REPO` の自己進化 PR も、`USER_REPO<N>` のユーザーリポジトリも同じ）。差分の大きさによる例外を置かない。
 
-親が保持するのは委譲の判断、brake 1 / brake 2 の判定、セルフレビュー、マージ判断。委譲された subagent は `skills/operations-on-pr-review/SKILL.md` の停止条件どおり **PR open + CI green** で停止して報告し、そこから先は親が持つ。
+親が保持するのは委譲の判断、評価者の spawn と著者の再開、セルフレビュー、マージ判断。委譲された subagent は `skills/operations-on-pr-review/SKILL.md` の停止条件どおり **PR open + CI green** で停止して報告し、そこから先は親が持つ。
 
 判断軸は**規則の単純さ**。条件分岐を持つ規則は適用の瞬間に判断を要求し、その判断が毎回その場の感覚に落ちる。
+
+> 現在の状態への注記（2026-11-01）: 本判断の時点（2026-07-28）では、親の保持分は「委譲の判断、brake 1 / brake 2 の判定、セルフレビュー、マージ判断」だった。その後、指摘の裁定は再開した著者へ移り（[`brake-adjudication-by-resumed-author`](https://github.com/Liplus-Project/liplus-language/wiki/brake-adjudication-by-resumed-author)）、brake 2 は廃止された（[`brake2-removal-l1-gate-unified-on-brake1`](https://github.com/Liplus-Project/liplus-language/wiki/brake2-removal-l1-gate-unified-on-brake1)）。実装を委譲する判断そのものは変わっていない。下の「判断の前に確認した反証」「受容した対価」「副次的な効果」にある、親が brake 1 を判定する前提の記述は当時のものとして残す。
 
 ## Edges
 
