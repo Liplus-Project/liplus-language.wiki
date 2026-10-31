@@ -1,5 +1,7 @@
 # 実装委譲エージェントに定義ファイルを与え、effort をそこで固定する判断
 
+> **superseded by（部分）** [`subagent-spawn-cost-anchors-benchmark-basis`](https://github.com/Liplus-Project/liplus-language/wiki/subagent-spawn-cost-anchors-benchmark-basis) — 実装役の effort を定義ファイルで `high` に固定する部分と、`implementer.md` / `implementer.toml` を置く部分は現在の state ではない。定義ファイルは #1972 / PR #1975 で `low` / `medium` / `high` の 3 本へ組み替えられ、Codex 側は #1973 で effort の固定を外し、#2176 で TOML ごと削除された。effort は PR #1984 以降 spawn ごとに親が選び、実装役の起点は low である。定義ファイルの禁止を brake 1 の観測対象へ狭めた判断は現行（`skills/task-subagent-spawn/SKILL.md`）。測定と「マージは配布ではない」の到達点は当時の記録として残す。
+
 ## Question
 
 実装担当サブエージェントの reasoning effort を `high` に固定したい（Master 指示、2026-09-11）。effort はスポーン呼び出しのパラメータに無く、エージェント定義ファイルでしか決まらない。一方 `skills/task-subagent-spawn/SKILL.md` は定義ファイルでの固定を禁じていた。禁止を撤廃するのか、狭めるのか。狭めるなら本文に何を書くのか。

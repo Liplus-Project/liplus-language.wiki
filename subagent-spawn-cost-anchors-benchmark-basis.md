@@ -20,4 +20,5 @@
 
 ## Edges
 
+- **supersedes（部分）** [`implementer-agent-definition-carries-effort`](https://github.com/Liplus-Project/liplus-language/wiki/implementer-agent-definition-carries-effort) — 実装役の effort を `high` に固定する部分を置き換える。同 entry の定義ファイルは先に #1972 / #2176 で消え、PR #1984 で effort は spawn ごとの選択になった。本 entry はその起点を定める。定義ファイルの禁止を brake 1 の観測対象へ狭めた判断は置き換えない。
 - **relates to** [`brake1-evaluator-floor-lowered-to-one`](https://github.com/Liplus-Project/liplus-language/wiki/brake1-evaluator-floor-lowered-to-one) — 評価役の幅と同じく、コストを器具の側で調整する判断
