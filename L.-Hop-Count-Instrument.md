@@ -45,11 +45,11 @@
 
 | ID | 適用瞬間 | 起点 `file:line` | ツール | 文脈内 |
 |---|---|---|---:|---:|
-| S1 | self-evolution PR が CI green → 次に何を走らせるか | `rules/evolution/initiator-autonomy.md:55` | 3 | 0 |
+| S1 | self-evolution PR が CI green → 次に何を走らせるか | `rules/evolution/initiator-autonomy.md:60` | 3 | 0 |
 | S2 | subagent 完了 → 親の次の行動 | `adapter/claude/CLAUDE.md:47` | 1 | 0 |
 | S3 | webhook イベント到着 → 処理と `mark_processed` | `adapter/claude/CLAUDE.md:153` | 2 | 0 |
-| S4 | sub-issue が親の本文範囲を超える | `rules/operations/main-agent-procedures.md:121` | 1 | 0 |
-| S5 | L1 evaluator の判定基準そのもの | `rules/evolution/initiator-autonomy.md:69` | 1 | 0 |
+| S4 | sub-issue が親の本文範囲を超える | `rules/operations/main-agent-procedures.md:119` | 1 | 0 |
+| S5 | L1 evaluator の判定基準そのもの | `rules/evolution/initiator-autonomy.md:68` | 1 | 0 |
 | S6 | patch / minor / major の分類 | `rules/operations/release-version-rule.md:25` | 0 | 0 |
 | S7 | Li+update 実行要否の判定 | `adapter/claude/CLAUDE.md:9` | 0 | 0 |
 | S8 | memory 書き込み直前の persistence 判定 | `adapter/claude/CLAUDE.md:118` | 1 | 1 |
@@ -72,6 +72,7 @@ S2 のみ #1564 実測2 の記録（ツール2 / 文脈内2）と一致しない
 - → `skills/task-subagent-delegation/SKILL.md` Rules `[tool]`
 - → `skills/evolution-parallel-agent-eval/SKILL.md` Procedure `[tool]`
 - 追記（#2146）—— 起点の文（`rules/evolution/initiator-autonomy.md` Merge brake の Position）はこの PR で変わらず、表の行番号だけを更新した。条件 2 の除外面と、往復のあいだの親の分担は `skills/evolution-parallel-agent-eval/SKILL.md` へ移った。この鎖が既に到達する同じ skill なので、ツール跳躍は増えない。
+- 追記（#2201）—— Merge brake 節の各段落にあった参照先と非再掲宣言を節の頭の一つのブロックへ集約した。起点の文と、そこから `skills/operations-on-pr-review/SKILL.md` へ向かう明示ポインタはともに同じ節に残る（ポインタは頭のブロックへ移っただけで、同一ファイル内の移動は跳躍に数えない）。ツール跳躍・文脈内跳躍とも変わらず、表の行番号（S1 / S5）だけを更新した。
 
 **S2** — anchor: `Main agent after subagent completion:`
 - → `skills/task-subagent-delegation/SKILL.md`（CHANGES_REQUESTED の再委譲。同一ファイル内 `adapter/claude/CLAUDE.md:126` の明示ポインタ経由であり、節移動は跳躍に数えない）`[tool]`
@@ -83,14 +84,15 @@ S2 のみ #1564 実測2 の記録（ツール2 / 文脈内2）と一致しない
 **S3** — anchor: `Webhook intake policy and procedures:`
 - → `skills/operations-foreground-webhook-intake/SKILL.md` `[tool]`
 - → `adapter/claude/hooks-settings.md` `[tool]`
-- 非計数 — `rules/operations/operations.md`（`mark_processed` の義務）: 鎖のどこにも明示ポインタがない。`grep -n "operations\.md"` は `skills/operations-foreground-webhook-intake/SKILL.md` / `adapter/claude/hooks-settings.md` とも0件、アンカー（`:200`）が名指すのは skill のみ。計数規則（:14）により除外。なお `mark_processed` の実務リテラル自体は baseline 時点の skill 本体（`:68`）に到達済みで、この参照は追加跳躍を要さない。
-- 追記（#1762）—— baseline 以降、この鎖の到達先は `rules/operations/main-agent-procedures.md` の `## Foreground webhook notification intake` へ移り、skill 側はリダイレクトスタブになった。上の跳躍数は baseline タグ時点の実測なので書き換えない。
+- 非計数 — `rules/operations/operations.md`（`mark_processed` の義務。baseline 時点の所在で、#2188 で `rules/notifications/notifications.md` の `## Delivery shapes` へ移った）: 鎖のどこにも明示ポインタがない。`grep -n "operations\.md"` は `skills/operations-foreground-webhook-intake/SKILL.md` / `adapter/claude/hooks-settings.md` とも0件、アンカー（`:200`）が名指すのは skill のみ。計数規則（:14）により除外。なお `mark_processed` の実務リテラル自体は baseline 時点の skill 本体（`:68`）に到達済みで、この参照は追加跳躍を要さない。
+- 追記（#1762）—— baseline 以降、この鎖の到達先は `rules/operations/main-agent-procedures.md` の `## Foreground webhook notification intake` へ移り、skill 側はリダイレクトスタブになった。さらに #2188 で到達先は `rules/notifications/notifications.md` の同名節へ移った。上の跳躍数は baseline タグ時点の実測なので書き換えない。
 
 **S4** — anchor: `Sub-issue work exceeding parent body literal ... requires dialogue confirm`
 - → `skills/operations-on-sub-issue/SKILL.md` scope-exceed dialogue confirm `[tool]`
 - 追記（#1764）—— baseline 以降、この鎖の到達先は `rules/operations/main-agent-procedures.md` の `## Sub-issue rules` へ移り、skill 側はポインタになった。上の跳躍数は baseline タグ時点の実測なので書き換えない。
 - 差し替え（#2136）—— 旧アンカー `Sub-issue work exceeding parent body literal ... requires dialogue confirm`（`rules/task/task.md`）は、同じ行いを常時ロードで持つ `rules/operations/main-agent-procedures.md` Sub-issue rules の写しとして #2136 で外れた。新アンカーは到達先そのもの `Issue body literal is the scope boundary. ... fire a dialogue confirm`（表の `file:line`）。上の跳躍数は baseline タグ時点の実測なので書き換えない。
 - 追記（#2138）—— アンカー文は `rules/operations/main-agent-procedures.md` Sub-issue rules に文面のまま残る（アンカーの差し替えではない）。閾値、同期集合の carve-out、confirm の形、literal に当たらない発火の禁止、PR レビュー時の発火の却下は `skills/task-sub-issue/SKILL.md` Scope-exceed dialogue confirm へ移り、アンカーの直後の 1 行がそこを名指す。#2136 以降の到達先は常時ロード面の内側（ツール跳躍 0）だったので、confirm を実際に出すまでの経路はツール跳躍が 1 増える（baseline の値 1 と同じ数に戻る）。表の数値は baseline タグ時点の実測なので書き換えない。増分の理由: 発火条件（どの literal を越えたら、どの時点で）は常時ロードに残るので、発火は skill の自動起動の想起に依存しない。skill を開くのは発火すると決めた後、confirm の形と carve-out を読むときだけで、その 1 行が名指す。これらの詳細が要るのは発火の場面だけで、それ以外のすべてのセッションで約 1.5 KB を文脈に載せていた。跳躍先は `task-*` skill なのでメインが開ける。
+- 追記（#2209）—— #1764 で skill 側に残ったポインタ節（`skills/operations-on-sub-issue/SKILL.md` Sub-issue Rules）は #2209 で削除した。経路はアンカーの直後の 1 行が `skills/task-sub-issue/SKILL.md` を名指す形のままで、跳躍数は変わらない。表の数値は baseline タグ時点の実測なので書き換えない。
 
 **S5** — anchor: `brake 2 (L1 only)`
 - → `adapter/claude/agents/l1-gate-eval.md` `[tool]`
