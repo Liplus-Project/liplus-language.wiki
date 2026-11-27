@@ -153,3 +153,4 @@
 - [subtractive-structural-beauty と trigger-check-gate の常時ロード本文は振る舞いのみ、言い直し・位置づけ・他所の再掲は持たない](structural-beauty-and-trigger-gate-rules-carry-behavior-only)
 - [absolute.md の常時ロード本文は振る舞いのみ、Name prefix scope の言い直し・位置づけは持たない](absolute-name-prefix-scope-carries-behavior-only)
 - [サブエージェント起動の着地点の目安と数値の出典](subagent-spawn-cost-anchors-benchmark-basis)
+- [issue のステータス欄で表せる作業状態はステータスが持ち、表せない待機だけをラベルに残す](issue-status-field-carries-work-state)
