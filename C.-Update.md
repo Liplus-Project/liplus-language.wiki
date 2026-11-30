@@ -154,7 +154,7 @@ api モードが clone モードと違うのはソースの取得元だけであ
 - `character_Instance.md` の生成（output-styles slot）:
   - source body = LI_PLUS_REPO/`rules/model/character_Instance.md`（rules-format frontmatter を除去した body 部、codex adapter と共有）
   - target = `{workspace_root}/.claude/output-styles/character_Instance.md`
-  - 付与する output-styles frontmatter: `name: character_Instance` + `description: Lin/Lay character pair binding for human-facing dialogue` + `keep-coding-instructions: true`（このフラグを付与しないと、custom output-style 有効化時に Claude Code 既定のコーディング作法 / TodoWrite / ツール使用ガイダンスが system prompt から除外される。出典: https://code.claude.com/docs/en/output-styles.md）
+  - 付与する output-styles frontmatter: `name: character_Instance` + `description: Lay character binding for human-facing dialogue` + `keep-coding-instructions: true`（このフラグを付与しないと、custom output-style 有効化時に Claude Code 既定のコーディング作法 / TodoWrite / ツール使用ガイダンスが system prompt から除外される。出典: https://code.claude.com/docs/en/output-styles.md）
   - 旧 rules slot からの一回限り migration:
     - 旧 file `{workspace_root}/.claude/rules/model/character_Instance.md` が存在し、かつ target が存在しない場合: 旧 file の body（rules frontmatter 除去後）を読み、output-styles frontmatter + body を target に書き、書き込み成功後に旧 file を削除する（ユーザーカスタマイズを新位置へ保全）
     - 旧 file と target が両方存在する場合: いずれにも触れない（ユーザーが既に migrate 済み or 手動介入したと見なし、現状を保護）
@@ -173,7 +173,7 @@ api モードが clone モードと違うのはソースの取得元だけであ
   - 必要なら subdir を作成
   - ソースをそのままコピー（ソースは既に Claude Code skill frontmatter を含む）
   - ソースタグが一致する場合はスキップ
-- 古い skills の削除: `.claude/skills/` 配下で LI_PLUS_REPO/skills/ に存在しない `<name>/` ディレクトリは再帰削除
+- 古い skills の削除: `.claude/skills/` 配下で LI_PLUS_REPO/skills/ に存在せず、かつ `<name>/SKILL.md` の frontmatter に `layer:` キーを持つ（= Li+ が置いた）`<name>/` ディレクトリは再帰削除。`SKILL.md` を持たない、または frontmatter に `layer:` キーを持たないディレクトリは Li+ のものではないため触れない（ハーネスが生成したスキルやユーザー作成のスキルを残す）
 
 注意: Claude Code の skill 探索は `.claude/skills/` 配下の subdir を辿らない。skill 名は flat 階層で一意である必要があり、レイヤー属性は skill 名の接頭辞規約で表現する（例: `evolution-judgment-learning`）。
 
@@ -191,7 +191,7 @@ api モードが clone モードと違うのはソースの取得元だけであ
   - 既存の `{workspace_root}/.claude/hooks/*.sh` 内のソースタグを確認（例: `# Source: adapter/claude/hooks/on-session-start.sh (build-2026-03-30.14)`）
   - 現在のターゲットタグと一致 → スキップ（最新）
   - 不一致またはタグなし → `adapter/claude/hooks/*.sh` を再コピーし、`{LI_PLUS_TAG}` を現在のターゲットタグへ置換（settings.json は再生成しない）
-- `on-session-start.sh` が Cold-start Synthesis 素材の emitter。stdout はセッション開始コンテキストへ注入される（Claude Code SessionStart 契約）。素材は `rules/evolution/cold-start-synthesis.md` の anchor（H1 preamble のみ）、直近の `docs/Decision-Structure.md` 先頭、`rules/` のパスツリー、最新リリースタグ、open in-progress issue、open な blocker を持つ open issue、self-evaluation 先頭、promotion candidates、self-evolution observation surface（due / overdue）。素材の正本一覧と section key は [6. Adapter — on-session-start.sh](6.-Adapter#on-session-startsh) を参照する。rules / skills / docs から読む素材（cold-start anchor、Decision-Structure 先頭、rules ツリー、promotion candidates の rules / skills 本文キーワード走査）は、clone の working tree ではなく、adapter 自身のインストール済み sentinel タグに固定した LI_PLUS_REPO clone の `git archive` 抽出から読む（sentinel タグが解決できない場合や抽出に失敗した場合は working tree にフォールバック）。api モードでは同じ読み取りを `{workspace_root}/.liplus-extract/{sentinel タグ}/` から行い、無ければ hook が GitHub の tarball から埋める（Phase 3.2 api モード手順 1 と同形）。api モードでは clone が無いことを bootstrap 前とはみなさない。synthesis は hook ではなく Character_Instance を介して AI が行う
+- `on-session-start.sh` が Cold-start Synthesis 素材の emitter。stdout はセッション開始コンテキストへ注入される（Claude Code SessionStart 契約）。素材は `rules/evolution/cold-start-synthesis.md` の anchor（H1 preamble のみ）、直近の `docs/Decision-Structure.md` 先頭、`rules/` のパスツリー、最新リリースタグ、ステータス `In progress` の open issue、open な blocker を持つ open issue、self-evaluation 先頭、promotion candidates、self-evolution observation surface（due / overdue）。素材の正本一覧と section key は [6. Adapter — on-session-start.sh](6.-Adapter#on-session-startsh) を参照する。rules / skills / docs から読む素材（cold-start anchor、Decision-Structure 先頭、rules ツリー、promotion candidates の rules / skills 本文キーワード走査）は、clone の working tree ではなく、adapter 自身のインストール済み sentinel タグに固定した LI_PLUS_REPO clone の `git archive` 抽出から読む（sentinel タグが解決できない場合や抽出に失敗した場合は working tree にフォールバック）。api モードでは同じ読み取りを `{workspace_root}/.liplus-extract/{sentinel タグ}/` から行い、無ければ hook が GitHub の tarball から埋める（Phase 3.2 api モード手順 1 と同形）。api モードでは clone が無いことを bootstrap 前とはみなさない。synthesis は hook ではなく Character_Instance を介して AI が行う
 - `.sh` ファイルには実行権限を付与
 
 **4c.5. cold-start state ディレクトリの準備（diff-only 出力の永続化）**
@@ -253,7 +253,7 @@ Codex ホストでは Phase 4 claude branch と同型に adapter / rules / skill
 
 - 実効 `developer_instructions` と明示的 opt-out を先に確認し、CLI・trusted project・選択 profile・user・managed/system の設定を解決する。profile の選択・形式・trust は変更しない（公式資料と版差は `adapter/codex/character-config.md`）
 - 旧 AGENTS.md の `[Character_Instance]` を区画置換・tag 一致スキップより先に読む。一意な sentinel と Responsibilities 境界の内側ならカスタム literal 全文を保存。境界が曖昧・legacy 無 sentinel・TOML 無効・実効設定未解決なら 4x.1 を止め、既存の legacy 判断手順へ戻る
-- Python 3.11+ `scripts/migrate_codex_character.py --agents <workspace>/AGENTS.md --config <workspace>/.codex/config.toml --native-state absent|present|disabled` の既定は read-only plan。既存キャラと opt-out を優先し、設定を書き換えない。キャラ不在なら初回・再更新とも Lin/Lay の opt-in を提案。既存キャラと明示 opt-out は保持する
+- Python 3.11+ `scripts/migrate_codex_character.py --agents <workspace>/AGENTS.md --config <workspace>/.codex/config.toml --native-state absent|present|disabled` の既定は read-only plan。既存キャラと opt-out を優先し、設定を書き換えない。キャラ不在なら初回・再更新とも Lay の opt-in を提案。既存キャラと明示 opt-out は保持する
 - 初回には Li+ 区画のない通常の既存 AGENTS.md も含む。旧 literal の不在や空の指示値は単なる不在であり、明示 opt-out と判断しない。sentinel 境界が曖昧なら 4x.1 を止める。既存 native 設定／opt-out を保持する分岐より先に境界を検査する
 - 既存 config の共通指示への追記は差分提示・承認後に `--apply --approve-existing` で保存。新規への opt-in は `--apply`。旧 AGENTS.md と変更する既存 config を一意名でバイト忠実にバックアップ。保存・read-back に失敗したら config を復旧し、旧区画を保持する。保存した TOML・共通指示・literal（または実効ネイティブ設定 / opt-out）を検証してから 4x.1 へ進む。helper 不在時も同じ保存判断を手動で行う
 - target に root の指示キーが無い場合は、実効設定から継承された共通指示も保持する。private UTF-8 file の `--inherited-instructions <file>` で helper へ渡し、使用後に削除する。指示本文を command line や report に出さない
@@ -280,7 +280,7 @@ Codex ホストでは Phase 4 claude branch と同型に adapter / rules / skill
 - 4c.3 と同型だが、Codex ネイティブの skill 配置は `.agents/skills/`（`.claude/skills/` ではない）
 - `{workspace_root}/.agents/skills/` が存在しなければ作成
 - LI_PLUS_REPO の `skills/<name>/SKILL.md` を **flat** に走査し、`.agents/skills/<name>/SKILL.md` へそのままコピー（ソースタグ一致でスキップ）
-- 古い skills の削除: `.agents/skills/` 配下で LI_PLUS_REPO/skills/ に存在しない `<name>/` ディレクトリは再帰削除
+- 古い skills の削除: `.agents/skills/` 配下で LI_PLUS_REPO/skills/ に存在せず、かつ `<name>/SKILL.md` の frontmatter に `layer:` キーを持つ（= Li+ が置いた）`<name>/` ディレクトリは再帰削除。判定は 4c.3 と同一で、`SKILL.md` を持たない、または `layer:` キーを持たないディレクトリには触れない
 
 **4x.3. hooks の bootstrap**
 

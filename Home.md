@@ -64,12 +64,22 @@ Li+ source ファイル (`rules/*.md` / `skills/*/SKILL.md`) の構造仕様と�
 
 ---
 
-## 判断構造（抜粋）
+## 運用の考え方（M）
 
-セッションをまたぐ判断知を蓄積する Decision Structure。設計上の分岐で選んだ理由、検証で確定した前提、外部システム依存などを kebab-case トピック名で記録する（順序 prefix なし）。判断ノード（state 形エントリ）と supersede / depend / conflict edge による意味グラフであり、時間順 append-only の履歴ではない。全エントリの index は [Decision Structure](Decision-Structure) を参照。
+個々のルールが「なぜこの形なのか」と全体像を、ルールの文面を写さずに説明する。
 
 | ページ | 内容 |
 |--------|------|
-| [Decision Structure](Decision-Structure) | 判断構造レイヤー Decision Structure の運用ルール |
+| [M. Issue-driven-AI-Development](M.-Issue-driven-AI-Development) | Issue の 4 層（本文 / コメント / Related Issues / 状態）、人間は Milestone で目標を決め AI が Issue を回す分担、知識の置き場と探し方の分離、判断構造 Wiki の位置 |
+
+---
+
+## 判断構造（抜粋）
+
+セッションをまたぐ判断知を #2257 まで蓄積してきた Decision Structure。設計上の分岐で選んだ理由、検証で確定した前提、外部システム依存などを kebab-case トピック名で記録している（順序 prefix なし）。新しい判断は issue のコメントに記録し、既存エントリは読むだけのものとして残る。判断ノード（state 形エントリ）と supersede / depend / conflict edge による意味グラフであり、時間順 append-only の履歴ではない。全エントリの index は [Decision Structure](Decision-Structure) を参照。
+
+| ページ | 内容 |
+|--------|------|
+| [Decision Structure](Decision-Structure) | 判断構造エントリの index |
 | [Layer Reorg Rationale](layer-reorg-rationale) | L1–L6 層再編の設計意図と L5/L6 位置付け |
 | [GitHub App User-to-server Token Expiration](github-app-user-to-server-token-expiration) | GitHub App User-to-server token expiration の判断構造 |
