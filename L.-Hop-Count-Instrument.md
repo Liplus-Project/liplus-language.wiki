@@ -45,17 +45,17 @@
 
 | ID | 適用瞬間 | 起点 `file:line` | ツール | 文脈内 |
 |---|---|---|---:|---:|
-| S1 | self-evolution PR が CI green → 次に何を走らせるか | `rules/evolution/initiator-autonomy.md:60` | 3 | 0 |
+| S1 | self-evolution PR が CI green → 次に何を走らせるか | `rules/evolution/initiator-autonomy.md:49` | 3 | 0 |
 | S2 | subagent 完了 → 親の次の行動 | `adapter/claude/CLAUDE.md:47` | 1 | 0 |
 | S3 | webhook イベント到着 → 処理と `mark_processed` | `adapter/claude/CLAUDE.md:140` | 2 | 0 |
-| S4 | sub-issue が親の本文範囲を超える | `rules/operations/main-agent-procedures.md:119` | 1 | 0 |
-| S5 | L1 evaluator の判定基準そのもの | `rules/evolution/initiator-autonomy.md:68` | 1 | 0 |
+| S4 | sub-issue が親の本文範囲を超える | `rules/operations/main-agent-procedures.md:191` | 1 | 0 |
+| S5 | L1 evaluator の判定基準そのもの | `rules/evolution/initiator-autonomy.md:47` | 1 | 0 |
 | S6 | patch / minor / major の分類 | `rules/operations/release-version-rule.md:25` | 0 | 0 |
 | S7 | Li+update 実行要否の判定 | `adapter/claude/CLAUDE.md:9` | 0 | 0 |
 | S8 | memory 書き込み直前の persistence 判定 | `adapter/claude/CLAUDE.md:118` | 1 | 1 |
 | S9 | 判断が settle した → 判断記録を書く | `rules/task/task.md:21` | 2 | 1 |
 | S10 | drift / pattern を観測 → 昇格の閾値判定 | `rules/evolution/promotion-judgment.md:15` | 0 | 0 |
-| S11 | merge 完了直後 → L1 変更の短窓観察 | `rules/operations/operations.md:85` | 1 | 1 |
+| S11 | merge 完了直後 → L1 変更の短窓観察 | `rules/operations/main-agent-procedures.md:296` | 1 | 1 |
 | S12 | session 開始 → cold-start synthesis | `rules/evolution/cold-start-synthesis.md:11` | 2 | 1 |
 | | **合計** | | **14** | **4** |
 
@@ -73,6 +73,7 @@ S2 のみ #1564 実測2 の記録（ツール2 / 文脈内2）と一致しない
 - → `skills/evolution-parallel-agent-eval/SKILL.md` Procedure `[tool]`
 - 追記（#2146）—— 起点の文（`rules/evolution/initiator-autonomy.md` Merge brake の Position）はこの PR で変わらず、表の行番号だけを更新した。条件 2 の除外面と、往復のあいだの親の分担は `skills/evolution-parallel-agent-eval/SKILL.md` へ移った。この鎖が既に到達する同じ skill なので、ツール跳躍は増えない。
 - 追記（#2201）—— Merge brake 節の各段落にあった参照先と非再掲宣言を節の頭の一つのブロックへ集約した。起点の文と、そこから `skills/operations-on-pr-review/SKILL.md` へ向かう明示ポインタはともに同じ節に残る（ポインタは頭のブロックへ移っただけで、同一ファイル内の移動は跳躍に数えない）。ツール跳躍・文脈内跳躍とも変わらず、表の行番号（S1 / S5）だけを更新した。
+- 差し替え（#2368）—— 旧アンカー `the brake runs after CI green and before the merge gate`（`rules/evolution/initiator-autonomy.md` Merge brake の Position）は、手順の本文を `procedures/pr-to-post-merge.md` へ移した #2368 で文面が変わった。新アンカーは同じ節・同じ Position の `after CI green, before the merge gate`。`skills/evolution-parallel-agent-eval` の名指しは常駐の同じ節に残り、`skills/operations-on-pr-review/SKILL.md` への明示ポインタは手順ファイルの Merge brake 節へ移ったので、ツール跳躍は 1 増える（手順ファイル）。表の数値は baseline タグ時点の実測なので書き換えない。増分の理由: 評価者へ渡すもの・往復の通り道・親の分担が要るのは CI が通った PR を扱うときだけで、それ以外のセッションでは文脈に載せる必要が無い。位置・裁定者・免除なしは常駐に残るので、brake を走らせる判断はファイルを開くことに依存しない。
 
 **S2** — anchor: `Main agent after subagent completion:`
 - → `skills/task-subagent-delegation/SKILL.md`（CHANGES_REQUESTED の再委譲。同一ファイル内 `adapter/claude/CLAUDE.md:126` の明示ポインタ経由であり、節移動は跳躍に数えない）`[tool]`
@@ -86,6 +87,7 @@ S2 のみ #1564 実測2 の記録（ツール2 / 文脈内2）と一致しない
 - → `adapter/claude/hooks-settings.md` `[tool]`
 - 非計数 — `rules/operations/operations.md`（`mark_processed` の義務。baseline 時点の所在で、#2188 で `rules/notifications/notifications.md` の `## Delivery shapes` へ移った）: 鎖のどこにも明示ポインタがない。`grep -n "operations\.md"` は `skills/operations-foreground-webhook-intake/SKILL.md` / `adapter/claude/hooks-settings.md` とも0件、アンカー（`:200`）が名指すのは skill のみ。計数規則（:14）により除外。なお `mark_processed` の実務リテラル自体は baseline 時点の skill 本体（`:68`）に到達済みで、この参照は追加跳躍を要さない。
 - 追記（#1762）—— baseline 以降、この鎖の到達先は `rules/operations/main-agent-procedures.md` の `## Foreground webhook notification intake` へ移り、skill 側はリダイレクトスタブになった。さらに #2188 で到達先は `rules/notifications/notifications.md` の同名節へ移った。上の跳躍数は baseline タグ時点の実測なので書き換えない。
+- 追記（#2372）—— 受け取り元の探し方・配信モードの詳細・所有の判定の各段・GitHub Notifications の API の表は `procedures/notification-intake.md` へ移り、常駐の `rules/notifications/notifications.md` の各節の一行がそこを名指す。これらが要る場面ではツール跳躍が 1 増える。毎ターンの確認の芯は常駐に残るので、番号・ブランチ・別アカウントで持ち主が決まるイベントの扱いでは増えない。上の跳躍数は baseline タグ時点の実測なので書き換えない。増分の理由: 移した手順が要るのは、見た目で持ち主が決まらないイベント、ローカル store、Inbox の API、配信モードの設定を扱うときだけで、それ以外のターンでは文脈に載せる必要が無い。
 
 **S4** — anchor: `Sub-issue work exceeding parent body literal ... requires dialogue confirm`
 - → `skills/operations-on-sub-issue/SKILL.md` scope-exceed dialogue confirm `[tool]`
@@ -108,6 +110,7 @@ S2 のみ #1564 実測2 の記録（ツール2 / 文脈内2）と一致しない
 **S8** — anchor: `Before each memory write, apply skills/evolution-persistence-tiering write-time trigger.`
 - → `skills/evolution-persistence-tiering/SKILL.md` `[tool]`
 - → `rules/evolution/memory-entry-format.md`（entry 形式・維持規律）`[ctx]`
+- 差し替え（#2346）—— 旧アンカー `Before each memory write, apply skills/evolution-persistence-tiering write-time trigger.` は、席の素のメモリーを席の持ち物とした #2346 で `Before each native memory write, apply skills/evolution-persistence-tiering write-time trigger.`（`adapter/claude/CLAUDE.md` の `Memory_Write_Autonomy`）に変わった。到達先の `rules/evolution/memory-entry-format.md` からは Entry Format（entry 形式・維持規律）が外れ、文脈内の跳躍先は同ファイルの Destinations 節になった。ツール跳躍 1・文脈内跳躍 1 は変わらない。表の数値は baseline タグ時点の実測なので書き換えない。
 
 **S9** — anchor: `When the trigger fires, invoke skills/evolution-decision-structure-write and write immediately`
 - → `skills/evolution-decision-structure-write/SKILL.md` `[tool]`
@@ -117,11 +120,14 @@ S2 のみ #1564 実測2 の記録（ツール2 / 文脈内2）と一致しない
 
 **S10** — anchor: `A drift / pattern observation occurring at any moment`
 - 閾値表（同一ファイル `:78-83`）まで同一ファイル内。跳躍ゼロ。
+- 追記（#2361）—— 閾値表・集計の書式・起票の付け方は `procedures/promotion-tally.md` へ移り、常駐に残った `## Tally` と `## Threshold Rules` の一行がそこを名指す。ツール跳躍は 0 から 1 に増える。表の数値は baseline tag 時点の実測なので動かさない（S12 の据え置きと同じ理由）。増分の理由: この手順が要るのは集計へ記録するときと塊を片づけるときだけで、それ以外のセッションでは文脈に載せる必要が無い。
+- 差し替え（#2393）—— 旧アンカー `A drift / pattern observation occurring at any moment`（`rules/evolution/promotion-judgment.md` Trigger）は、規則を場面で使う行だけに縮めた #2393 で文面が変わった。新アンカーは同じ節の `A drift or pattern observed at any moment`（表の `file:line`）。経路は変わらず、跳躍数も変わらない。表の数値は baseline タグ時点の実測なので書き換えない。
 
 **S11** — anchor: `Invocation anchor: this procedure is named at the merge moment by rules/operations/main-agent-procedures.md Merge Execution`
 - → `rules/operations/main-agent-procedures.md` `## Merge Execution` `[ctx]`
 - → `skills/evolution-observation-entry/SKILL.md`（miss verdict の escalation 先）`[tool]`
 - 追記（#2141）—— アンカー文は `rules/operations/operations.md` の `## Post-L1-Merge Runtime Observation` に文面のまま残る（アンカーの差し替えではない）。起点・観測セット・繰り越し・既存の観測軸との分離は `skills/evolution-observation-entry/SKILL.md` の `# Post-L1-Merge Runtime Observation` へ移り、常駐に残った節の 1 文がそこを名指す。移し先は上の miss verdict の escalation 先と同じファイルなので、ツール跳躍は 1 のまま変わらない（観測手順そのものへの到達は、#2141 までは常駐面の内側だったものが同じ `[tool]` 跳躍の先になる）。跳躍先は `evolution-*` skill でメインが開ける。
+- 差し替え（#2368）—— 旧アンカー `Invocation anchor: this procedure is named at the merge moment by ...` は、`## Post-L1-Merge Runtime Observation` ごと `procedures/pr-to-post-merge.md` へ移り、常駐面から消えた。新アンカーは、常駐の `rules/operations/main-agent-procedures.md` Merge Execution の `in the first turn a PR is observed merged, Read`（表の `file:line`）。新しい経路は、手順ファイル `[tool]` → `skills/evolution-observation-entry/SKILL.md` `[tool]` で、ツール跳躍は 1 から 2 に増え、文脈内跳躍は 1 から 0 に減る。表の数値は baseline タグ時点の実測なので書き換えない。増分の理由: この手順が要るのはマージの前後だけで、マージの場面ではほかの義務のために同じファイルをすでに開いている。
 
 `[tool]` から `[ctx]` へ変わっているのは #1708 の移設による。旧アンカーは `skills/operations-on-merge/SKILL.md` の invoke を指していたが、この手続きの実行主体は `auto` / `semi_auto` では親であり、親は operations 系 skill を読まない。跳躍先が実行主体にとって開けない `[tool]` だったものが、常駐で保持される `[ctx]` になった。
 
@@ -130,12 +136,16 @@ S2 のみ #1564 実測2 の記録（ツール2 / 文脈内2）と一致しない
 - → `adapter/claude/hooks/on-session-start.sh`（Hook coordination。baseline 時点の経路。#2118 以降、この段落は旧 Evolution レイヤー仕様書 Cold-start Synthesis 節「フックの出力契約」にあり、#2322 からは `docs/requirements/adapter.md` R-6 にある。規則本文からのポインタは無い）`[tool]`
 - → `rules/evolution/memory-entry-format.md` Self-Evolution Observation Format `[ctx]`
 - → `skills/evolution-observation-entry/SKILL.md` `[tool]`
+- 追記（#2369）—— Self-Evolution Observation Surface は skill を直接名指すようになり、上の `memory-entry-format.md` を経る `[ctx]` 跳躍は無くなった。同ファイルの Self-Evolution Observation Format 節そのものも #2382 で外れ、Scope の一行が skill を直接名指す。ツール跳躍は変わらない。表の数値は baseline tag 時点の実測なので動かさない。
+- 差し替え（#2393）—— 旧アンカー `Trigger = session start, after Li+config.md execution completes.`（`rules/evolution/cold-start-synthesis.md` の前置き）は、規則を場面で使う行だけに縮めた #2393 で文面が変わった。新アンカーは同じ前置きの `At every session start, after Li+config.md execution completes:`（表の `file:line`）。`Action:` の見出しも外れ、上の経路の `Action step 1` は、いまは前置きの手順 1 にあたる。経路は変わらず、跳躍数も変わらない。表の数値は baseline タグ時点の実測なので書き換えない。
 
-S11 / S12 の observation 手順への跳躍は #2131 で `[ctx]` から `[tool]` になった。同 PR が observation エントリの書式・作成基準・判定の lifecycle を常時ロード面（`rules/evolution/memory-entry-format.md`）から `skills/evolution-observation-entry/SKILL.md` へ移したためで、ツール呼び出し跳躍が各 1 増える。表の数値は baseline tag 時点の実測なので動かさない（上の S12 の据え置きと同じ理由）。増分の理由: この手順が要るのはマージ後の瞬間と cold-start で due / overdue が surface されたときだけで、それ以外のすべてのセッションで約 6 KB を文脈に載せていた。どちらの瞬間にも常時ロード面または hook の出力に名指しのポインタが立ち（S11 は `rules/operations/operations.md` が skill を直接名指し、S12 は cold-start-synthesis の参照が `memory-entry-format.md` の同名節を経て skill に届き、hook の due / overdue 出力も skill を名指す）、跳躍先は `evolution-*` skill なのでメインが開ける。
+S11 / S12 の observation 手順への跳躍は #2131 で `[ctx]` から `[tool]` になった。同 PR が observation エントリの書式・作成基準・判定の lifecycle を常時ロード面（`rules/evolution/memory-entry-format.md`）から `skills/evolution-observation-entry/SKILL.md` へ移したためで、ツール呼び出し跳躍が各 1 増える。表の数値は baseline tag 時点の実測なので動かさない（上の S12 の据え置きと同じ理由）。増分の理由: この手順が要るのはマージ後の瞬間と cold-start で due / overdue が surface されたときだけで、それ以外のすべてのセッションで約 6 KB を文脈に載せていた。どちらの瞬間にも常時ロード面または hook の出力に名指しのポインタが立ち（S11 は `rules/operations/operations.md` が skill を直接名指し、S12 は cold-start-synthesis の参照が、#2131 の時点では `memory-entry-format.md` の同名節を経て、#2369 からは直接、skill に届き、hook の due / overdue 出力も skill を名指す）、跳躍先は `evolution-*` skill なのでメインが開ける。
 
 `Hook coordination` 段落は #1765 で同一ファイル内の H2 `## Hook Emission Contract`（冒頭に「読むのは on demand、step 3 の適用瞬間には適用しない」と明示）へ移した。跳躍数は据え置き — 同一ファイル内の節移動は跳躍ではなく（計数規則 :15）、ポインタは同じファイルから解決するため。その H2 は #2118 で規則本文から外れ、旧 Evolution レイヤー仕様書の Cold-start Synthesis 節（フックの出力契約）へ移り、#2322 で `docs/requirements/adapter.md` R-6 へ移った。適用瞬間に要る anchor 内の Operational criterion は動いておらず（アンカー行 `cold-start-synthesis.md:11` のまま）、この移動も表を動かさない。
 
 据え置きを選んだ判断は記録しておく（再計測手順 :31）。適用瞬間に要るのは anchor 内の Operational criterion だけで、そこが引く emit 状態（full / diff-only / marker）は「状態によらず silent」と言うためのものであり、marker 自体は emit 済みコンテキストに直接見える。この読みではツール跳躍は 1 に落ちる。それでも表を動かさないのは、表の数値が baseline tag 時点の実測だからで、後続 PR が読み替えで数値を動かすと before / after の比較面そのものが失われる。S2 / S3 の訂正は計数規則違反の是正であり、適用ステータスの読み替えとは別軸。
+
+追記（#2393）—— 上の二段落が言う `Operational criterion` は、見出しとしては外れ、anchor 内の手順 3 とその下の一覧に畳まれた。適用瞬間に要る文は anchor 内に残る。アンカー文の差し替えは S12 の経路に記した。
 
 ---
 

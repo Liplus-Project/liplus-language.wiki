@@ -177,6 +177,12 @@ api モードが clone モードと違うのはソースの取得元だけであ
 
 注意: Claude Code の skill 探索は `.claude/skills/` 配下の subdir を辿らない。skill 名は flat 階層で一意である必要があり、レイヤー属性は skill 名の接頭辞規約で表現する（例: `evolution-judgment-learning`）。
 
+**4c.3a. `.liplus/procedures/` ファイル生成**
+
+- `{workspace_root}/.liplus/procedures/` が存在しなければ作成
+- LI_PLUS_REPO の `procedures/` 直下の `*.md` を `.liplus/procedures/<name>.md` へそのままコピー（ソースタグ一致でスキップ）
+- 古い手順の削除: `.liplus/procedures/` 配下で LI_PLUS_REPO/procedures/ に存在せず、かつ frontmatter に `layer:` キーを持つ（= Li+ が置いた）`*.md` は削除。`layer:` キーを持たないファイルは Li+ のものではないため触れない
+
 **4c.4. hooks の bootstrap**
 
 - ソースファイル:
@@ -282,12 +288,17 @@ Codex ホストでは Phase 4 claude branch と同型に adapter / rules / skill
 - LI_PLUS_REPO の `skills/<name>/SKILL.md` を **flat** に走査し、`.agents/skills/<name>/SKILL.md` へそのままコピー（ソースタグ一致でスキップ）
 - 古い skills の削除: `.agents/skills/` 配下で LI_PLUS_REPO/skills/ に存在せず、かつ `<name>/SKILL.md` の frontmatter に `layer:` キーを持つ（= Li+ が置いた）`<name>/` ディレクトリは再帰削除。判定は 4c.3 と同一で、`SKILL.md` を持たない、または `layer:` キーを持たないディレクトリには触れない
 
+**4x.2a. `.liplus/procedures/` ファイル生成**
+
+- 4c.3a と同じ（同じソース、同じ配置先 `{workspace_root}/.liplus/procedures/`、同じ古い手順の削除）。`.codex/rules/` の外なので、SessionStart の規則注入には載らない
+
 **4x.3. hooks の bootstrap**
 
 - ソースファイル:
   - `adapter/codex/hooks-config.md` — `.codex/hooks.json` の JSON ブロックをリテラルで保持（`config.toml [hooks]` 代替スニペットも併記）
   - `adapter/codex/hooks/*.ps1`（Windows ネイティブ主経路）+ `adapter/codex/hooks/*.sh`（POSIX フォールバック）
-  - Python >=3.11 の `scripts/codex_output_style.py` を `.codex/hooks/codex-output-style.py` として byte-faithful 導入・内容更新する。独立 SessionStart handler の `additionalContextLimit: 0` と helper の 128 KiB 出力上限を使う。既存 rules context limit と他 handler を保持し、hook body 更新後は GUI trust を再確認する。resolve 成功だけで trust 済みとしない。
+  - Python >=3.11 の `scripts/codex_output_style.py` を `.codex/hooks/codex-output-style.py` として byte-faithful 導入・内容更新する。この helper の出力上限は 128 KiB。スタイル用インストーラー単体では規則用の登録は変わらない。
+- 導入・更新時に、SessionStart の規則用とスタイル用の各コマンドに整数の `additionalContextLimit: 0` があることを確認する。旧版でこの欄がなかった場合も、既存の規則用登録に追加する。無関係な登録は保持する。登録やフック本体の更新後は GUI trust を再確認する。resolve 成功だけで trust 済みとしない。
 - **`.ps1` のバイト忠実コピー（重要）:** `.ps1` は BOM 付き UTF-8（先頭 3 バイト `EF BB BF`）。これを呼び出す Windows PowerShell 5.1 は BOM 無しの非 ASCII `.ps1` を誤読する。`.ps1` は生バイトでコピーし、BOM を剥がす / 付け直す / 改行を書き換えるテキスト変換を通さない。インストール後、各 `.ps1` が `EF BB BF` で始まることを検証する（`.sh` は BOM 無し LF 終端 UTF-8、こちらもそのままコピー）
 - hook 本体の `{LI_PLUS_TAG}` 置換: `# Source: ... ({LI_PLUS_TAG})` 行の token を解決済みターゲットタグへ置換。BOM とその他バイトを保つためバイトレベルの token 置換で行う（token は ASCII、置換は先頭 BOM に触れない）
 - `.codex/hooks.json` の `{WORKSPACE_ROOT}` 置換: Codex の hook は絶対パスが必要（`$CLAUDE_PROJECT_DIR` 相当が無い）。`.codex/hooks.json` 内の `{WORKSPACE_ROOT}` をすべて絶対 workspace パスへ置換。スペースを含むパスは quote（テンプレートは `-File` 引数を既に quote 済み）

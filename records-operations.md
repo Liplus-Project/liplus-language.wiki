@@ -23,6 +23,8 @@ Operations レイヤー（`rules/operations/*.md`、`skills/operations-*/SKILL.m
 
 `operations.md` = 9,076 B → 7,337 B（-1,739 B）。`evolution-observation-entry` の description が 93 B 伸びたので、常駐面の正味は約 -1,646 B。`docs/L.-Hop-Count-Instrument.md` の S11 はツール跳躍が変わらない（観測手順の到達先が、元からツール跳躍 1 だった miss 判定のエスカレーション先と同じ skill になった）。判定の理由は Decision Structure の `operations-rule-moment-scoped-sections-move-to-skills` が持つ。
 
+追記（#2368）：上の `## Post-L1-Merge Runtime Observation` の常駐の節と、残した候補の `## Autonomous Run Stop Condition` のうち冒頭の一般則を除いた本文は、`procedures/pr-to-post-merge.md` へ移った。`## Autonomous Run Stop Condition` を残した理由のうち「移すには新しい skill が要り、その description が約 1 KB の大半を食う」は、skill でない手順ファイル（#2353）では当たらない。冒頭の一般則は場面を選ばないので常駐に残し、「配布の成功は終了条件ではない」も常駐の一行に残した。`main-agent-procedures.md` の `## Self-review formal record` も同じファイルへ移り、`## PR review` と `## Merge Execution` は、読む場面・担い手・順番・禁止だけの節になった。この文書の #2368 より前の記述がこれらの節の本文として述べる内容は、同じ名前の節として手順ファイルにある。
+
 ---
 
 ## メインエージェントの手続きの移設の経緯（#1708〜#2211）
@@ -166,6 +168,8 @@ skill は `description` が場面に合致することで起動する。した�
 - **`## Discussions intake`**。外部由来の issue を読む場面は issue に着手するたびに来る（その場面での挙動は `## Branch and label flow` の担当者確認が持つ）。#2138 当時は約 360 B で、移す利得が description の費用を下回った。
 - **`## Foreground webhook notification intake`**。毎ターンの冒頭に使う。
 
+追記（#2372）：上の `## Notifications API`（#2188 以降は `rules/notifications/notifications.md` の `## GitHub Notifications`）の API の表と、`## Foreground webhook notification intake` のうち毎ターンは使わない部分は、`procedures/notification-intake.md` へ移った。skill でない手順ファイル（#2353）は description を持たず、常駐の一行が読む場面を名指すので、上の「description が削減分の大半を食う」「届く経路が想起だけになる」は当たらない。毎ターン使う芯は常駐に残した。
+
 `main-agent-procedures.md` = 30,446 B → 27,054 B（-3,392 B）。新設 skill の description（317 B）が skill 一覧に常駐で加わり、`task-pr-review-judgment` の description が 109 B 伸びたので、常駐面の正味は約 -2,966 B。`docs/L.-Hop-Count-Instrument.md` では S4 の confirm 詳細までの経路がツール跳躍 1 つ増える（理由は同ファイル S4 の追記）。ほかのシナリオは変わらない。判定の理由は Decision Structure の `main-agent-procedures-moment-scoped-procedures-move-to-skills` が持つ。
 
 ### 読み手の残らないポインタ skill を削除した（#2207）
@@ -236,12 +240,66 @@ PR 作成時の `gh pr merge --auto --squash` 付与は実行モードで振る�
 
 ---
 
+## リリース作成の skill を躓きの集合から組み直した（#2088）
+
+出典: `skills/operations-on-release/SKILL.md`（#2088 で本文から外した文）、および各段落に挙げた issue / PR
+
+本文から外したのは、常駐 rule を指す参照 2 つと、コマンドの言い換え 2 つである。各行の起源の躓きと、残した行との対応は #2088 の対応表コメントにある。
+
+### 常駐 rule を指す参照を外した
+
+旧文 "Version type proposal and confirmation follow `rules/operations/release-version-rule.md`." は、#1484 / PR #1486 で version type の判定基準を常時ロードの `rules/operations/release-version-rule.md` へ移したときに、skill に残した案内である。その rule は呼び出しなしで読み込まれ、分類を書く前に rule 自身を逐語で読むことを自分の application-moment trigger で定めている。`skills/operations-on-actor-placement/SKILL.md` Maintenance rule の「`rules/**` にある正本はポインタを取らない」に当たるので外した。
+
+旧文 "The gate literal is canonical in `rules/operations/operations.md` Operations Rules (always-on); do not restate it here." は、#1600 で Wiki 同期の手順を `skills/operations-on-wiki-sync/SKILL.md` に分けたときに置いた。正本は常駐の Operations Rules にあるので、同じ理由でポインタを取らない。「ここに写すな」も、写しを skill に残す誤った修復として同じ Maintenance rule が扱っている（#2211 で `skills/operations-on-pr-review/SKILL.md` の同じ形の段落を外したのと同じ扱い）。上の #2141 の記録は、常駐の Wiki 同期の行を残した理由の 1 つにこの skill からの名指しを挙げているが、もう 1 つの理由（リリースフロー完了の gate であること）は変わらない。本文には、手順の次の段として `skills/operations-on-wiki-sync/SKILL.md` を走らせる行を残した。
+
+### コマンドの言い換えを畳んだ
+
+旧文 "The release is created as Latest, and `--latest=true` is passed explicitly." は、コマンドの `--latest=true` の言い換えである。明示の要求は、edit の行と合わせて「create でも edit でも `--latest` を省かない」の 1 行に畳んだ。省いたときの挙動について、create は [#1093](https://github.com/Liplus-Project/liplus-language/issues/1093) の 2026-04-20 の実験で、フラグを省くと `make_latest=legacy` が送られ、新しい release が Latest になった。edit は上の節のとおり、判断時点で未検証である。
+
+旧文 "Release body = GitHub generated release notes (`--generate-notes`)." の括弧は、コマンドのフラグの言い換えなので外した。body が生成ノートであることと、`--notes ""` で空 body を渡さない禁止は残した。
+
+---
+
+## PR レビューの停止条件の skill を躓きの集合から組み直した（#2088）
+
+出典: `skills/operations-on-pr-review/SKILL.md`（#2088 で本文から外した文）、および各段落に挙げた issue / PR
+
+本文から外したのは、常駐 rule を指す参照 2 つ、停止条件の文言から読める導出 1 つ、非再掲の指示に添えた説明 1 つである。各行の起源の躓きと、残した行との対応は #2088 の対応表コメントにある。
+
+### 常駐 rule を指す参照を外した
+
+first pass の旧文 "The parent then runs brake 1 at the position fixed by `rules/evolution/initiator-autonomy.md` Merge brake." の後半は、#1582 / PR #1583 で brake の位置（CI green の後、merge ゲートの前）を委譲の停止条件につないだときに置いた。きっかけは PR #1581 で、親が自分で実装し、CI を通す前に評価者 3 体を起こした。3 体は同じ作業ツリーで自分でテストを走らせ、うち 1 体の mutation test が別の 1 体の実行に重なって、存在しない flakiness が欠陥の候補として上がった。位置の正本は常時ロードの `rules/evolution/initiator-autonomy.md` Merge brake の Position で、そちらがこの skill を名指している。`skills/operations-on-actor-placement/SKILL.md` Maintenance rule の「`rules/**` にある正本はポインタを取らない」に当たるので外した。本文には「親がそこで brake 1 を走らせる」を残した。サブエージェントが自分で評価に進まないことと、いまどのパスにいるかの見分けがこの文に乗る。
+
+旧文 "Adjudication belongs to the resumed subagent, not to the parent (`rules/evolution/initiator-autonomy.md` Merge brake, Adjudication actor)." は、#1683 / PR #1684 で指摘の裁定を親から再開したサブエージェントへ移したときに置いた（実測で親の 1 ターンの平均コンテキストは 285k、子は 88k〜137k で、重い読み込みを子の面へ移すのが狙いだった）。正本は常時ロードの Adjudication actor で、同じ Maintenance rule によりポインタを取らない。サブエージェントが裁定することは second pass の文言（it has adjudicated them, posted each accept or reject ...）が持ち、親はこの skill を読まない（`rules/operations/main-agent-procedures.md` The bar and its pair）。同じ段の "The parent self-reviews and merges after the last pass." は残した。#1628 で、`semi_auto` で委譲したサブエージェントが停止条件を越えてセルフレビューの投稿と merge まで進んだ（PR #1627）。auto / semi_auto の停止の文言は merge を名指さないので、merge が親のものであることはこの文が持つ。
+
+### trigger の導出文を外した
+
+旧文 "Self-review precedes the human gate in every mode and the subagent is its actor in this mode, so it lands before the stop point." は、停止条件の文言が `self-review posted` を含むので、読み手の行いを変えない導出である。#2203 / PR #2204 で一度外し、brake 1 の指摘 A-1 を受けて戻した。戻した理由は #2203 の範囲（重複した理由説明の削除だけ）の外だったことで、この文が行いを持つという判断ではなかった。セルフレビューが人間のゲートより先に来ることは `rules/operations/main-agent-procedures.md` PR review（Self-review runs first）が、`trigger` でその主体がサブエージェントであることは同じ節の Actor 行と `skills/task-subagent-delegation/SKILL.md` Rules の `trigger` の列挙が持つ。#1582 の穴 2（停止条件がモードで割られずに 2 か所にあり、PR #1533 で `semi_auto` のサブエージェントがセルフレビューを投稿した）には、モードで割った停止条件の文言そのものが答えている。
+
+### 非再掲の指示に添えた説明を外した
+
+旧文 "Other surfaces point here." は、残した "Do not restate the condition." の理由である。#1582 の制約（停止条件のリテラルを 2 か所に持たない。#1541 / PR #1546 の先例）から置かれた。指している面は `rules/evolution/initiator-autonomy.md` Merge brake、`rules/operations/main-agent-procedures.md` の PR review と Merge Execution、`skills/task-subagent-delegation/SKILL.md` Rules、`skills/task-subagent-prompt/SKILL.md`、`skills/task-subagent-state-labels/SKILL.md` である。同じ指示に付いていた "the second copy is what drifts" は #2203 / PR #2204 で外している。
+
+---
+
 ## semi_auto の狙いと二層の防御
 
 出典: 旧 Operations レイヤー仕様書「各モードの運用」
 
   - 狙い：自己進化ループの回転が設計目標であり、低リスク変更（patch）の人間ボトルネックを外す。`minor` / `major` には人間の目を残す。
   - 多層防御（意図的に2層）：Layer 1 = AI セルフレビュー + Li+ 仕様規律（日常的なミスを吸収）、Layer 2 = リリース時の公開前実機確認と人間ゲート（release create、致命的な user 露出を防止）。
+
+---
+
+## 親ブランチの draft PR を早めに開く理由（#1085、#2088）
+
+出典: #1085、PR #1091、#1178 / PR #1179（`skills/operations-on-sub-issue/SKILL.md` の初出）、#2088 で本文から外した文
+
+`skills/operations-on-sub-issue/SKILL.md` は、親ブランチの最初の commit の直後に親 PR を draft で開き、以後の push の CI をその PR で読むこと、CI の可視性を理由に sub-issue ごとの PR へ分けないことだけを本文に持つ。理由と経緯はここに置く。
+
+- **きっかけ（#1085）**: Liplus-Project/github-webhook-mcp#198（sub-issue 4 本）で、sub-issue ごとに PR（#203〜#206）を立てた。正当化は「sub-issue ごとの PR なら CI が少しずつ見える」だったが、CI の trigger 設定（`.github/workflows/` の `on:`）を一度も読まずに言っていた。実際には commit ごとに CI は走っており、見ていなかっただけだった。最初の PR #203 のマージで、`gh issue develop` が親 issue に結んだブランチ経由で親 #198 も自動で閉じた。
+- **解（PR #1091）**: #919 の元の設計（親ブランチに commit を積み、最後に PR 1 本で main へ入れる）に戻し、sub-issue ごとの PR を禁じた。commit ごとの CI を PR の上で見たいときは、親ブランチの PR を draft で早めに開く。`pull_request` の `synchronize` が以後の push のたびに CI を走らせる。`.github/workflows/liplus-ci.yml` のように `push` でも走るリポジトリでは、draft PR は CI を走らせるためではなく、PR の上で結果を並べて読むためのものになる。
+- **本文から外した文（#2088）**: 「Sub-issue implementations land as commits on the parent branch (one branch per parent issue).」は常時ロードの `rules/operations/operations.md` Operations Rules（`Sub-issues commit on the parent branch.` / `Parent issue = one branch.`）の再掲。「This satisfies per-commit CI visibility without splitting into per-sub-issue PRs.」「The single parent PR + draft early open pattern is the correct CI strategy」は次の行の言い換えと評価語。「per-sub-issue PR splitting for "CI visibility" reasons is misdiagnosis」は、診断の誤りという特徴づけを行い（分けない）の形に書き直した。`pull_request.synchronize` の仕組みは上に移した（draft PR の開き方とコマンドは `skills/operations-on-pr-creation/SKILL.md` の Draft PR early open が持つ）。
 
 ---
 

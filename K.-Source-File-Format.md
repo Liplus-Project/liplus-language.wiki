@@ -1,6 +1,6 @@
 # Source File Format
 
-Li+ source ファイル (`rules/*.md` / `skills/*/SKILL.md`) の構造的 wrap 形式仕様。AI 側の section boundary detection 強化を目的として、Markdown コンテナ内に semantic tag を埋め込む。
+Li+ source ファイル (`rules/*.md` / `skills/*/SKILL.md` / `procedures/*.md`) の構造的 wrap 形式仕様。AI 側の section boundary detection 強化を目的として、Markdown コンテナ内に semantic tag を埋め込む。
 
 ## 目的
 
@@ -58,7 +58,7 @@ Li+ source ファイル (`rules/*.md` / `skills/*/SKILL.md`) の構造的 wrap �
 | heading | tag |
 |---|---|
 | `# Operations` | `<operations>` |
-| `## Evolution Layer` | `<evolution-layer>` |
+| `## Merge brake` | `<merge-brake>` |
 | `## Source Check — Two-Pillar Verify` | `<source-check-two-pillar-verify>` (em-dash 削除) |
 | `# Characters` | `<characters>` |
 | `# Li+ Coding Rule` | `<li-coding-rule>` (`+` の後ろが区切りなので削除) |
@@ -83,6 +83,7 @@ description: Invoke when <条件1> / <条件2> / <条件3>. <何を提供する�
 - 条件文に ` / ` を含めない。含む必要がある場合は語を言い換える（`auto / semi_auto` → `auto or semi_auto`）
 - 条件文に `. `（ピリオド + 半角スペース）を含めない。`e.g. ` は `for example` に言い換える。含めると条件列がそこで切れ、以降の条件が数えられなくなる
 - 全体で 1024 字以内（Agent Skills オープン標準の `description` 上限）
+- 「何を提供するか」の節は短い一文にとどめる。発火条件の語は場面を落とさずに短くする。skill 一覧がホストの予算を超えると、説明が落ちる（https://code.claude.com/docs/en/skills 、2026-12-18 参照）か途中で切れる（#2352、2026-12-18 のセッション一覧で説明の「…」切れを確認）
 
 ### 計数規則
 
@@ -99,7 +100,7 @@ description: Invoke when <条件1> / <条件2> / <条件3>. <何を提供する�
 
 ### 適用状況
 
-`skills/*/SKILL.md` 40 件のうち、`skills/operations-foreground-webhook-intake/SKILL.md` を除く 39 件がこの形（2026-11-27、#2221 で全件の `description` 先頭を確認）。除いた 1 件は呼ばないことを宣言する redirect stub で、`Do not invoke.` で始まる。以前の例外だった探索の L1 skill は #1641 で house 形へ整合させた（その skill は #2221 で廃止）。
+`skills/*/SKILL.md` 40 件のうち、`skills/operations-foreground-webhook-intake/SKILL.md` を除く 39 件がこの形（2026-11-27、#2221 で全件の `description` 先頭を確認）。除いた 1 件は呼ばないことを宣言する redirect stub で、`Do not invoke.` で始まる。2026-12-18 の #2352 時点では `skills/*/SKILL.md` は 39 件で、同じ redirect stub を除く 38 件がこの形。このとき発火条件の数を変えずに説明を短くした（skill 名と説明の合計 15,674 字 → 12,681 字）。以前の例外だった探索の L1 skill は #1641 で house 形へ整合させた（その skill は #2221 で廃止）。
 
 ## scope と除外
 
@@ -107,6 +108,7 @@ description: Invoke when <条件1> / <条件2> / <条件3>. <何を提供する�
 
 - `rules/*.md` (全 layer、L1 含む)
 - `skills/*/SKILL.md` (全 layer)
+- `procedures/*.md` (常駐の規則が場面とともに名指して読ませる手順ファイル)
 
 ### 除外
 
@@ -132,7 +134,7 @@ Li+ ソース全体で `` `<path>.md` <Section Name> `` 形式のクロスファ
 
 ### 検査
 
-`tests/test_skill_reference_resolution.py` が `rules/` / `skills/` / `adapter/` を走査し、この解決可能性を CI で検証する。checker は個別の参照に対する例外リストを持たない。解決しない参照は、参照側か参照先のどちらかを直して解決させる。`docs/*.md` は走査対象に入らない（同ファイルの既存 docstring が述べる record surface の除外理由がそのまま適用される）。
+`tests/test_skill_reference_resolution.py` が `rules/` / `skills/` / `adapter/` / `procedures/` を走査し、この解決可能性を CI で検証する。配布先のパスで書いた `.liplus/procedures/<name>.md` は、リポジトリの `procedures/<name>.md` として読む。checker は個別の参照に対する例外リストを持たない。解決しない参照は、参照側か参照先のどちらかを直して解決させる。`docs/*.md` は走査対象に入らない（同ファイルの既存 docstring が述べる record surface の除外理由がそのまま適用される）。
 
 ## 設計判断の経緯
 

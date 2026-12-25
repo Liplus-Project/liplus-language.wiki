@@ -24,11 +24,13 @@ Evolution レイヤー（`rules/evolution/*.md`、`skills/evolution-*/SKILL.md`�
 
 出典: 旧 Evolution レイヤー仕様書「Cold-start Synthesis」。フックの出力の約束は `docs/requirements/adapter.md` の R-6 へ移した
 
+#2346 で consolidate due surface は外れた。下の consolidate due surface の記述は外す前のものである。
+
 silent skip ではなく marker を出すのは、session boundary が発生した事実を human が観察可能なまま保つため。
 
 observation surface（`memory/self-evolution-observation.md` の due / overdue エントリ）、promotion tally expiry surface（tally の窓が閉じた cluster）、consolidate due surface（期限に達した memory consolidate）、clone branch fetch surface（branch を引けない LI_PLUS_REPO clone）、memo expiry surface（期限に達した、または期限の無い memo issue と、期限に達した NTL チケット）のいずれかが emit された session では marker を出さない。5 面とも section key を持たないため diff-only 比較には載らないが、素材としては marker を抑止する側に数える ── overdue な項目や壊れた clone を提示しながら「新規素材なし」と述べるのは自己矛盾の出力になるため。
 
-**promotion tally expiry surface：** cluster tally の `expires` が今日以前に達した cluster を cold-start で surface する。tally の保管先は #2018 で memory の外へ出た（正本は `rules/evolution/promotion-judgment.md` の Tally 節。具体パスはアダプタが決める）。`expires < today` は overdue として出し、両条件が成立する場合は overdue のみ（observation surface と同じ扱い。1 項目を 2 軸で出すのはノイズ）。tally 書式は verdict 欄を持たないため状態は読まない ── 閾値判定のどの帰結も cluster を消すので、書かれたまま残っている cluster は判定が未了であることそのものである。したがって判定が下るまで毎 session 再 surface され、判定を取らなかった session が契機を失わない。surfacing は観測であって自動実行ではなく、**閾値判定の actor は surface された session を持つ agent、発火モーメントはその surfacing である**（#1894。従来は閾値の判定内容だけが規定され、tally を開く契機が想起依存に残っていた）。判定そのもの（起票 / 既存の `promotion` marker issue への合流 / 削除）と、起票前および sub-threshold の全削除前に既存 issue との突き合わせを置く規定（#2006。ノイズ床が抑止するのは新規起票だけであり、既存 issue への合流は起票ではないため、occurrence が床に届かない cluster も既存 issue が覆っていれば削除せず合流させる）は `rules/evolution/promotion-judgment.md` の Threshold Rules を正本とし、閾値の数値は本節に写さない。
+**promotion tally expiry surface：** cluster tally の `expires` が今日以前に達した cluster を cold-start で surface する。tally の保管先は #2018 で memory の外へ出た（正本は `procedures/promotion-tally.md` の Tally 節。具体パスはアダプタが決める）。`expires < today` は overdue として出し、両条件が成立する場合は overdue のみ（observation surface と同じ扱い。1 項目を 2 軸で出すのはノイズ）。tally 書式は verdict 欄を持たないため状態は読まない ── 閾値判定のどの帰結も cluster を消すので、書かれたまま残っている cluster は判定が未了であることそのものである。したがって判定が下るまで毎 session 再 surface され、判定を取らなかった session が契機を失わない。surfacing は観測であって自動実行ではなく、**閾値判定の actor は surface された session を持つ agent、発火モーメントはその surfacing である**（#1894。従来は閾値の判定内容だけが規定され、tally を開く契機が想起依存に残っていた）。判定そのもの（起票 / 既存の `promotion` marker issue への合流 / 削除）と、起票前および sub-threshold の全削除前に既存 issue との突き合わせを置く規定（#2006。ノイズ床が抑止するのは新規起票だけであり、既存 issue への合流は起票ではないため、occurrence が床に届かない cluster も既存 issue が覆っていれば削除せず合流させる）は `procedures/promotion-tally.md` の Threshold Rules を正本とし、閾値の数値は本節に写さない。
 
 **consolidate due surface：** memory consolidate の発火条件（下の「Consolidate トリガー」。前回 consolidate から 2 週間、索引 `MEMORY.md` 先頭の `**Last consolidate run:**` 行で読み、行が無ければ発火）が成立しているとき、cold-start で「consolidate due」として surface する。発火条件そのものは同トリガーの正本（`rules/evolution/memory-entry-format.md` Consolidate Trigger）にだけ置き、本面は写さない。consolidate の本筋は書き込み時の整理（Entry Format の maintenance discipline）であり、週次の evolution-full-run がそこからこぼれた分の受け皿になる。ただし週次の回はレート制限で毎週は走らず（Master 2026-10-03）、その週が飛ぶと 2 週間の発火条件だけが整理を走らせる手段になる。この条件はこれまで起動時に誰にも知らされず、セッションが覚えていなければ走らなかった。本面はその受け皿も飛んだときの最後の網である（#2165）。observation / tally と同じく日付駆動で verdict 欄を持たない ── pass が条件を満たさない日付の記録行を書いた時点で出なくなり、それまでは毎 session 再 surface される。日付が暦日として読めない記録行は行が無いものとして扱う（前回実行を読めないときに黙ることが、本面が取り除く失敗そのものであるため）。actor は surface された session を持つ agent、発火モーメントはその surfacing で、その場で走らせるのは pass そのもの（同トリガーに従う）。フックは観測だけを行い、memory を書き換えず pass も走らせない。エージェントの振る舞いの正本は `rules/evolution/cold-start-synthesis.md` の Consolidate Due Surface 節、フックの出力契約は下の「フックの出力契約」。
 
@@ -36,11 +38,11 @@ observation surface（`memory/self-evolution-observation.md` の due / overdue �
 
 **dependency ordering surface：** LI_PLUS_REPO の open issue のうち、GitHub の Issue Dependencies で open な blocker（`blockedBy`）を 1 件以上持つものを、その blocker とともに cold-start で surface する。closed の blocker は数えない。着手順序はこれまでセッション開始時に AI が調査して再発見しており、その判断は外部記憶に残らず、AI やセッションが変わるたびに作り直されていた。順序はセッション間・AI 間で再現すべき判断であり（`rules/model/language-definition.md` External memory）、memory は transient only なので置き場にならない（`rules/evolution/memory-entry-format.md` Scope）。そこで順序を GitHub 側の関係として持ち、読み出しを調査からクエリへ置き換える（#1687）。
 
-決めた設計軸は4つ。(1) **発火点は cold-start。** 着手判断の瞬間に skill 側から引く形は想起依存になるため採らない（`rules/model/subtractive-structural-beauty.md` の、実行が保証されない手続きは構造へ置き換える原則）。この面は既存 3 面と違い内容駆動であり、section key（`open_blocked_by_open_issues`）を持って diff-only 比較セットに載る ── ステータス `In progress` の open issue と同じ扱いで、依存集合が変わらなければ再 emit しない。(2) **`blocked` ラベルは残す。** ラベルは状態（human 入力待ち）、依存は関係（どの issue 待ちか）で別の情報であり、ラベルを依存グラフからの派生にはしない（`rules/task/task.md` Lifecycle の Relation axis）。(3) **依存を張るのは起票者。** 起票時、または依存が判明した時点で、分かっている範囲で張る。親 issue / sub-issue の構造から導出はしない（`rules/operations/main-agent-procedures.md` Issue format の Dependencies）。surface は書かれた関係を読むだけで、欠けた辺を補修しない。(4) **API は GraphQL。** 読み出しは `Issue.blockedBy`、書き込みは `addBlockedBy` / `removeBlockedBy` で、gh CLI の依存フラグ（2.94.0 以降。出典：https://github.blog/changelog/2026-06-10-manage-sub-issues-types-and-dependencies-from-github-cli/ 、#1687 前提）の版には依存しない。Issue Dependencies は repo レベルの機能であり Projects を要さない。
+決めた設計軸は4つ。(1) **発火点は cold-start。** 着手判断の瞬間に skill 側から引く形は想起依存になるため採らない（`rules/model/subtractive-structural-beauty.md` の、実行が保証されない手続きは構造へ置き換える原則）。この面は既存 3 面と違い内容駆動であり、section key（`open_blocked_by_open_issues`）を持って diff-only 比較セットに載る ── ステータス `In progress` の open issue と同じ扱いで、依存集合が変わらなければ再 emit しない。(2) **`blocked` ラベルは残す。** ラベルは状態（human 入力待ち）、依存は関係（どの issue 待ちか）で別の情報であり、ラベルを依存グラフからの派生にはしない（`rules/task/task.md` Task Label Definitions の `blocked`）。(3) **依存を張るのは起票者。** 起票時、または依存が判明した時点で、分かっている範囲で張る。親 issue / sub-issue の構造から導出はしない（`rules/operations/main-agent-procedures.md` Issue format の Dependencies）。surface は書かれた関係を読むだけで、欠けた辺を補修しない。(4) **API は GraphQL。** 読み出しは `Issue.blockedBy`、書き込みは `addBlockedBy` / `removeBlockedBy` で、gh CLI の依存フラグ（2.94.0 以降。出典：https://github.blog/changelog/2026-06-10-manage-sub-issues-types-and-dependencies-from-github-cli/ 、#1687 前提）の版には依存しない。Issue Dependencies は repo レベルの機能であり Projects を要さない。
 
 走査は open issue 1 ページ分に限り、超過があるときはその旨を emission に書く ── 黙って切ると、不完全な順序を完全なものとして提示することになるため。解禁日・スケジュール（時刻軸）の表現は本面の射程外で、別の判断として保留されている。エージェントの振る舞いの正本は `rules/evolution/cold-start-synthesis.md` の Dependency Ordering Surface 節、フックの出力契約は下の「フックの出力契約」。
 
-**memo expiry surface：** メモの置き場（`rules/operations/main-agent-procedures.md` の Memo store）にある、期限の来たメモを cold-start で surface する。置き場は 2 つあり、あるものはどちらも同じ回に読む（#2292）。memo issue は、LI_PLUS_REPO の open な `memo` issue のうち、本文の `review_by: YYYY-MM-DD` 行の日付が今日以前のもの、および読める `review_by` 行を持たないもの。`blocked` ラベルとステータス `In progress` は行に併記する（日付だけで閉じる対象にしないため）。NTL のチケットは、active なチケットのうち `review_by` 欄が今日以前のもの。owner（claim 中の writer）は行に併記する。`review_by` を持たないチケットは出さない ── NTL はメモ以外の知見チケットも持つため、期限の無いものを出すと毎回それらが並ぶ。NTL を後から入れても既存の memo issue は表示され続ける（上乗せ）。memo は resting state として明文で許されており、期限を作成者が決めて見直しの機会を cold-start に置かなければ、出番のない memo が溜まり続けた（#2279）。期限の行は本文のメタデータ行に置き、Projects は使わない ── 各席のトークン権限と利用者側の Projects 設定を要するため。日付駆動で verdict 欄を持たず、見直しが出口（forming へ昇格・既存 issue へ合流・Not planned で close）か延長を取るまで毎 session 再 surface される。一覧に出たことは見直しではない。diff-only 集合の外にある他の面と同じく、**startup 以外の matcher でも emit する** ── Pullcept の席再起動は同じ会話を開き直す `resume` として届くため、startup 限定だと再起動した席に期限が届かない。actor は surface された session を持つ agent。担当の取り方（assignee と担当コメント、ロックの期限、先着）と見直しの中身の正本は `rules/operations/main-agent-procedures.md` の Memo review 節、エージェントの振る舞いの正本は `rules/evolution/cold-start-synthesis.md` の Memo Expiry Surface 節、フックの出力契約は下の「フックの出力契約」。
+**memo expiry surface：** メモの置き場（`rules/operations/main-agent-procedures.md` の Memo store）にある、期限の来たメモを cold-start で surface する。置き場は 2 つあり、あるものはどちらも同じ回に読む（#2292）。memo issue は、LI_PLUS_REPO の open な `memo` issue のうち、本文の `review_by: YYYY-MM-DD` 行の日付が今日以前のもの、および読める `review_by` 行を持たないもの。`blocked` ラベルとステータス `In progress` は行に併記する（日付だけで閉じる対象にしないため）。NTL のチケットは、active なチケットのうち `review_by` 欄が今日以前のもの。owner（claim 中の writer）は行に併記する。`review_by` を持たないチケットは出さない ── NTL はメモ以外の知見チケットも持つため、期限の無いものを出すと毎回それらが並ぶ。NTL を後から入れても既存の memo issue は表示され続ける（上乗せ）。memo は resting state として明文で許されており、期限を作成者が決めて見直しの機会を cold-start に置かなければ、出番のない memo が溜まり続けた（#2279）。期限の行は本文のメタデータ行に置き、Projects は使わない ── 各席のトークン権限と利用者側の Projects 設定を要するため。日付駆動で verdict 欄を持たず、見直しが出口（forming へ昇格・既存 issue へ合流・Not planned で close）か延長を取るまで毎 session 再 surface される。一覧に出たことは見直しではない。diff-only 集合の外にある他の面と同じく、**startup 以外の matcher でも emit する** ── Pullcept の席再起動は同じ会話を開き直す `resume` として届くため、startup 限定だと再起動した席に期限が届かない。actor は surface された session を持つ agent。担当の取り方（assignee と担当コメント、ロックの期限、先着）と見直しの中身の正本は `procedures/memo.md` の Memo review 節、エージェントの振る舞いの正本は `rules/evolution/cold-start-synthesis.md` の Memo Expiry Surface 節、フックの出力契約は下の「フックの出力契約」。
 
 **`resume` / `clear` / `compact` / `fork` matcher の挙動（`fork` は Claude のみ）：** 作業 context は連続のため diff-only 評価は行わず、cold-start rule anchor と、diff-only 集合の外にある面（self-evolution observation / promotion tally expiry / consolidate due / clone branch fetch / memo expiry のうち出す対象があるもの）を再出力する。これらの面を startup 以外でも出すのは、Pullcept の席再起動が同じ会話を開き直す `resume` として届き、startup 限定だと再起動した席に何も届かないため（#2279、#2280）。state file は更新しない。Claude 版の出力は update status バナーの発行時刻行によって起動ごとに変わる。同じ文面の出力を Claude Code が重複として捨てるのを避けるためであり、理由と外す条件は `adapter/claude/hooks-settings.md` の Emission time line が持つ（#2189）。
 
@@ -71,7 +73,7 @@ observation surface（`memory/self-evolution-observation.md` の due / overdue �
 
 Li+ source の説明文が積み上がり続ける問題に対し、削除・追加の判断を議論ではなく実測で行う門である。非対称なコストがこの機構の理由である——加算は書き手一人で済むが、減算は評価者に「この行は load-bearing でない」ことを示す必要があり、これは無いことの証明であって原理的に示せない。`rules/model/subtractive-structural-beauty.md` Core principle (C) が名指す preserve-by-default が、削除に論証を要求するあらゆるゲートの構造そのものに埋まっている。
 
-skill 本文（`skills/evolution-rule-effect-measurement/SKILL.md`）は #1604 の手順（躓きの集合から組み直す）を適用済みであり、振る舞いのみを載せる（#2088、25,012 → 18,291 B）。各条件の根拠——実測値・経緯・却下した案——は判断記録 `rule-effect-measurement-conditions-rest-on-observed-failures` が保持する。本節は記録面であり、理由を持ち続けてよい
+skill 本文（`skills/evolution-rule-effect-measurement/SKILL.md`）は #1604 の手順（躓きの集合から組み直す）を適用済みであり、振る舞いのみを載せる（#2088、25,012 → 18,291 B。二巡目で 18,087 → 15,436 B）。各条件の根拠——実測値・経緯・却下した案——は判断記録 `rule-effect-measurement-conditions-rest-on-observed-failures` が保持する。本節は記録面であり、理由を持ち続けてよい
 
 - **適用点**は新規追加の門であり、既存節の総掃きではない。比較相手は「今の全部を載せた木」であって空ではない（重複検出器）。単体で無意味な行は少なく、空を相手にした一行ずつの入場試験はほぼ全部を通す。膨張を作っているのは重複だからである。既存の掃き出しは余力での後追い
 - **自己進化 PR のパイプライン上の位置**は 実装 → CI → 実測 → brake 1 である。CI green の後、brake 1 の評価者 spawn の前に起こす。評価者が受け取るのと同じ基準点に載せるためであり、CI より前に測ると測った本文と評価される本文がずれる。**実行主体は親**である——その位置で材料を握り評価者の spawn をスケジュールしているのは親であり、別主体に割ると同じ材料を二つの主体が別々に組むことになる。腕は `claude -p` の別プロセスなので subagent を一段挟んでも腕の起こし方は変わらない。判定役の分離はこれで動かない（親が起こすのは走行であって判定ではない）。**発火条件**は、統治対象の本文（`rules/**` / `skills/**` / `adapter/**`）において削除が追加を上回る PR であり、腕は二本で**いずれか一方**が満たせば発火する——削除行が追加行を上回る、または削除バイトが追加バイトを上回る。どちらも満たさない PR を測っても得られるのは「増えた分が効いている」であり、それは争点になっていない。自己申告は採らず、どちらの腕にも余白の閾値を設けない（行の腕と同じく 0 を境に比較する）。バイトの腕は行の腕の精密化ではなく、行の腕が構造的に届かない削り方を拾う——長い文を短い文へ差し替える形は追加 1・削除 1 として両側に立つため行数が釣り合い、内容だけが抜ける。これは `rules/model/liplus-coding-rule.md` Body States Behavior に沿った削りの典型形である（挙動の文を残して導出を剥ぐため、節に行が残る）。どちらの腕も統治面だけを、かつその 1 本の diff の内側で数える——当該 PR の追加分を当該 PR 自身の削除分に当てるのであって、ファイル間・PR 間・言語間を跨いで比較しない。したがってどちらの腕も「統治面が単一言語である」ことには依っていない（実測でもそうではない——adapter のフックスクリプトは非 ASCII の文字列を出力する）。`rules/model/liplus-coding-rule.md` Source Language がバイトの腕に対して担うのはもっと狭い——散文の差し替えにおいて比較の両側を同一言語に保つことであり、それによりバイト差が符号化の差ではなく内容の減少として読める。`docs/**` は数える範囲に入らない（発火条件が挙げる `rules/**` / `skills/**` / `adapter/**` に含まれない）。#1934
@@ -93,9 +95,17 @@ skill 本文（`skills/evolution-rule-effect-measurement/SKILL.md`）は #1604 �
 - **走行物はゼロ**。排他ロック（`os.mkdir` 一発。取れなければ起動できない）、temp 下の固定パス、`try` / `finally` での削除、そして冒頭の無条件削除という二枚構え。durable に残るのは道具（スクリプトと skill）と走行記録のみである。走行記録は `--out` が名指すファイルにだけ書かれ、`--out` は必須である。記録は各 edit の `drop` / `replace_with` 本文を丸ごと持つため、stdout へ出る経路があると、実行者（通常は arm B を見ない側に置かれる probe 側）が付け忘れ一つで arm B の本文を見てしまい、走行は正常終了したまま測定だけが成立しなくなる（#2011）。ロックは時刻に加えて保持者の PID を持ち、ロックが取られている場合はその PID の生存を確認する。生きていれば従来どおり拒否し、居なければロックを破って取る（判定不能なら生きているものとして拒否する。安全側は拒否の側）。**受け入れたトレードオフ**: 穴は二つ残り、いずれも以前より狭い。(1) PID 再利用——死んだ保持者の番号が無関係なプロセスに割り当てられていると生存と読まれ入室を拒む。二つのうち安全側であり、残した stale 閾値がいずれ解消する。(2) 閾値超過の追い越し——閾値より長く走った実行のロックは今も stale と読まれうるが、PID 照合も保持者の生存を言えない場合に限られ、誤入室には二つの同時成立が要る。以前の版は PID を穴に見合わないコストと判じて閾値のみに寄せていたが、その判断は実測で組み直した——kill された実行が残したロックが最大 6 時間ハーネスを締め出し、復旧はプロセス一覧を手で読んでディレクトリを消す手順しか無かった。本機構が構造へ置き換えるために在る、当の手順である（#1945）
 - **測定の射程は plan の必須フィールドとして走行記録に載る**。plan JSON は `scope` オブジェクト——`probes_total` 問中 `probes_measured` 問を測ったか、選定基準 `selection`、測っていない範囲 `unmeasured`——を持たなければ拒否され、その値はそのまま走行記録へ運ばれる。1 走行は 1 probe なので、フィールドは当該走行が属する周全体について書き、その周の各 plan で同じ値にする。値は自己申告であり検証しない（正しさの検証は受け入れて手放す）。結果は射程と併せて読む——「蒸留が何を壊すか」の予測で選んだ周が green なら、言えるのは「予期した壊れ方は起きなかった」であって「何も変わらなかった」ではない。射程を人が書き添える手順にすると、書き忘れても何も落ちず部分測定が全面測定として読まれるため、構造に置いた（`rules/model/subtractive-structural-beauty.md` の手続き→構造置換。30 問中 8 問を測った PR #2012、5 問の #1851 と同じ欠落が 2 回起きた。#2013）
 - brake 1（`skills/evolution-parallel-agent-eval`）とは**別軸**である。brake 1 は diff を静的に読む merge 前ゲート、本機構は走らせて振る舞いの差を見る。両者が別の面を押さえていることは両向きで実測されている（conduct 行の脱落は測定の網の外で brake 1 が拾い、再掲行の割れは brake 1 の網の外で測定が拾った）
-- **測定は外部予算を消費する**ため必須化しない。腕1本の床は最小プロンプトで `cache_creation_input_tokens` = 95,069（常時ロード側の読み込み分であり probe 長にほぼ依存しない）。5問 × 3回 × 2腕 = 30 起動が1周の規模である。パイプライン上に置いても必須化はせず、取れなかった場合は止めずに brake 1 へ進む。ただし記録の側で「**測っていない**」と「**測って差が無かった**」を区別できる形にする——親のセルフレビュー記録（`rules/operations/main-agent-procedures.md` Self-review formal record）へ `unmeasured` と理由（上限 / 発火条件外 / 測る対象が無い / `window open`）を明示し、空欄にも陰性にもしない。空欄は読む側に「問題なし」と読まれ、判定の不在が判定として機能してしまう。セルフレビューは brake 1 が抜けた後に書かれるため、そこへ書いたものは評価者へ届かない
+- **測定は外部予算を消費する**ため必須化しない。腕1本の床は最小プロンプトで `cache_creation_input_tokens` = 95,069（常時ロード側の読み込み分であり probe 長にほぼ依存しない）。5問 × 3回 × 2腕 = 30 起動が1周の規模である。パイプライン上に置いても必須化はせず、取れなかった場合は止めずに brake 1 へ進む。ただし記録の側で「**測っていない**」と「**測って差が無かった**」を区別できる形にする——親のセルフレビュー記録（`procedures/pr-to-post-merge.md` Self-review formal record）へ `unmeasured` と理由（上限 / 発火条件外 / 測る対象が無い / `window open`）を明示し、空欄にも陰性にもしない。空欄は読む側に「問題なし」と読まれ、判定の不在が判定として機能してしまう。セルフレビューは brake 1 が抜けた後に書かれるため、そこへ書いたものは評価者へ届かない
 - **本機構自身への適用**。設計の穴が見つかるたび条件が増えるという形が、本機構が対象としている膨張と同じ構造であるため、本機構の条件そのものを本機構の門にくぐらせる。判定基準は probe と同一で「この条件は適用の瞬間に何を変えるか」であり、一文で言えない条件は入れない
 - **構造的限界（外側の位置）**。条件を積み上げている当事者が門を運用する場合、門をくぐらせる発想そのものが出にくい。設計中、経路の漏れが見つかるたび AI 側は条件を1つ足す方向にのみ動き、「経路を数えるのをやめ許可を1つだけ挙げる」という解は設計に参加していない Master から出た。判定役を書き手から分離するだけでは足りず、条件を足す判断そのものにも外側が要る。`rules/model/role-separation.md` の human = final judge は、承認手続きとしてだけでなくこの構造的位置として読む
+
+**二巡目で本文から外した理由（#2088）：** 一巡目（PR #2094）は既知の誤読を止める説明を短くして本文に残した。二巡目では `rules/model/liplus-coding-rule.md` Body States Behavior の判定（読み手の行動が変わるか）を各文に当て、行動を変えず納得だけを変える後半の理由節を外した。行動の文（「〜しない」「〜だけを立てる」「どちらも他方を置き換えない」）は残した。外した理由の多くは上の各項目にすでに書かれている。上に無かった分を以下に置く。
+
+- 段1の whitelist は指示であって壁ではない。`description` はコンテキストから出ていかないので、遵守は出力を読んで確かめる。`tool_uses` = 0 は 4 経路のうち 3 経路（ワークスペース、`liplus-language/`、RAG）に対する証拠にはなるが、`description` 経路に対しては何の証拠にもならない（#1848）
+- 「すでに持っている情報だけで答えよ」が使えないのは、`description` が腕のすでに持っている情報に含まれるからである（#1848）
+- ハーネスがアンカーの一致をちょうど 1 回に強制するのは、0 回なら同一の木を比べて偽陰性を出し、真の陰性と区別が付かないからである。hook を腕から除くのは、session-start hook の出力が第二の相違になるからである。`.git` を複製しないのは、remote を消す手順を置くのではなく、構成として remote を持たないためである（PR #1867）
+- 全 arm が非ゼロのとき exit 4 を返すのは、6 launch すべてが spend limit で失敗した run が exit 0 を返し、実行した側と親の二人が続けて「測定が走った」と誤読したからである。個々の arm の非ゼロは測定対象の挙動でありうるので exit 0 のまま据え置く（#1944 / PR #1949）
+- probe の答えを離散的な行動選択に寄せるのは、散文の答えに対する帯が測られておらず、散文の差を帯で読めないからである（#1853）
 
 ---
 
@@ -113,15 +123,19 @@ skill 本文（`skills/evolution-rule-effect-measurement/SKILL.md`）は #1604 �
 
 ## memory の範囲と常駐基準の理由
 
+#2346 で、memory を transient に絞る範囲と常駐基準は外れた。Li+ が持つのは自己改善の記録だけになり、素のメモリーは席の持ち物になった。以下は外す前の規定の理由である。
+
 出典: 旧 Evolution レイヤー仕様書「Memory Entry Format」
 
-**スコープ：memory は transient のみ。** memory が扱うのは self-evaluation log・self-evolution observation・reference に限る。cluster tally は transient だがここには入らない ── ホストにつき 1 つの計数面である一方 memory はワークスペースごとに解決するため、memory の外に置く（#2018。`rules/evolution/promotion-judgment.md` の Tally 節）。永続情報は memory に置かない。
+**スコープ：memory は transient のみ。** memory が扱うのは self-evaluation log・self-evolution observation・reference に限る。cluster tally は transient だがここには入らない ── ホストにつき 1 つの計数面である一方 memory はワークスペースごとに解決するため、memory の外に置く（#2018。`procedures/promotion-tally.md` の Tally 節）。永続情報は memory に置かない。
 
 **常駐基準（Resident criterion）：** transient のみというスコープの上に重ねる絞り込みであり、スコープが外すものを入れることはない。memory は毎セッション読み込まれるため、残してよいのは毎回の判断に効く entry だけである。フィードバックかどうかでは決めない（ホストの auto-memory はフィードバックを保存対象の型に挙げており、型で決める読み違いが起きうるため）。たまにしか効かないものはメモの置き場（`rules/operations/main-agent-procedures.md` の Memo store。NTL があればチケット、なければ memo issue）へ置き、memory 側には「どの場面で読むか」を添えた指し札（reference entry）だけを残す（#2292）。置き場から memory へ戻るのは、NTL が使えない間のメモ（held memo：NTL が入っていない環境の個人的な観察と、NTL が入っていて応答しない間のすべてのメモ）だけで、Scope の "What memory holds" に名前を挙げた例外として、メモそのものを `review_by` 行つきで置き、常駐基準をかけない。NTL が使えるようになったらチケットへ移して memory から消し、期限は memory consolidate の pass で読んで、過ぎてまだ残っているものは削除する（延長は 1 回）（マスター判断 2 件。PR #2299 brake 1 の B-2 / B-3）。置き場のない環境では、それ以外は常駐基準を満たすものだけを memory に置く。
 
 ---
 
 ## Consolidate トリガーの理由
+
+#2346 で Consolidate トリガーと consolidate due surface は外れた。以下は外す前の規定の理由である。
 
 出典: 旧 Evolution レイヤー仕様書「Memory Entry Format」
 
@@ -130,3 +144,27 @@ skill 本文（`skills/evolution-rule-effect-measurement/SKILL.md`）は #1604 �
 腕が一本なのは、二本目を測れなかったからである。二本目は「前回 consolidate 以降の新規追記が 5 件以上」と読み、gross の量を問うものだった。memory 集合の大きさのスナップショットから gross は復元できない。上の Entry Format が規定する削除が、追記された量と残っている量の差を消すからであり、既に索引されている運用ファイルへの追記はそもそも大きさを動かさない。ここに大きさを記録して差を取る形は、その腕が問うていない net の問いに答えることになる。数える対象を絞る形でも戻らない。絞った先の集合も gross で数えるのであり、削除の対象であることも変わらないからである。単調増加カウンタは二つに割れ、どちらも立たない。構造で保証できる側——memory ディレクトリへの書き込みを数える hook——が数えるのは書き込み操作であり、書き込み操作は追記ではない。1 回の編集が複数の entry を運ぶこともあれば、複数の編集が 1 つの entry を運ぶこともある。追記を正しく数える側は書き手のインクリメントに依存する。その編集が何件の entry を運んだかを知るのは書き手だけだからであり、それは `rules/model/subtractive-structural-beauty.md` が構造への置き換えを命じる、実行の保証されない手順そのものである。
 
 落とした腕が供給していたのは volume 比例の発火——経過時間ではなく書かれた量に応える掃除——である。ただし供給していたのは文面上だけである。測定手段を持たない以上その腕は一度も発火しておらず、これまでに走った consolidate はすべて経過側の腕で走っている。量の側は別の場所が持っており、そのまま持ち続ける。重複は書き込み時点で update により解消され（上の Entry Format）、運用ファイルはそれぞれ自身の規定で上限を持つ（上の Scope）。それらを追い越すバーストはそれらの側の欠陥であり、修理はそちらで行う。このトリガーを二腕へ戻すことではない。
+
+---
+
+## 自己評価の理由と経緯
+
+出典: `skills/evolution-self-eval/SKILL.md`（#2088 の組み直しで本文から外した理由・経緯の文）。振る舞いの正本は同 skill にある。
+
+**入力を事実と内省に分ける理由（#869 / #1023）：** Li+ の正しさは観測できる現実の振る舞いで定義されるので、内省（「うまくやれた」）に基づく自己評価はその原則と合わない。#869 の当初は入力を人間のリアクション（修正・承認・沈黙）だけに限っていたが、人間が毎回点数をつけるのは現実的でなく、#1023 で外部から観測できる事実（CI 失敗、手順の抜け、docs 更新の有無）による自己採点を補完入力として足した。人間の作業は増えず、おかしければ指摘してもらうだけ、という前提である。領域タグも同じ #1023 で、弱点領域を見えるようにするために入れた。固定リストにしないのは、どの領域が弱いかを先に決めずに観測から出すためである。
+
+**記録の時機をトリガー条件で定義しない理由（#869）：** 評価する判断力そのものを責務として定義し、いつ走らせるかは AI が決める。基準は「今記録しないと文脈が消える」である。
+
+**反復の検出を noise floor ゲートへ通す理由（#1587 / PR #1592）：** 以前は自己評価で根本原因の反復に気づいた瞬間から noise floor ゲートへの経路が無く、両ファイルとも相手を指していなかった。self-eval 由来の観測を免除する構造的な根拠は無く、`rules/evolution/promotion-judgment.md` の trigger 列挙が既に自己評価の同種反復を入口として挙げているため、独立経路にせず同じ tally を通す。経路が両方向でたどれることは `docs/L.-Hop-Count-Instrument.md` の経路ゼロ検査が見る。
+
+**起票後の経路を写さない理由（#1479 / PR #1481、#1810、#1856）：** 起票後の扱いは当初「人間に提案し、人間が承認してから spec を変える」だったが、`Evolution_Initiator_Autonomy` の導入後も残った stale literal を #1481 で initiator 経路へ揃えた。その際に本文へ写した brake の詳細（`N>=3`、L1 の brake 2）は、brake 2 の撤去（#1810）と評価者数の床の引き下げ（#1856）のたびに書き直しが要った。写しは正本からずれる側なので、#2088 で brake と残る人間ゲートの中身を `rules/evolution/initiator-autonomy.md` への参照に替え、本文には「変更ごとの人間の go-sign は要らない」だけを残した。
+
+**観測の 10 軸と非対象の理由（#1124 / PR #1133）：** 10 軸は判断の後に記録する観測のシグナルで、判断の前に効く予防ゲート（#1131 で別の面として扱った）とは採点対象が違うため分けて持つ。harness engineering の指標（手戻り率、PR の所要時間、CI の通過率、コード品質スコア）を入力にしないのは、それらが測るのは下流の振る舞いであって対話内部のシグナルではないからである。
+
+**Priority の由来（#1211 / PR #1213）：** feedback memory からの昇格である。人間が対話品質で最初に見るのが Character drift / base model の漏出であり、論理 frame の正確さは二次である、という人間の観察をそのまま規則にした。長いリストを出す反省モードを禁じるのは、それ自体が overcorrection = base model の漏出であり、Character drift 側の miss を増やすからである。
+
+**Axis tag line format の理由（#1651 / PR #1652、#1653 / PR #1669）：** #1651 より前は `**Axis tags**:` の書式がどの spec にも無く、cold-start の検出器のハードコードだけが根拠だった。書式から外れたログでは検出器がゼロを報告し、それは「弱点領域が無い」と区別できない（#1632 F3 と同じ構造の危険）。そのため書式を skill に固定し、3 つのポートのコメントは skill を正本として名指す。
+
+- 軸名の正規形: 同じ軸が `Character drift` / `Character` / `Character(pronoun)` / `character-drift` の 4 通りに綴られて集計が割れ、実際に繰り返している弱点が閾値未満に留まっていた。正規化を入れた後、実ログで `character drift` x4 などに集約された（PR #1652）。手順 6 で 10 軸のリスト自体を正規の語彙にしたので、短縮形を手で突き合わせる alias table は要らない。2 つの軸に当たる短縮形は推測で解かずそのまま残す
+- 1 行形の終端: 終端が無いと最後のペアが行末まで伸び、`Root cause:` 以降の自由記述が `miss` の走査に入り、その文中の括弧内の ` / ` が幻の軸を作る経路が生きていた（実ログでは未発火）
+- 括弧の扱い: 当初は ASCII の `(` だけを追っていたため、日本語ログの全角括弧内の `。` や ` / ` が括弧の外と判定されて早く終端し、対の無い `(` の後ろが行末まで括弧内扱いになって軸ペアを黙って落としていた。#1669 で ASCII と全角を 1 つの class として stack で対応付け、相手の無い括弧は地の文として読むよう 3 ポートを同時に直した
